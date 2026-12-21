@@ -1,0 +1,10 @@
+[ProtoLocation]
+MapProtos = slave_camp_main slave_camp_newbie_room
+MapEntrances = slave_camp_main 0
+Automaps = slave_camp_main
+Radius = 32
+
+$Text russ = Лагерь Работорговцев
+$Text russ Desc = Лагерь Работорговцев
+$Text engl = Slave Camp
+$Text engl Desc = You see Slave Camp.

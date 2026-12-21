@@ -1,0 +1,7 @@
+[ProtoCritter]
+$Parent = npPeasant
+DialogId = scGustav
+ReplicationTime = 1
+
+$Text russ = Густав
+$Text engl = Gustav

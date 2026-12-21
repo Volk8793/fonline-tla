@@ -1,0 +1,34 @@
+[ProtoCritter]
+$Parent = hmwarr
+TeamId = 22
+InitScript = scBase::_SlaveInit
+StrengthBase = 8
+PerceptionBase = 7
+EnduranceBase = 8
+CharismaBase = 8
+IntellectBase = 7
+AgilityBase = 7
+LuckBase = 7
+MaxLifeBase = 95
+ActionPointsBase = 4
+MeleeDamageBase = 10
+SequenceBase = 6
+PerkMoreCriticals = 5
+EmpResistanceBase = 500
+Age = 25
+SkillSmallGuns = 72
+SkillEnergyWeapons = 21
+SkillUnarmed = 80
+#SK_LIONHEART = 100
+SkillThrowing = 77
+SkillFirstAid = 6
+SkillSneak = 59
+SkillTraps = 16
+SkillSpeech = 15
+SkillBarter = 28
+SkillOutdoorsman = 50
+KillExperience = 110
+DamageType = 1
+
+$Text russ = Раб
+$Text engl = Slave

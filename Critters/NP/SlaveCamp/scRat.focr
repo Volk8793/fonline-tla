@@ -1,0 +1,35 @@
+[ProtoCritter]
+$Parent = masrat
+ReplicationTime = 12
+AiId = 7
+TeamId = 25
+InitScript = scBase::_MobInit
+NpcObserveDistance = 8
+NpcPatrolRadius = 20
+NpcPatrolRadiusStandingTime = 5
+StrengthBase = 1
+PerceptionBase = 1
+EnduranceBase = 1
+CharismaBase = 1
+IntellectBase = 1
+AgilityBase = 4
+LuckBase = 1
+MaxLifeBase = -12
+ActionPointsBase = -2
+MeleeDamageBase = 1
+SequenceBase = 10
+EmpResistanceBase = 500
+Age = 25
+#ST_GENDER = 1
+SkillUnarmed = 27
+LocomotionType = 1
+KillExperience = 25
+BodyType = 7
+DamageType = 1
+IsNoBarter = 1
+IsNoSteal = 1
+IsNoDrop = 1
+IsNoLoot = 1
+
+$Text russ = Криса
+$Text engl = Rat

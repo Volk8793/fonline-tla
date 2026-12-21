@@ -1,0 +1,24 @@
+[ProtoCritter]
+$Parent = nmlosr
+SkillUnarmed = 32
+#SK_LIONHEART = 27
+SkillFirstAid = 11
+IsNoBarter = 1
+IsNoSteal = 1
+IsNoDrop = 1
+IsNoLoot = 1
+StrengthBase = 4
+PerceptionBase = 4
+EnduranceBase = 4
+CharismaBase = 4
+IntellectBase = 4
+AgilityBase = 4
+LuckBase = 3
+MaxLifeBase = 42
+EmpResistanceBase = 500
+Age = 25
+KillExperience = 65
+DamageType = 1
+
+$Text russ = Лузер
+$Text engl = Looser

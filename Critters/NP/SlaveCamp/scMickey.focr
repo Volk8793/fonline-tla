@@ -1,0 +1,29 @@
+[ProtoCritter]
+$Parent = hmwarr
+DialogId = scMickey
+ReplicationTime = 5
+StrengthBase = 8
+PerceptionBase = 5
+EnduranceBase = 5
+CharismaBase = 5
+IntellectBase = 5
+AgilityBase = 8
+LuckBase = 5
+MaxLifeBase = 17
+SequenceBase = 5
+EmpResistanceBase = 500
+Age = 25
+SkillUnarmed = 8
+#SK_LIONHEART = 18
+SkillThrowing = 48
+SkillFirstAid = 10
+SkillSneak = 21
+SkillSteal = 6
+SkillSpeech = 15
+SkillBarter = 30
+SkillOutdoorsman = 60
+KillExperience = 100
+DamageType = 1
+
+$Text russ = Мики
+$Text engl = Mickey

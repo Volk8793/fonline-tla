@@ -1,0 +1,6 @@
+[ProtoCritter]
+$Parent = npPeasant
+DialogId = scCart
+
+$Text russ = Карт
+$Text engl = Cart

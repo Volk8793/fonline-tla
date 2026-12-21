@@ -1,0 +1,37 @@
+[ProtoCritter]
+$Parent = mamrat
+ReplicationTime = 12
+AiId = 7
+TeamId = 25
+InitScript = scBase::_MobInit
+NpcObserveDistance = 10
+NpcPatrolRadius = 5
+NpcPatrolRadiusStandingTime = 14
+StrengthBase = 5
+PerceptionBase = 4
+EnduranceBase = 3
+CharismaBase = 1
+IntellectBase = 1
+AgilityBase = 6
+LuckBase = 2
+MeleeDamageBase = 2
+EmpResistanceBase = 500
+Age = 25
+SkillSmallGuns = 32
+SkillUnarmed = 48
+LocomotionType = 1
+KillExperience = 110
+BodyType = 7
+DamageType = 1
+PerkSniper = 1
+PerkSlayer = 1
+PerkBetterCriticals = 1
+PerkMoreCriticals = 2
+IsNoBarter = 1
+IsNoSteal = 1
+IsNoDrop = 1
+IsNoLoot = 1
+
+$Text russ = Мурт
+$Text engl = Murt
+

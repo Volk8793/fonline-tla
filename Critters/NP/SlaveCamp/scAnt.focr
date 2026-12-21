@@ -1,0 +1,32 @@
+[ProtoCritter]
+$Parent = maantt
+ReplicationTime = 12
+AiId = 7
+TeamId = 31
+InitScript = scBase::_MobInit
+NpcObserveDistance = 8
+NpcPatrolRadius = 12
+StrengthBase = 1
+EnduranceBase = 1
+CharismaBase = 1
+IntellectBase = 1
+AgilityBase = 4
+LuckBase = 1
+MaxLifeBase = -12
+ActionPointsBase = -2
+MeleeDamageBase = 1
+SequenceBase = 5
+EmpResistanceBase = 500
+Age = 25
+SkillUnarmed = 25
+LocomotionType = 1
+KillExperience = 25
+BodyType = 17
+DamageType = 1
+IsNoBarter = 1
+IsNoSteal = 1
+IsNoDrop = 1
+IsNoLoot = 1
+
+$Text russ = Муравей
+$Text engl = Ant

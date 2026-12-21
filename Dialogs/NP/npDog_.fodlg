@@ -1,0 +1,38 @@
+[Comment]
+Вобще-то волки не лаят, надо либо изменит название НПЦ, либо чем-то заменить лай. [RadYoghurt]
+
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 2 # Ответ
+
+Speech 2 # Гррр!@@Ваф! Ваф!
+
+[Text russ]
+{Name}{}{Волк}
+{DescAliveShort}{}{Вы видите: прирученный волк.}
+{DescAliveFull}{}{Волк смотрит на вас с интересом.}
+{DescAliveFull}{}{Это Сисингак, прирученный волк.}
+{DescAliveFull}{}{Волк что-то раскапывает в земле. Это кость, которую он с удовольствием грызет.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Ответ}
+{Speech 2}{}{Гррр!@@Ваф! Ваф!}
+
+[Text engl]
+{Name}{}{Wolf}
+{DescAliveShort}{}{You see a tame wolf.}
+{DescAliveFull}{}{The wolf looks at you with interest.}
+{DescAliveFull}{}{This is Sysingac, a tamed wolf.}
+{DescAliveFull}{}{Wolf is digging for something. It's a bone, which he gnaws at with pleasure.}
+{Speech 1}{}{Initial preferences}
+{Speech 1 Answer 2}{}{Answer}
+{Speech 2}{}{Gr-r-r!@@Bow-wow!}
+
+[Text ukra]
+{Name}{}{Волк}
+{DescAliveShort}{}{Вы видите: прирученный волк.}
+{DescAliveFull}{}{Волк смотрит на вас с интересом.}
+{DescAliveFull}{}{Это Сисингак, прирученный волк.}
+{DescAliveFull}{}{Волк что-то раскапывает в земле. Это кость, которую он с удовольствием грызет.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Ответ}
+{Speech 2}{}{Гррр!@@Ваф! Ваф!}

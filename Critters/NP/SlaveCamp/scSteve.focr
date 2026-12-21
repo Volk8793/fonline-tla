@@ -1,0 +1,36 @@
+[ProtoCritter]
+$Parent = nmbpea
+DialogId = scSteve
+ReplicationTime = 5
+StrengthBase = 7
+PerceptionBase = 8
+EnduranceBase = 7
+CharismaBase = 4
+IntellectBase = 4
+AgilityBase = 7
+LuckBase = 7
+MaxLifeBase = 40
+ArmorClassBase = 8
+#ST_NORMAL_ABSORB = 2
+NormalResistanceBase = 25
+LaserResistanceBase = 20
+FireResistanceBase = 20
+PlasmaResistanceBase = 10
+#ST_ELECTRO_RESIST = 30
+EmpResistanceBase = 500
+ExplodeResistanceBase = 20
+Age = 25
+SkillSmallGuns = 157
+SkillUnarmed = 32
+#SK_LIONHEART = 52
+PerkSniper = 1
+PerkSlayer = 1
+#CriticalResistanceanceBase = 25
+PerkBetterCriticals = 1
+PerkMoreCriticals = 2
+ActionPointsBase = 3
+KillExperience = 160
+DamageType = 1
+
+$Text russ = Стив
+$Text engl = Steve

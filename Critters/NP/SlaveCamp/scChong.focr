@@ -1,0 +1,8 @@
+[ProtoCritter]
+$Parent = npLooser
+DialogId = scChong
+InitScript = scBase::_BasePatrolInit
+ReplicationTime = 5
+
+$Text russ = Чонг
+$Text engl = Chong

@@ -1,0 +1,37 @@
+[ProtoCritter]
+$Parent = hmwarr
+DialogId = scTom
+TeamId = 22
+StrengthBase = 12
+PerceptionBase = 6
+EnduranceBase = 9
+CharismaBase = 2
+IntellectBase = 5
+AgilityBase = 10
+LuckBase = 6
+MaxLifeBase = 192
+ActionPointsBase = 2
+MeleeDamageBase = 9
+NormalResistanceBase = 30
+LaserResistanceBase = 30
+FireResistanceBase = 30
+PlasmaResistanceBase = 30
+#ST_ELECTRO_RESIST = 35
+EmpResistanceBase = 500
+ExplodeResistanceBase = 35
+SequenceBase = 5
+EmpResistanceBase = 500
+Age = 39
+SkillUnarmed = 95
+#SK_LIONHEART = 95
+LocomotionType = 1
+KillExperience = 440
+DamageType = 1
+PerkSniper = 1
+PerkSlayer = 1
+PerkBetterCriticals = 1
+PerkMoreCriticals = 2
+IsNoBarter = 1
+
+$Text russ = Том
+$Text engl = Tom

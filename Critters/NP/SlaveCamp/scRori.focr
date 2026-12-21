@@ -1,0 +1,30 @@
+[ProtoCritter]
+$Parent = nmfatt
+DialogId = scRori
+ReplicationTime = 8
+StrengthBase = 5
+PerceptionBase = 7
+EnduranceBase = 5
+CharismaBase = 6
+IntellectBase = 8
+AgilityBase = 6
+LuckBase = 6
+MaxLifeBase = 72
+ActionPointsBase = 1
+MeleeDamageBase = 4
+PerkMoreCriticals = 1
+EmpResistanceBase = 500
+Age = 25
+SkillSmallGuns = 61
+SkillEnergyWeapons = 53
+SkillThrowing = 21
+SkillLockpick = 52
+SkillRepair = 71
+KillExperience = 240
+DamageType = 1
+IsNoSteal = 1
+IsNoDrop = 1
+IsNoLoot = 1
+
+$Text russ = Рори
+$Text engl = Rori

@@ -1,0 +1,55 @@
+[comment] 
+
+
+[data] 
+lang=russ engl ukra 
+
+[dialog] 
+& 
+1 1000 None 1 # 
+2 1010 @ 
+3 2000 None 0 @ 
+4 3000 None 0 @ 
+2 4000 None 0 # 
+0 4010 # 
+3 4020 D _item p 10mm_jhp = 0 D _item p 9mm_ammo = 0 D _item p gunpowder = 0 D _item p plastic_explosives_dull = 0 D _item p exp_collar_craft = 0 D _item p 10mm_ap = 0 D _item p 14mm_ap = 0 D _item p 223_fmj = 0 D _item p 5mm_ap = 0 D _item p 5mm_jhp = 0 D _item p 9mm_ball = 0 D _item p 44_magnum_jhp = 0 D _item p 44_fmj_magnum = 0 R _script scBase::r_Transit 1 17 # 
+4 4030 D _item p plastic_explosives_dull > 0 D or D _item p gunpowder > 0 D or D _item p 10mm_jhp > 0 D or D _item p 9mm_ammo > 0 D or D _item p exp_collar_craft > 0 D or D _item p 9mm_ball > 0 D or D _item p 5mm_jhp > 0 D or D _item p 5mm_ap > 0 D or D _item p 44_magnum_jhp > 0 D or D _item p 44_fmj_magnum > 0 D or D _item p 223_fmj > 0 D or D _item p 14mm_ap > 0 D or D _item p 10mm_ap > 0 & 
+
+[russ] 
+{100}{}{Охранница} 
+{200}{}{Серьезная охранница.} 
+{210}{}{Охранница с каменным лицом. Она явно считает свой пост самым важным на свете.} 
+{1000}{}{Predialogue installations} 
+{1010}{}{Answer text} 
+{2000}{}{[Обыскивает вас] Все в порядке, можешь проходить.} 
+{3000}{}{[Обыскивает вас] Я не могу выпустить тебя наружу с этими вещами.} 
+{4000}{}{Чё, наружу собрался? Я должен обыскать тебя.} 
+{4010}{}{Я, пожалуй, еще задержусь.} 
+{4020}{}{Валяй, я хочу на воздух.} 
+{4030}{}{Валяй, я хочу на воздух.} 
+
+[engl] 
+{100}{}{Female Guard} 
+{200}{}{Serious guard.} 
+{210}{}{A female guard with stone cold face. She really believes her duties to be important.} 
+{1000}{}{Predialogue installations} 
+{1010}{}{Answer text} 
+{2000}{}{All right, you may pass.} 
+{3000}{}{I can't let you out with these things.} 
+{4000}{}{Going out? I have to search you.} 
+{4010}{}{I'd rather stay in.} 
+{4020}{}{Okay, I want to get out.} 
+{4030}{}{Okay, I want to get out.} 
+
+[ukra] 
+{100}{}{Охранница} 
+{200}{}{Серьезная охранница.} 
+{210}{}{Охранница с каменным лицом. Она явно считает свой пост самым важным на свете.} 
+{1000}{}{Predialogue installations} 
+{1010}{}{Answer text} 
+{2000}{}{[Обыскивает вас] Все в порядке, можешь проходить.} 
+{3000}{}{[Обыскивает вас] Я не могу выпустить тебя наружу с этими вещами.} 
+{4000}{}{Чё, наружу собрался? Я должен обыскать тебя.} 
+{4010}{}{Я, пожалуй, еще задержусь.} 
+{4020}{}{Валяй, я хочу на воздух.} 
+{4030}{}{Валяй, я хочу на воздух.} 

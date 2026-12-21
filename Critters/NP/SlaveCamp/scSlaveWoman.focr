@@ -1,0 +1,35 @@
+[ProtoCritter]
+$Parent = hfprim
+InitScript = scBase::_SlaveInit
+ActionPointsBase = 4
+MeleeDamageBase = 10
+SequenceBase = 6
+PerkMoreCriticals = 5
+SkillSmallGuns = 72
+SkillEnergyWeapons = 21
+SkillUnarmed = 80
+#SK_LIONHEART = 100
+SkillThrowing = 77
+SkillFirstAid = 6
+SkillSneak = 59
+SkillTraps = 16
+SkillSpeech = 15
+SkillBarter = 28
+SkillOutdoorsman = 50
+StrengthBase = 5
+PerceptionBase = 5
+EnduranceBase = 5
+CharismaBase = 5
+IntellectBase = 5
+AgilityBase = 5
+LuckBase = 5
+MaxLifeBase = 3
+EmpResistanceBase = 500
+Age = 25
+#ST_GENDER = 1
+KillExperience = 50
+DamageType = 1
+IsNoBarter = 1
+
+$Text russ = Раб
+$Text engl = Slave
