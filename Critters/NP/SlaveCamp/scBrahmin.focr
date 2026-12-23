@@ -1,10 +1,10 @@
 [ProtoCritter]
 $Parent = npBrahmin
 InitScript = scBrahmin::_BrahminInit
-NpcPatrolRadius = 3
-NpcPatrolRadiusStandingTime = 10
-NpcPatrolRadiusStandingTimeMinus = 2
-NpcPatrolRadiusStandingTimePlus = 10 
+#NpcPatrolRadius = 3
+#NpcPatrolRadiusStandingTime = 10
+#NpcPatrolRadiusStandingTimeMinus = 2
+#NpcPatrolRadiusStandingTimePlus = 10 
 
 $Text russ = Брамин
 $Text russ Desc = Двухголовая корова-мутант.

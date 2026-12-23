@@ -2,9 +2,7 @@
 CurDayTime = 720
 DayColor = 18 128 103 51 18 128 95 40 53 128 86 29
 DayTime = 300 600 1140 1380
-Height = 100
-SpritesZoom = 0.7948718070983887
-Width = 100
+Size = 100 100
 WorkHex = 79 31
 
 [$Name/Item]
@@ -14,19 +12,14 @@ CritterId = 4294967092
 CritterSlot = Main
 Ownership = CritterInventory
 
-[$Name/Item]
-$Id = 4294967091
-$Proto = sledgehammer
-CritterId = 4294967092
-CritterSlot = Secondary
-Ownership = CritterInventory
-
-[$Name/Item]
-$Id = 4294967091
-$Proto = knife
-CritterId = 4294967092
-CritterSlot = Armor
-Ownership = CritterInventory
+[$Name/Critter]
+$Id = 4294967092
+$Proto = scSlaveWoman
+DialogId = scSlave
+Dir = 5
+DirAngle = 330
+ReplicationTime = 10
+Hex = 67 36
 
 [$Name/Item]
 $Id = 4294967294

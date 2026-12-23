@@ -2,9 +2,7 @@
 CurDayTime = 700
 DayColor = 18 128 103 51 18 128 95 40 53 128 86 29
 DayTime = 300 600 1140 1380
-Height = 1000
-SpritesZoom = 0.45
-Width = 1000
+Size = 1000 1000
 WorkHex = 316 341
 
 [$Name/Critter]
@@ -1669,7 +1667,6 @@ Hex = 202 205
 [$Name/Critter]
 $Id = 4294861179
 $Proto = scBrahmin
-NpcPatrolRadiusStandingTimePlus = 5
 Hex = 246 216
 
 [$Name/Critter]
@@ -1677,7 +1674,6 @@ $Id = 4294861178
 $Proto = scBrahmin
 Dir = 4
 DirAngle = 270
-NpcPatrolRadiusStandingTimePlus = 10
 Hex = 246 221
 
 [$Name/Critter]
@@ -1685,13 +1681,11 @@ $Id = 4294861177
 $Proto = scBrahmin
 Dir = 3
 DirAngle = 210
-NpcPatrolRadiusStandingTimePlus = 5
 Hex = 251 220
 
 [$Name/Critter]
 $Id = 4294861176
 $Proto = scBrahmin
-NpcPatrolRadiusStandingTimePlus = 10
 Hex = 247 252
 
 [$Name/Critter]
@@ -1699,7 +1693,6 @@ $Id = 4294861175
 $Proto = scBrahmin
 Dir = 3
 DirAngle = 210
-NpcPatrolRadiusStandingTimePlus = 5
 Hex = 250 249
 
 [$Name/Critter]
@@ -1855,8 +1848,6 @@ Hex = 490 477
 $Id = 4294860683
 $Proto = scBrahmin
 InitScript = 
-NpcPatrolRadius = 0
-NpcPatrolRadiusStandingTime = 0
 Hex = 527 454
 
 [$Name/Critter]
