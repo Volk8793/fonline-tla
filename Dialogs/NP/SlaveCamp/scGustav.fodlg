@@ -1,75 +1,85 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # не знаком
+    Demand Script Dialog::IsNotNameMemNpcPlayer
+  Answer 5 # знаком
+    Demand Script Dialog::IsNameMemNpcPlayer
 
-[dialog] 
-& 
-1 1000 None 1 # 
-2 1010 D _script Dialog::IsNotNameMemNpcPlayer 0 # 
-5 1020 D _script Dialog::IsNameMemNpcPlayer 0 @ 
-2 2000 None 0 # 
-4 2010 R _script Dialog::SetNameMemNpcPlayer 1 1 # 
-3 2020 R _script scBase::r_KnockDown 0  @ 
-3 3000 None 0 @ 
-4 4000 None 0 @ 
-5 5000 None 0 # 
-5 5010 D _item p gecko_pelt > 0 R _item p gecko_pelt - 1 R _item p bottle_caps + 15 # 
-5 5020 D _item p golden_gecko_pelt > 0 R _item p golden_gecko_pelt - 1 R _item p bottle_caps + 35 # 
-0 5030 # 
-4 5040 & 
+Speech 2 # Ты новенький? Я - Густав, заведующий материальн...
+  Answer 4 # Всегда рад работе, жду приказов, хозяин!
+    Result Script Dialog::SetNameMemNpcPlayer 1
+  Answer 3 # Нет, спасибо. Я лучше прогуляюсь.
+    Result Script scBase::r_KnockDown
 
-[russ] 
-{100}{}{Густав} 
-{200}{}{Немолодой мужчина со скототыком в руке.} 
-{210}{}{Густав, завхоз цеха. В руке у него скототык, который с удовольствием пустит при малейшем удобном случае.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{не знаком} 
-{1020}{}{знаком} 
-{2000}{}{Ты новенький? Я - Густав, заведующий материальными запасами производственного цеха. Работать готов?} 
-{2010}{}{Всегда рад работе, жду приказов, хозяин!} 
-{2020}{}{Нет, спасибо. Я лучше прогуляюсь.} 
-{3000}{}{Это неправильный ответ, скотина! Я сказал, работать!} 
-{4000}{}{Мне шкуры ящеров нужны. Тащи все, что достанешь. Плачу 15 монет за серебристую, 35 за золотую.} 
-{5000}{}{Шкуры достал?} 
-{5010}{}{Вот шкурка серебристого гекко. [Вы получили 15 монет]} 
-{5020}{}{Вот шкурка золотого гекко. [Вы получили 35 монет]} 
-{5030}{}{Уже бегу за шкурами!} 
-{5040}{}{А какие шкуры нужны?} 
+Speech 3 # Это неправильный ответ, скотина! Я сказал, рабо...
 
-[engl] 
-{100}{}{Gustav} 
-{200}{}{An aging man wit a cattle prod.} 
-{210}{}{Gustav, the workshop supplies manager. He's holding a cattle prod that he gladly uses at any possibility.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{не знаком} 
-{1020}{}{знаком} 
-{2000}{}{Are you new here? I'm Gustav, workshop supplies manager. You ready to work?} 
-{2010}{}{I'm always ready to work. Awaiting your orders, sir!} 
-{2020}{}{Thanks, but no thanks. I'd rather have a walk.} 
-{3000}{}{Wrong answer, scumbag! I'll make you work!} 
-{4000}{}{I need gecko skins. Bring me all you can get. I pay $15 for silver and $35 for golden one.} 
-{5000}{}{Did you get any skins?} 
-{5010}{}{Here's a silver gecko skin. [You get $15]} 
-{5020}{}{Here's a golden gecko skin. [You get $35]} 
-{5030}{}{I'm working on it!} 
-{5040}{}{What skins do you need?} 
+Speech 4 # Мне шкуры ящеров нужны. Тащи все, что достанешь...
 
-[ukra] 
-{100}{}{Густав} 
-{200}{}{Немолодой мужчина со скототыком в руке.} 
-{210}{}{Густав, завхоз цеха. В руке у него скототык, который с удовольствием пустит при малейшем удобном случае.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{не знаком} 
-{1020}{}{знаком} 
-{2000}{}{Ты новенький? Я - Густав, заведующий материальными запасами производственного цеха. Работать готов?} 
-{2010}{}{Всегда рад работе, жду приказов, хозяин!} 
-{2020}{}{Нет, спасибо. Я лучше прогуляюсь.} 
-{3000}{}{Это неправильный ответ, скотина! Я сказал, работать!} 
-{4000}{}{Мне шкуры ящеров нужны. Тащи все, что достанешь. Плачу 15 монет за серебристую, 35 за золотую.} 
-{5000}{}{Шкуры достал?} 
-{5010}{}{Вот шкурка серебристого гекко. [Вы получили 15 монет]} 
-{5020}{}{Вот шкурка золотого гекко. [Вы получили 35 монет]} 
-{5030}{}{Уже бегу за шкурами!} 
-{5040}{}{А какие шкуры нужны?} 
+Speech 5 # Шкуры достал?
+  Answer 5 # Вот шкурка серебристого гекко. [Вы получили 15 ...
+    Demand Item Player gecko_pelt > 0
+    Result Item Player gecko_pelt -= 1
+    Result Item Player bottle_caps += 15
+  Answer 5* # Вот шкурка золотого гекко. [Вы получили 35 монет]
+    Demand Item Player golden_gecko_pelt > 0
+    Result Item Player golden_gecko_pelt -= 1
+    Result Item Player bottle_caps += 35
+  Answer Exit # Уже бегу за шкурами!
+  Answer 4 # А какие шкуры нужны?
+
+[Text russ]
+{Name}{}{Густав}
+{DescAliveShort}{}{Немолодой мужчина со скототыком в руке.}
+{DescAliveFull}{}{Густав, завхоз цеха. В руке у него скототык, который с удовольствием пустит при малейшем удобном случае.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 5}{}{знаком}
+{Speech 2}{}{Ты новенький? Я - Густав, заведующий материальными запасами производственного цеха. Работать готов?}
+{Speech 2 Answer 4}{}{Всегда рад работе, жду приказов, хозяин!}
+{Speech 2 Answer 3}{}{Нет, спасибо. Я лучше прогуляюсь.}
+{Speech 3}{}{Это неправильный ответ, скотина! Я сказал, работать!}
+{Speech 4}{}{Мне шкуры ящеров нужны. Тащи все, что достанешь. Плачу 15 монет за серебристую, 35 за золотую.}
+{Speech 5}{}{Шкуры достал?}
+{Speech 5 Answer 5}{}{Вот шкурка серебристого гекко. [Вы получили 15 монет]}
+{Speech 5 Answer 5*}{}{Вот шкурка золотого гекко. [Вы получили 35 монет]}
+{Speech 5 Answer Exit}{}{Уже бегу за шкурами!}
+{Speech 5 Answer 4}{}{А какие шкуры нужны?}
+
+[Text engl]
+{Name}{}{Gustav}
+{DescAliveShort}{}{An aging man wit a cattle prod.}
+{DescAliveFull}{}{Gustav, the workshop supplies manager. He's holding a cattle prod that he gladly uses at any possibility.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 5}{}{знаком}
+{Speech 2}{}{Are you new here? I'm Gustav, workshop supplies manager. You ready to work?}
+{Speech 2 Answer 4}{}{I'm always ready to work. Awaiting your orders, sir!}
+{Speech 2 Answer 3}{}{Thanks, but no thanks. I'd rather have a walk.}
+{Speech 3}{}{Wrong answer, scumbag! I'll make you work!}
+{Speech 4}{}{I need gecko skins. Bring me all you can get. I pay $15 for silver and $35 for golden one.}
+{Speech 5}{}{Did you get any skins?}
+{Speech 5 Answer 5}{}{Here's a silver gecko skin. [You get $15]}
+{Speech 5 Answer 5*}{}{Here's a golden gecko skin. [You get $35]}
+{Speech 5 Answer Exit}{}{I'm working on it!}
+{Speech 5 Answer 4}{}{What skins do you need?}
+
+[Text ukra]
+{Name}{}{Густав}
+{DescAliveShort}{}{Немолодой мужчина со скототыком в руке.}
+{DescAliveFull}{}{Густав, завхоз цеха. В руке у него скототык, который с удовольствием пустит при малейшем удобном случае.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 5}{}{знаком}
+{Speech 2}{}{Ты новенький? Я - Густав, заведующий материальными запасами производственного цеха. Работать готов?}
+{Speech 2 Answer 4}{}{Всегда рад работе, жду приказов, хозяин!}
+{Speech 2 Answer 3}{}{Нет, спасибо. Я лучше прогуляюсь.}
+{Speech 3}{}{Это неправильный ответ, скотина! Я сказал, работать!}
+{Speech 4}{}{Мне шкуры ящеров нужны. Тащи все, что достанешь. Плачу 15 монет за серебристую, 35 за золотую.}
+{Speech 5}{}{Шкуры достал?}
+{Speech 5 Answer 5}{}{Вот шкурка серебристого гекко. [Вы получили 15 монет]}
+{Speech 5 Answer 5*}{}{Вот шкурка золотого гекко. [Вы получили 35 монет]}
+{Speech 5 Answer Exit}{}{Уже бегу за шкурами!}
+{Speech 5 Answer 4}{}{А какие шкуры нужны?}

@@ -1,79 +1,100 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # не помогал
+    Demand Property Player QuestNewbieZakHeal == 0
+  Answer 3 # помогал
+    Demand Property Player QuestNewbieZakHeal == 1
 
-[dialog] 
-& 
-1 1000 None 1 # 
-2 1010 D _param p QuestNewbieZakHeal = 0 # 
-3 1020 D _param p QuestNewbieZakHeal = 1 @ 
-2 2000 None 0 # 
-4 2010 D _param p QuestNewbieZakHeal = 0 D _param p SkillSpeech > 24 R _param p QuestNewbieZakHeal = 1 R _param p Experience + 350 R _script Dialog::r_KillNPCNoKiller 1 111 # 
-4 2020 D _param p QuestNewbieZakHeal = 0 D _param p SkillRepair > 29 R _param p Experience + 350 R _param p QuestNewbieZakHeal + 350 R _script Dialog::r_KillNPCNoKiller 1 119 # 
-4 2030 D _param p SkillDoctor > 29 D _param p QuestNewbieZakHeal = 0 R _param p QuestNewbieZakHeal = 1 R _param p Experience + 350 R _script Dialog::r_KillNPCNoKiller 1 115 # 
-4 2040 D _param p SkillScience > 19 D _param p QuestNewbieZakHeal = 0 R _param p Experience + 350 R _param p QuestNewbieZakHeal = 1 R _script Dialog::r_KillNPCNoKiller 1 116 @ 
-3 3000 None 0 @ 
-4 4000 None 0 & 
+Speech 2 # У-а-а! У-у-у! Моя осень больна-а-а!!! [Размахив...
+  Answer 4 # Зак, просто открой рот, закрой глаза и засунь г...
+    Demand Property Player QuestNewbieZakHeal == 0
+    Demand Property Player SkillSpeech > 24
+    Result Property Player QuestNewbieZakHeal = 1
+    Result Property Player Experience += 350
+    Result Script Dialog::r_KillNPCNoKiller 111
+  Answer 4* # Зак, позволь помогу. Нужно просто взять вот эту...
+    Demand Property Player QuestNewbieZakHeal == 0
+    Demand Property Player SkillRepair > 29
+    Result Property Player Experience += 350
+    Result Property Player QuestNewbieZakHeal += 350
+    Result Script Dialog::r_KillNPCNoKiller 119
+  Answer 4** # Зак, позволь помогу. Давай ампутируем руку по ш...
+    Demand Property Player SkillDoctor > 29
+    Demand Property Player QuestNewbieZakHeal == 0
+    Result Property Player QuestNewbieZakHeal = 1
+    Result Property Player Experience += 350
+    Result Script Dialog::r_KillNPCNoKiller 115
+  Answer 4*** # Зак, позволь помогу. Кажется, тут где-то была к...
+    Demand Property Player SkillScience > 19
+    Demand Property Player QuestNewbieZakHeal == 0
+    Result Property Player Experience += 350
+    Result Property Player QuestNewbieZakHeal = 1
+    Result Script Dialog::r_KillNPCNoKiller 116
 
-[russ] 
-{100}{}{Зак} 
-{200}{}{Вы видите корчащегося от боли раба.} 
-{210}{}{Вы видите Зака, его кисть перемолота станком и ему грозит скорая смерть от потери крови. Он истошно вопит.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{не помогал} 
-{1020}{}{помогал} 
-{2000}{}{У-а-а! У-у-у! Моя осень больна-а-а!!! [Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]} 
-{2010}{}{Зак, просто открой рот, закрой глаза и засунь голову в станок, тебе там дадут чудесное лекарство  и боль в руке пройдет!} 
-{2020}{}{Зак, позволь помогу. Нужно просто взять вот эту газовую горелку и прижечь рану... [Направляете пламя на культю Зака]} 
-{2030}{}{Зак, позволь помогу. Давай ампутируем руку по шею, чтобы не так ужасно выглядело... [Попытаться ампутировать руку подручным тесаком]} 
-{2040}{}{Зак, позволь помогу. Кажется, тут где-то была кислота, можно прижечь рану... [Плещете из бутылки с кислотой на руку Зака]} 
-{3000}{}{Не подходить ко мне больше, злобный вивисектор!} 
-{4000}{}{А-А-а-а-А-а-А-А-аааааа!!!@@Моя больнаааа!@@Уа-а-А-А-а-а-Аааа!!!} 
-{100000000}{}{[Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]} 
-{100000001}{}{Уа-а-А-А-а-а-Аааа!!!} 
-{100000002}{}{У-а-а! У-у-у! Моя осень больна-а-а!!!} 
-{100000003}{}{А-А-а-а-А-а-А-А-аааааа!!!} 
-{100000004}{}{[Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]} 
-{100000005}{}{У-а-а! У-у-у! Моя осень больна-а-а!!!} 
+Speech 3 # Не подходить ко мне больше, злобный вивисектор!
 
-[engl] 
-{100}{}{Zach} 
-{1000}{}{Predialogue installations} 
-{1010}{}{не помогал} 
-{1020}{}{помогал} 
-{2000}{}{Aaaaaaaaah! Ooooooow! Me hurt very very much!!! [Waves a disfigured stump that once was his hand, splattering blood all over the floor]} 
-{2010}{}{Zach, just open your mouth, close your eyes and put your head into the machine. There's a wonderful medicine there that will make your hand grow back!} 
-{2020}{}{Zach, let me help you. We just need to sear your wound with this gas burner... [Direct the flame towards Zach]} 
-{2030}{}{Zach, let me help you. Let's amputate the hand up to the neck, so that it wouldn't look so awful... [Cut off Zach's arm with a piece of his torso]} 
-{2040}{}{Zach, let me help you. I have some acid here, we should sear the wound... [Pour acid on Zach's hand]} 
-{3000}{}{Don't come close, you merciless butcher!} 
-{4000}{}{A-a-a-a-a-a-ah!!!@@Hurts!@@Wha-a-a-a-a!!!} 
-{100000000}{}{[Waves a disfigured stump that once was his hand, splattering blood all over the floor]} 
-{100000001}{}{Wha-a-a-a-a!!!} 
-{100000002}{}{Aaaaaaaaah! Ooooooow! Me hurt very very much!!!} 
-{100000003}{}{A-a-a-a-a-a-ah!!!} 
-{100000004}{}{[Waves a disfigured stump that once was his hand, splattering blood all over the floor]} 
-{100000005}{}{Aaaaaaaaah! Ooooooow! Me hurt very very much!!!} 
+Speech 4 # А-А-а-а-А-а-А-А-аааааа!!!@@Моя больнаааа!@@Уа-а...
 
-[ukra] 
-{100}{}{Зак} 
-{200}{}{Вы видите корчащегося от боли раба.} 
-{210}{}{Вы видите Зака, его кисть перемолота станком и ему грозит скорая смерть от потери крови. Он истошно вопит.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{не помогал} 
-{1020}{}{помогал} 
-{2000}{}{У-а-а! У-у-у! Моя осень больна-а-а!!! [Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]} 
-{2010}{}{Зак, просто открой рот, закрой глаза и засунь голову в станок, тебе там дадут чудесное лекарство  и боль в руке пройдет!} 
-{2020}{}{Зак, позволь помогу. Нужно просто взять вот эту газовую горелку и прижечь рану... [Направляете пламя на культю Зака]} 
-{2030}{}{Зак, позволь помогу. Давай ампутируем руку по шею, чтобы не так ужасно выглядело... [Попытаться ампутировать руку подручным тесаком]} 
-{2040}{}{Зак, позволь помогу. Кажется, тут где-то была кислота, можно прижечь рану... [Плещете из бутылки с кислотой на руку Зака]} 
-{3000}{}{Не подходить ко мне больше, злобный вивисектор!} 
-{4000}{}{А-А-а-а-А-а-А-А-аааааа!!!@@Моя больнаааа!@@Уа-а-А-А-а-а-Аааа!!!} 
-{100000000}{}{[Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]} 
-{100000001}{}{Уа-а-А-А-а-а-Аааа!!!} 
-{100000002}{}{У-а-а! У-у-у! Моя осень больна-а-а!!!} 
-{100000003}{}{А-А-а-а-А-а-А-А-аааааа!!!} 
-{100000004}{}{[Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]} 
-{100000005}{}{У-а-а! У-у-у! Моя осень больна-а-а!!!} 
+[Text russ]
+{Name}{}{Зак}
+{DescAliveShort}{}{Вы видите корчащегося от боли раба.}
+{DescAliveFull}{}{Вы видите Зака, его кисть перемолота станком и ему грозит скорая смерть от потери крови. Он истошно вопит.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не помогал}
+{Speech 1 Answer 3}{}{помогал}
+{Speech 2}{}{У-а-а! У-у-у! Моя осень больна-а-а!!! [Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]}
+{Speech 2 Answer 4}{}{Зак, просто открой рот, закрой глаза и засунь голову в станок, тебе там дадут чудесное лекарство  и боль в руке пройдет!}
+{Speech 2 Answer 4*}{}{Зак, позволь помогу. Нужно просто взять вот эту газовую горелку и прижечь рану... [Направляете пламя на культю Зака]}
+{Speech 2 Answer 4**}{}{Зак, позволь помогу. Давай ампутируем руку по шею, чтобы не так ужасно выглядело... [Попытаться ампутировать руку подручным тесаком]}
+{Speech 2 Answer 4***}{}{Зак, позволь помогу. Кажется, тут где-то была кислота, можно прижечь рану... [Плещете из бутылки с кислотой на руку Зака]}
+{Speech 3}{}{Не подходить ко мне больше, злобный вивисектор!}
+{Speech 4}{}{А-А-а-а-А-а-А-А-аааааа!!!@@Моя больнаааа!@@Уа-а-А-А-а-а-Аааа!!!}
+{100000000}{}{[Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]}
+{100000001}{}{Уа-а-А-А-а-а-Аааа!!!}
+{100000002}{}{У-а-а! У-у-у! Моя осень больна-а-а!!!}
+{100000003}{}{А-А-а-а-А-а-А-А-аааааа!!!}
+{100000004}{}{[Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]}
+{100000005}{}{У-а-а! У-у-у! Моя осень больна-а-а!!!}
+
+[Text engl]
+{Name}{}{Zach}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не помогал}
+{Speech 1 Answer 3}{}{помогал}
+{Speech 2}{}{Aaaaaaaaah! Ooooooow! Me hurt very very much!!! [Waves a disfigured stump that once was his hand, splattering blood all over the floor]}
+{Speech 2 Answer 4}{}{Zach, just open your mouth, close your eyes and put your head into the machine. There's a wonderful medicine there that will make your hand grow back!}
+{Speech 2 Answer 4*}{}{Zach, let me help you. We just need to sear your wound with this gas burner... [Direct the flame towards Zach]}
+{Speech 2 Answer 4**}{}{Zach, let me help you. Let's amputate the hand up to the neck, so that it wouldn't look so awful... [Cut off Zach's arm with a piece of his torso]}
+{Speech 2 Answer 4***}{}{Zach, let me help you. I have some acid here, we should sear the wound... [Pour acid on Zach's hand]}
+{Speech 3}{}{Don't come close, you merciless butcher!}
+{Speech 4}{}{A-a-a-a-a-a-ah!!!@@Hurts!@@Wha-a-a-a-a!!!}
+{100000000}{}{[Waves a disfigured stump that once was his hand, splattering blood all over the floor]}
+{100000001}{}{Wha-a-a-a-a!!!}
+{100000002}{}{Aaaaaaaaah! Ooooooow! Me hurt very very much!!!}
+{100000003}{}{A-a-a-a-a-a-ah!!!}
+{100000004}{}{[Waves a disfigured stump that once was his hand, splattering blood all over the floor]}
+{100000005}{}{Aaaaaaaaah! Ooooooow! Me hurt very very much!!!}
+
+[Text ukra]
+{Name}{}{Зак}
+{DescAliveShort}{}{Вы видите корчащегося от боли раба.}
+{DescAliveFull}{}{Вы видите Зака, его кисть перемолота станком и ему грозит скорая смерть от потери крови. Он истошно вопит.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не помогал}
+{Speech 1 Answer 3}{}{помогал}
+{Speech 2}{}{У-а-а! У-у-у! Моя осень больна-а-а!!! [Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]}
+{Speech 2 Answer 4}{}{Зак, просто открой рот, закрой глаза и засунь голову в станок, тебе там дадут чудесное лекарство  и боль в руке пройдет!}
+{Speech 2 Answer 4*}{}{Зак, позволь помогу. Нужно просто взять вот эту газовую горелку и прижечь рану... [Направляете пламя на культю Зака]}
+{Speech 2 Answer 4**}{}{Зак, позволь помогу. Давай ампутируем руку по шею, чтобы не так ужасно выглядело... [Попытаться ампутировать руку подручным тесаком]}
+{Speech 2 Answer 4***}{}{Зак, позволь помогу. Кажется, тут где-то была кислота, можно прижечь рану... [Плещете из бутылки с кислотой на руку Зака]}
+{Speech 3}{}{Не подходить ко мне больше, злобный вивисектор!}
+{Speech 4}{}{А-А-а-а-А-а-А-А-аааааа!!!@@Моя больнаааа!@@Уа-а-А-А-а-а-Аааа!!!}
+{100000000}{}{[Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]}
+{100000001}{}{Уа-а-А-А-а-а-Аааа!!!}
+{100000002}{}{У-а-а! У-у-у! Моя осень больна-а-а!!!}
+{100000003}{}{А-А-а-а-А-а-А-А-аааааа!!!}
+{100000004}{}{[Размахивает обезображенной культей, разбрызгивая струйки крови в разные стороны]}
+{100000005}{}{У-а-а! У-у-у! Моя осень больна-а-а!!!}

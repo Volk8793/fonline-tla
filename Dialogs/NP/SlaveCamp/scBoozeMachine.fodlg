@@ -1,85 +1,109 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 2 # Разрешение на использование дано
+    Demand Property Player QuestNewbieHilarioFirewood == 3
+  Answer 5 # Нет разрешения
+    Demand Property Player QuestNewbieHilarioFirewood != 3
 
-[dialog] 
-& 
-1 1000 None 1 # 
-2 1010 D _param p QuestNewbieHilarioFirewood = 3 # 
-5 1020 D _param p QuestNewbieHilarioFirewood ! 3 @ 
-2 2000 None 0 # 
-3 2010 D _item p mutated_fruit > 1 D _item p bottle_full > 2 R _item p mutated_fruit - 2 R _item p bottle_full - 3 # 
-0 2020 # 
-0 2030 D _item p bottle_full > 2 D _item p mutated_fruit < 2 # 
-0 2040 D _item p bottle_full < 3 D _item p mutated_fruit > 1 # 
-0 2050 D _item p bottle_full < 3 D _item p mutated_fruit < 2 @ 
-3 3000 None 0 # 
-4 3010 D _item p firewood > 0 D _item p lighter > 0 R _item p firewood - 1 # 
-0 3020 D _item p firewood > 0 D _item p lighter < 1 R _item p mutated_fruit + 2 R _item p bottle_full + 2 # 
-0 3030 D _item p firewood < 1 R _item p bottle_full + 2 R _item p mutated_fruit + 2 @ 
-4 4000 None 0 # 
-0 4010 R _item p booze + 10 R _script Dialog::r_InfoMessage 1 1 R _param p Experience + 40 @ 
-5 5000 None 0 & 
+Speech 2 # [Вы осматриваете аппарат. Нужно пару мутафрукто...
+  Answer 3 # [Заливаете воду в аппарат и бросаете пару фруктов]
+    Demand Item Player mutated_fruit > 1
+    Demand Item Player bottle_full > 2
+    Result Item Player mutated_fruit -= 2
+    Result Item Player bottle_full -= 3
+  Answer Exit # [Уходите]
+  Answer Exit* # [У вас не хватает фруктов. Уходите]
+    Demand Item Player bottle_full > 2
+    Demand Item Player mutated_fruit < 2
+  Answer Exit** # [Воды маловато. Уходите]
+    Demand Item Player bottle_full < 3
+    Demand Item Player mutated_fruit > 1
+  Answer Exit*** # [У вас не хватает ингридиентов. Уходите]
+    Demand Item Player bottle_full < 3
+    Demand Item Player mutated_fruit < 2
 
-[russ] 
-{100}{}{none} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Разрешение на использование дано} 
-{1020}{}{Нет разрешения} 
-{2000}{}{[Вы осматриваете аппарат. Нужно пару мутафруктов, по возможности переспелых или подгнивших, так лучше бродить будут. Ну и конечно воды литра три]} 
-{2010}{}{[Заливаете воду в аппарат и бросаете пару фруктов]} 
-{2020}{}{[Уходите]} 
-{2030}{}{[У вас не хватает фруктов. Уходите]} 
-{2040}{}{[Воды маловато. Уходите]} 
-{2050}{}{[У вас не хватает ингридиентов. Уходите]} 
-{3000}{}{[Так, топка. А здесь растапливаются дрова]} 
-{3010}{}{[Укладываете поленья в топке и поджигаете]} 
-{3020}{}{[Укладываете поленья в топке... и понимаете что забыли зажигалку. Дрова нужно чем-то поджечь. Забираете фрукты и дрова и сливаете воду обратно в бутылку]} 
-{3030}{}{[Так... А про дрова-то вы кажется и забыли. Забираете фрукты и сливаете воду обратно в бутылку]} 
-{4000}{}{[Вода закипает. Аппарат фыркает и пыхтит, а вы начинаете чувствовать характерный запах браги]} 
-{4010}{}{[Подставляете бутыли под капающий горячий самогон]} 
-{5000}{}{[Лучше не трогать аппарат без разрешения бармена]} 
-{100000001}{}{Вам удалось выгнать немного самогона.} 
+Speech 3 # [Так, топка. А здесь растапливаются дрова]
+  Answer 4 # [Укладываете поленья в топке и поджигаете]
+    Demand Item Player firewood > 0
+    Demand Item Player lighter > 0
+    Result Item Player firewood -= 1
+  Answer Exit # [Укладываете поленья в топке... и понимаете что...
+    Demand Item Player firewood > 0
+    Demand Item Player lighter < 1
+    Result Item Player mutated_fruit += 2
+    Result Item Player bottle_full += 2
+  Answer Exit* # [Так... А про дрова-то вы кажется и забыли. Заб...
+    Demand Item Player firewood < 1
+    Result Item Player bottle_full += 2
+    Result Item Player mutated_fruit += 2
 
-[engl] 
-{100}{}{none} 
-{1000}{}{Predialogue installations} 
-{1010}{}{the Permission to use is given} 
-{1020}{}{Нет разрешения} 
-{2000}{}{[You examine the machine. You need a couple of mutated fruits, better overriped and slightly rotten ones for the best fermentation. And of course three litres of water]} 
-{2010}{}{[Pour water into the machine and throw in a couple of mutated fruits]} 
-{2020}{}{[Leave]} 
-{2030}{}{[You don't have enough mutated fruits. Leave]} 
-{2040}{}{[You don't have enough water. Leave]} 
-{2050}{}{[You don't have the ingredients. Leave]} 
-{3000}{}{[Here's the fire chamber. The wood is kindled here]} 
-{3010}{}{[You put firewood into the fire chamber and light it up]} 
-{3020}{}{[You put firewood into the fire chamber... and realize that you've forgotten the lighter. You take back all your stuff and leave]} 
-{3030}{}{[Oops... You've forgotten about firewood. You take back all your stuff and leave]} 
-{4000}{}{[The water is boiling. The still is  puffing and you smell a whiff of moonshine]} 
-{4010}{}{[You place the bottles under dripping hot booze]} 
-{5000}{}{[Better not to touch it without barman's permission]} 
-{100000001}{}{You've distilled some booze.} 
+Speech 4 # [Вода закипает. Аппарат фыркает и пыхтит, а вы ...
+  Answer Exit # [Подставляете бутыли под капающий горячий самогон]
+    Result Item Player booze += 10
+    Result Script Dialog::r_InfoMessage 1
+    Result Property Player Experience += 40
 
-[ukra] 
-{100}{}{none} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Разрешение на использование дано} 
-{1020}{}{Нет разрешения} 
-{2000}{}{[Вы осматриваете аппарат. Нужно пару мутафруктов, по возможности переспелых или подгнивших, так лучше бродить будут. Ну и конечно воды литра три]} 
-{2010}{}{[Заливаете воду в аппарат и бросаете пару фруктов]} 
-{2020}{}{[Уходите]} 
-{2030}{}{[У вас не хватает фруктов. Уходите]} 
-{2040}{}{[Воды маловато. Уходите]} 
-{2050}{}{[У вас не хватает ингридиентов. Уходите]} 
-{3000}{}{[Так, топка. А здесь растапливаются дрова]} 
-{3010}{}{[Укладываете поленья в топке и поджигаете]} 
-{3020}{}{[Укладываете поленья в топке... и понимаете что забыли зажигалку. Дрова нужно чем-то поджечь. Забираете фрукты и дрова и сливаете воду обратно в бутылку]} 
-{3030}{}{[Так... А про дрова-то вы кажется и забыли. Забираете фрукты и сливаете воду обратно в бутылку]} 
-{4000}{}{[Вода закипает. Аппарат фыркает и пыхтит, а вы начинаете чувствовать характерный запах браги]} 
-{4010}{}{[Подставляете бутыли под капающий горячий самогон]} 
-{5000}{}{Dialog text} 
-{100000001}{}{Вам удалось выгнать немного самогона.} 
+Speech 5 # [Лучше не трогать аппарат без разрешения бармена]
 
+[Text russ]
+{Name}{}{none}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Разрешение на использование дано}
+{Speech 1 Answer 5}{}{Нет разрешения}
+{Speech 2}{}{[Вы осматриваете аппарат. Нужно пару мутафруктов, по возможности переспелых или подгнивших, так лучше бродить будут. Ну и конечно воды литра три]}
+{Speech 2 Answer 3}{}{[Заливаете воду в аппарат и бросаете пару фруктов]}
+{Speech 2 Answer Exit}{}{[Уходите]}
+{Speech 2 Answer Exit*}{}{[У вас не хватает фруктов. Уходите]}
+{Speech 2 Answer Exit**}{}{[Воды маловато. Уходите]}
+{Speech 2 Answer Exit***}{}{[У вас не хватает ингридиентов. Уходите]}
+{Speech 3}{}{[Так, топка. А здесь растапливаются дрова]}
+{Speech 3 Answer 4}{}{[Укладываете поленья в топке и поджигаете]}
+{Speech 3 Answer Exit}{}{[Укладываете поленья в топке... и понимаете что забыли зажигалку. Дрова нужно чем-то поджечь. Забираете фрукты и дрова и сливаете воду обратно в бутылку]}
+{Speech 3 Answer Exit*}{}{[Так... А про дрова-то вы кажется и забыли. Забираете фрукты и сливаете воду обратно в бутылку]}
+{Speech 4}{}{[Вода закипает. Аппарат фыркает и пыхтит, а вы начинаете чувствовать характерный запах браги]}
+{Speech 4 Answer Exit}{}{[Подставляете бутыли под капающий горячий самогон]}
+{Speech 5}{}{[Лучше не трогать аппарат без разрешения бармена]}
+{100000001}{}{Вам удалось выгнать немного самогона.}
+
+[Text engl]
+{Name}{}{none}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{the Permission to use is given}
+{Speech 1 Answer 5}{}{Нет разрешения}
+{Speech 2}{}{[You examine the machine. You need a couple of mutated fruits, better overriped and slightly rotten ones for the best fermentation. And of course three litres of water]}
+{Speech 2 Answer 3}{}{[Pour water into the machine and throw in a couple of mutated fruits]}
+{Speech 2 Answer Exit}{}{[Leave]}
+{Speech 2 Answer Exit*}{}{[You don't have enough mutated fruits. Leave]}
+{Speech 2 Answer Exit**}{}{[You don't have enough water. Leave]}
+{Speech 2 Answer Exit***}{}{[You don't have the ingredients. Leave]}
+{Speech 3}{}{[Here's the fire chamber. The wood is kindled here]}
+{Speech 3 Answer 4}{}{[You put firewood into the fire chamber and light it up]}
+{Speech 3 Answer Exit}{}{[You put firewood into the fire chamber... and realize that you've forgotten the lighter. You take back all your stuff and leave]}
+{Speech 3 Answer Exit*}{}{[Oops... You've forgotten about firewood. You take back all your stuff and leave]}
+{Speech 4}{}{[The water is boiling. The still is  puffing and you smell a whiff of moonshine]}
+{Speech 4 Answer Exit}{}{[You place the bottles under dripping hot booze]}
+{Speech 5}{}{[Better not to touch it without barman's permission]}
+{100000001}{}{You've distilled some booze.}
+
+[Text ukra]
+{Name}{}{none}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Разрешение на использование дано}
+{Speech 1 Answer 5}{}{Нет разрешения}
+{Speech 2}{}{[Вы осматриваете аппарат. Нужно пару мутафруктов, по возможности переспелых или подгнивших, так лучше бродить будут. Ну и конечно воды литра три]}
+{Speech 2 Answer 3}{}{[Заливаете воду в аппарат и бросаете пару фруктов]}
+{Speech 2 Answer Exit}{}{[Уходите]}
+{Speech 2 Answer Exit*}{}{[У вас не хватает фруктов. Уходите]}
+{Speech 2 Answer Exit**}{}{[Воды маловато. Уходите]}
+{Speech 2 Answer Exit***}{}{[У вас не хватает ингридиентов. Уходите]}
+{Speech 3}{}{[Так, топка. А здесь растапливаются дрова]}
+{Speech 3 Answer 4}{}{[Укладываете поленья в топке и поджигаете]}
+{Speech 3 Answer Exit}{}{[Укладываете поленья в топке... и понимаете что забыли зажигалку. Дрова нужно чем-то поджечь. Забираете фрукты и дрова и сливаете воду обратно в бутылку]}
+{Speech 3 Answer Exit*}{}{[Так... А про дрова-то вы кажется и забыли. Забираете фрукты и сливаете воду обратно в бутылку]}
+{Speech 4}{}{[Вода закипает. Аппарат фыркает и пыхтит, а вы начинаете чувствовать характерный запах браги]}
+{Speech 4 Answer Exit}{}{[Подставляете бутыли под капающий горячий самогон]}
+{Speech 5}{}{Dialog text}
+{100000001}{}{Вам удалось выгнать немного самогона.}

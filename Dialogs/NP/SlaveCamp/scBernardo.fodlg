@@ -1,442 +1,723 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 2
+    Demand Property Player Intellect > 0
 
-[dialog] 
-& 
-1 1000 None 1 # 
-2 1010 D _param p Intellect > 0 @ 
-2 2000 None 0 # 
-3 2010 D _param p Intellect > 3 # 
-3 2020 D _param p Intellect > 3 D _param p QuestNewbieBernardoLjCount < 25 # 
-11 2030 D _param p Intellect > 3 D _param p QuestNewbieBernardoPelt = 0 # 
-17 2040 D _param p Intellect > 3 D _param p QuestNewbieBernardoPelt = 1 D _param p QuestNewbieBernardoPCount < 100 # 
-2 2050 D _param p Intellect < 4 # 
-3 2060 D _param p Intellect < 4 D _param p QuestNewbieBernardoLjCount < 25 # 
-11 2070 D _param p Intellect < 4 D _param p QuestNewbieBernardoPelt = 0 # 
-17 2080 D _param p Intellect < 4 D _param p QuestNewbieBernardoPelt = 1 D _param p QuestNewbieBernardoPCount < 100 # 
-10 2090 D _param p QuestNewbieBernardoLjCount > 24 D _param p Intellect > 3 # 
-10 2100 D _param p QuestNewbieBernardoLjCount > 24 D _param p Intellect < 4 # 
-18 2110 D _param p Intellect > 3 D _param p QuestNewbieBernardoPCount > 99 D _param p QuestNewbieBernardoPelt = 1 R _param p QuestNewbieBernardoPelt = 2 # 
-18 2120 D _param p Intellect < 4 D _param p QuestNewbieBernardoPCount > 99 D _param p QuestNewbieBernardoPelt = 1 R _param p QuestNewbieBernardoPelt = 2 # 
-20 2130 D _param p QuestNewbieBernardoFlStolen = 0 D _param p Intellect > 3 D _param p QuestNewbiePetraKnife = 1 D _param p QuestNewbieBernardoKnifeSharpen = 0 # 
-19 2140 D _param p QuestNewbieBernardoFlStolen = 1 D _param p Intellect > 3 D _param p QuestNewbiePetraKnife = 1 D _param p QuestNewbieBernardoFlint < 3 D _param p QuestNewbieBernardoKnifeSharpen = 0 # 
-20 2150 D _param p QuestNewbieBernardoFlStolen = 0 D _param p Intellect < 4 D _param p QuestNewbiePetraKnife = 1 D _param p QuestNewbieBernardoKnifeSharpen = 0 # 
-19 2160 D _param p QuestNewbieBernardoFlStolen = 1 D _param p Intellect < 4 D _param p QuestNewbiePetraKnife = 1 D _param p QuestNewbieBernardoFlint < 3 D _param p QuestNewbieBernardoKnifeSharpen = 0 # 
-20 2170 D _param p Intellect > 3 D _param p QuestNewbieBernardoFlint = 3 D _param p QuestNewbiePetraKnife = 1 D _param p QuestNewbieBernardoFlStolen = 1 D _param p QuestNewbieBernardoKnifeSharpen = 0 # 
-20 2180 D _param p Intellect < 4 D _param p QuestNewbieBernardoFlint = 3 D _param p QuestNewbiePetraKnife = 1 D _param p QuestNewbieBernardoFlStolen = 1 D _param p QuestNewbieBernardoKnifeSharpen = 0 # 
-22 2190 D _param p Intellect > 3 D _param p QuestNewbieBernardoFlint = 1 D _item p flint > 0 R _item p flint - 1 # 
-22 2200 D _param p Intellect < 4 D _param p QuestNewbieBernardoFlint = 1 D _item p flint > 0 R _item p flint - 1 # 
-2 2210 D _param p Intellect > 3 D _param p QuestNewbieBernardoFlint = 1 # 
-2 2220 D _param p Intellect < 4 D _param p QuestNewbieBernardoFlint = 1 # 
-2 2230 D _param p QuestNewbiePetraKnife = 4 D _param p SkillSteal > 29 D _param p QuestNewbieBernardoFlStolen = 0 R _item p flint + 1 R _param p QuestNewbieBernardoFlStolen = 1 # 
-2 2240 D _param p QuestNewbieBenderFlint = 1 D _param p SkillSteal > 29 D _param p QuestNewbieBernardoFlStolen = 0 R _param p QuestNewbieBernardoFlStolen = 1 R _item p flint + 1 @ 
-3 3000 None 0 # 
-4 3010 D _param p Intellect > 3 # 
-5 3020 D _param p Intellect > 3 # 
-0 3030 # 
-4 3040 D _param p Intellect < 4 # 
-5 3050 D _param p Intellect < 4 @ 
-4 4000 None 0 # 
-6 4010 D _param p Intellect > 3 D _item p bottle_caps > 399 D _item p rope > 0 D _item p gecko_pelt > 1 D _item p leather_jacket > 0 D _item p bottle_full > 0 R _item p bottle_caps - 400 R _item p bottle_full - 1 R _item p rope - 1 R _item p gecko_pelt - 2 R _item p leather_jacket - 1 # 
-2 4020 D _param p Intellect > 3 # 
-6 4030 D _param p Intellect < 4 D _item p bottle_caps > 399 D _item p rope > 0 D _item p gecko_pelt > 1 D _item p leather_jacket > 0 D _item p bottle_full > 0 R _item p bottle_caps - 400 R _item p bottle_full - 1 R _item p rope - 1 R _item p gecko_pelt - 2 R _item p leather_jacket - 1 # 
-2 4040 D _param p Intellect < 4 # 
-6 4050 D _param p Intellect > 3 D _item p bottle_caps > 299 D _param p SkillSpeech > 29 D _item p rope > 0 D _item p gecko_pelt > 1 D _item p leather_jacket > 0 D _item p bottle_full > 0 R _item p bottle_caps - 300 R _item p bottle_full - 1 R _item p rope - 1 R _item p gecko_pelt - 2 R _item p leather_jacket - 1 @ 
-5 5000 None 0 # 
-8 5010 D _param p Intellect > 3 D _item p bottle_caps > 399 D _item p rope > 2 D _item p gecko_pelt > 1 D _item p bottle_full > 0 R _item p bottle_caps - 400 R _item p bottle_full - 1 R _item p rope - 3 R _item p gecko_pelt - 2 # 
-2 5020 D _param p Intellect > 3 # 
-8 5030 D _param p Intellect < 4 D _item p bottle_caps > 399 D _item p rope > 2 D _item p gecko_pelt > 1 D _item p bottle_full > 0 R _item p bottle_caps - 400 R _item p bottle_full - 1 R _item p rope - 3 R _item p gecko_pelt - 2 # 
-2 5040 D _param p Intellect < 4 # 
-8 5050 D _param p Intellect > 3 D _item p bottle_caps > 299 D _param p SkillSpeech > 29 D _item p rope > 2 D _item p gecko_pelt > 1 D _item p bottle_full > 0 R _item p bottle_caps - 300 R _item p bottle_full - 1 R _item p rope - 3 R _item p gecko_pelt - 2 @ 
-6 6000 None 0 # 
-7 6010 @ 
-7 7000 None 0 # 
-2 7010 D _param p Intellect > 3 R _param p QuestNewbieBernardoLjCount + 1 R _item p cured_leather_armor + 1 # 
-2 7020 D _param p Intellect < 4 R _param p QuestNewbieBernardoLjCount + 1 R _item p cured_leather_armor + 1 @ 
-8 8000 None 0 # 
-9 8010 @ 
-9 9000 None 0 # 
-2 9010 D _param p Intellect > 3 R _item p leather_armor + 1 R _param p QuestNewbieBernardoLjCount + 1 # 
-2 9020 D _param p Intellect < 4 R _item p leather_armor + 1 R _param p QuestNewbieBernardoLjCount + 1 @ 
-10 10000 None 0 # 
-2 10010 D _param p Intellect > 3 # 
-2 10020 D _param p Intellect < 4 @ 
-11 11000 None 0 # 
-12 11010 @ 
-12 12000 None 0 # 
-0 12010 D _param p QuestNewbieBernardoPelt = 0 D _param p Intellect > 3 D _param p Intellect > 3 R _param p QuestNewbieBernardoPelt = 1 # 
-2 12020 D _param p Intellect > 3 R _param p QuestNewbieBernardoPelt = 3 # 
-0 12030 D _param p QuestNewbieBernardoPelt = 0 D _param p Intellect > 3 D _param p Intellect < 4 R _param p QuestNewbieBernardoPelt = 1 # 
-2 12040 D _param p Intellect < 4 D _param p Intellect < 4 R _param p QuestNewbieBernardoPelt = 3 # 
-14 12050 D _param p PerkGeckoSkinning < 1 D _param p Intellect > 3 # 
-14 12060 D _param p PerkGeckoSkinning < 1 D _param p Intellect < 4 @ 
-14 13000 None 0 # 
-0 13010 @ 
-17 14000 None 0 # 
-17 14010 D _item p gecko_pelt > 0 R _param p QuestNewbieBernardoPCount + 1 R _param p Experience + 15 R _item p bottle_caps + 15 R _item p gecko_pelt - 1 # 
-17 14020 D _item p golden_gecko_pelt > 0 R _param p QuestNewbieBernardoPCount + 1 R _param p Experience + 15 R _item p bottle_caps + 35 R _item p golden_gecko_pelt - 1 # 
-17 14030 D _item p gecko_pelt > 4 R _param p QuestNewbieBernardoPCount + 4 R _param p Experience + 100 R _item p bottle_caps + 75 R _item p gecko_pelt - 5 # 
-17 14040 D _item p golden_gecko_pelt > 4 R _param p QuestNewbieBernardoPCount + 4 R _param p Experience + 100 R _item p bottle_caps + 180 R _item p golden_gecko_pelt - 5 # 
-17 14050 D _item p gecko_pelt > 0 D _param p SkillSpeech > 29 R _param p QuestNewbieBernardoPCount + 1 R _param p Experience + 15 R _item p bottle_caps + 20 R _item p gecko_pelt - 1 # 
-17 14060 D _item p golden_gecko_pelt > 0 D _param p SkillSpeech > 29 R _param p QuestNewbieBernardoPCount + 1 R _param p Experience + 15 R _item p bottle_caps + 40 R _item p golden_gecko_pelt - 1 # 
-17 14070 D _item p gecko_pelt > 4 D _param p SkillSpeech > 29 R _param p QuestNewbieBernardoPCount + 4 R _param p Experience + 100 R _item p bottle_caps + 100 R _item p gecko_pelt - 5 # 
-17 14080 D _item p golden_gecko_pelt > 4 D _param p SkillSpeech > 29 R _param p QuestNewbieBernardoPCount + 4 R _param p Experience + 100 R _item p bottle_caps + 200 R _item p golden_gecko_pelt - 5 # 
-2 14090 @ 
-18 15000 None 0 # 
-2 15010 D _param p Intellect > 3 # 
-2 15020 D _param p Intellect < 4 @ 
-19 16000 None 0 # 
-2 16010 D _param p Intellect > 3 R _param p QuestNewbieBernardoFlint = 1 # 
-2 16020 D _param p Intellect > 3 R _param p QuestNewbieBernardoFlint = 2 # 
-20 16030 D _param p Intellect > 3 D _item p flint > 0 R _item p flint - 1 R _param p QuestNewbieBernardoFlint = 3 R _param n Experience + 150 # 
-2 16040 D _param p Intellect < 4 R _param p QuestNewbieBernardoFlint = 1 # 
-2 16050 D _param p Intellect < 4 R _param p QuestNewbieBernardoFlint = 2 # 
-20 16060 D _param p Intellect < 4 D _item p flint > 0 R _item p flint - 1 R _param p QuestNewbieBernardoFlint = 3 R _param n Experience + 150 @ 
-20 17000 None 0 # 
-21 17010 D _item p knife > 0 R _item p knife - 1 R _item p combat_knife + 1 R _param p QuestNewbieBernardoKnifeSharpen = 1 # 
-0 17020 D _param p Intellect > 3 # 
-0 17030 D _param p Intellect < 4 @ 
-21 18000 None 0 # 
-0 18010 @ 
-22 19000 None 0 # 
-2 19010 D _param p Intellect > 3 R _item p bottle_caps + 50 R _param p Experience + 150 R _param p QuestNewbieBernardoFlint = 3 # 
-2 19020 D _param p Intellect < 4 R _item p bottle_caps + 50 R _param p Experience + 150 R _param p QuestNewbieBernardoFlint = 3 # 
-2 19030 D _param p Intellect > 3 D _param p SkillSpeech > 29 R _item p bottle_caps + 100 R _param p Experience + 150 R _param p QuestNewbieBernardoFlint = 3 # 
-2 19040 D _param p Intellect < 4 D _param p SkillSpeech > 29 R _item p bottle_caps + 100 R _param p Experience + 150 R _param p QuestNewbieBernardoFlint = 3 & 
+Speech 2 # Чем Бернардо тебе может помочь?@@Что ты хотел@s...
+  Answer 3 # Привет, что ты делаешь здесь?@@Привет, а чем ты...
+    Demand Property Player Intellect > 3
+  Answer 3* # Бернардо, сошьёшь мне куртку?
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieBernardoLjCount < 25
+  Answer 11 # Подзаработать хочу. Помощь не нужна?@@Помощь не...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieBernardoPelt == 0
+  Answer 17 # Я тебе шкуры прин@sex@|ёс|есла|.@@Ты шкуры прос...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieBernardoPelt == 1
+    Demand Property Player QuestNewbieBernardoPCount < 100
+  Answer 2 # Здрасте! Ты чё?@@Хто твоя здеся?
+    Demand Property Player Intellect < 4
+  Answer 3** # Моя хочеть одежду! Твоя помогать?
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieBernardoLjCount < 25
+  Answer 11* # Моя хочит дениг! Моя работник!
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieBernardoPelt == 0
+  Answer 17* # Моя принёс шкур! Давай денюх!
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieBernardoPelt == 1
+    Demand Property Player QuestNewbieBernardoPCount < 100
+  Answer 10 # Бернардо, сошьёшь мне куртку?
+    Demand Property Player QuestNewbieBernardoLjCount > 24
+    Demand Property Player Intellect > 3
+  Answer 10* # Моя хочеть одежду! Твоя помогать?
+    Demand Property Player QuestNewbieBernardoLjCount > 24
+    Demand Property Player Intellect < 4
+  Answer 18 # Я тебе шкуры прин@sex@|ёс|есла|.@@Ты шкуры прос...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieBernardoPCount > 99
+    Demand Property Player QuestNewbieBernardoPelt == 1
+    Result Property Player QuestNewbieBernardoPelt = 2
+  Answer 18* # Моя принёс шкур! Давай денюх!
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieBernardoPCount > 99
+    Demand Property Player QuestNewbieBernardoPelt == 1
+    Result Property Player QuestNewbieBernardoPelt = 2
+  Answer 20 # Петра попросила заточить для неё нож...
+    Demand Property Player QuestNewbieBernardoFlStolen == 0
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbiePetraKnife == 1
+    Demand Property Player QuestNewbieBernardoKnifeSharpen == 0
+  Answer 19 # Петра попросила заточить для неё нож...
+    Demand Property Player QuestNewbieBernardoFlStolen == 1
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbiePetraKnife == 1
+    Demand Property Player QuestNewbieBernardoFlint < 3
+    Demand Property Player QuestNewbieBernardoKnifeSharpen == 0
+  Answer 20* # Петра хотеть острый ножик! Точи ножик!
+    Demand Property Player QuestNewbieBernardoFlStolen == 0
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbiePetraKnife == 1
+    Demand Property Player QuestNewbieBernardoKnifeSharpen == 0
+  Answer 19* # Петра хотеть острый ножик! Точи ножик!
+    Demand Property Player QuestNewbieBernardoFlStolen == 1
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbiePetraKnife == 1
+    Demand Property Player QuestNewbieBernardoFlint < 3
+    Demand Property Player QuestNewbieBernardoKnifeSharpen == 0
+  Answer 20** # Петра попросила заточить для неё нож...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieBernardoFlint == 3
+    Demand Property Player QuestNewbiePetraKnife == 1
+    Demand Property Player QuestNewbieBernardoFlStolen == 1
+    Demand Property Player QuestNewbieBernardoKnifeSharpen == 0
+  Answer 20*** # Петра хотеть острый ножик! Точи ножик!
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieBernardoFlint == 3
+    Demand Property Player QuestNewbiePetraKnife == 1
+    Demand Property Player QuestNewbieBernardoFlStolen == 1
+    Demand Property Player QuestNewbieBernardoKnifeSharpen == 0
+  Answer 22 # Я принёс кремень. Вот бери.
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieBernardoFlint == 1
+    Demand Item Player flint > 0
+    Result Item Player flint -= 1
+  Answer 22* # Моя притаскивать кремль. Бери.
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieBernardoFlint == 1
+    Demand Item Player flint > 0
+    Result Item Player flint -= 1
+  Answer 2* # Ты, знаешь. Я, пожалуй, не стану искать кремень...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieBernardoFlint == 1
+  Answer 2** # Моя ни будет приносить кремль! Сам носи кремль!
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieBernardoFlint == 1
+  Answer 2*** # [Вы видите лежащий на краю стола кремень. Пока ...
+    Demand Property Player QuestNewbiePetraKnife == 4
+    Demand Property Player SkillSteal > 29
+    Demand Property Player QuestNewbieBernardoFlStolen == 0
+    Result Item Player flint += 1
+    Result Property Player QuestNewbieBernardoFlStolen = 1
+  Answer 2**** # [На краю стола лежит кусок кремня. Аккуратно бе...
+    Demand Property Player QuestNewbieBenderFlint == 1
+    Demand Property Player SkillSteal > 29
+    Demand Property Player QuestNewbieBernardoFlStolen == 0
+    Result Property Player QuestNewbieBernardoFlStolen = 1
+    Result Item Player flint += 1
 
-[russ] 
-{100}{}{Бернардо} 
-{200}{}{Вы видите Бернардо.} 
-{210}{}{Вы видите Бернардо, одного из бывших солдат, а ныне скорняка на Ферме.} 
-{220}{}{Вы видите Бернардо.} 
-{230}{}{Вы видите Бернардо, одного из бывших солдат, а ныне скорняка на Ферме. Что-то с ним случилось.} 
-{240}{}{Вы видите Бернардо.} 
-{250}{}{Вы видите труп Бернардо, одного из бывших солдат, а ныне мёртвого скорняка на ферме.} 
-{260}{}{Вы видите Бернардо.} 
-{270}{}{Вы видите останки жестоко убитого Бернардо, одного из бывших солдат, охранявших ферму.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{ } 
-{2000}{}{Чем Бернардо тебе может помочь?@@Что ты хотел@sex@|||а| от Бернардо?} 
-{2010}{}{Привет, что ты делаешь здесь?@@Привет, а чем ты занимаешься?} 
-{2020}{}{Бернардо, сошьёшь мне куртку?} 
-{2030}{}{Подзаработать хочу. Помощь не нужна?@@Помощь не требуется? Я б поработал@sex@|||а|.} 
-{2040}{}{Я тебе шкуры прин@sex@|ёс||есла|.@@Ты шкуры просил.@@Ты сказал, что тебе шкуры нужны...} 
-{2050}{}{Здрасте! Ты чё?@@Хто твоя здеся?} 
-{2060}{}{Моя хочеть одежду! Твоя помогать?} 
-{2070}{}{Моя хочит дениг! Моя работник!} 
-{2080}{}{Моя принёс шкур! Давай денюх!} 
-{2090}{}{Бернардо, сошьёшь мне куртку?} 
-{2100}{}{Моя хочеть одежду! Твоя помогать?} 
-{2110}{}{Я тебе шкуры прин@sex@|ёс||есла|.@@Ты шкуры просил.@@Ты сказал, что тебе шкуры нужны...} 
-{2120}{}{Моя принёс шкур! Давай денюх!} 
-{2130}{}{Петра попросила заточить для неё нож...} 
-{2140}{}{Петра попросила заточить для неё нож...} 
-{2150}{}{Петра хотеть острый ножик! Точи ножик!} 
-{2160}{}{Петра хотеть острый ножик! Точи ножик!} 
-{2170}{}{Петра попросила заточить для неё нож...} 
-{2180}{}{Петра хотеть острый ножик! Точи ножик!} 
-{2190}{}{Я принёс кремень. Вот бери.} 
-{2200}{}{Моя притаскивать кремль. Бери.} 
-{2210}{}{Ты, знаешь. Я, пожалуй, не стану искать кремень для тебя.} 
-{2220}{}{Моя ни будет приносить кремль! Сам носи кремль!} 
-{2230}{}{[Вы видите лежащий на краю стола кремень. Пока Бернардо не видит, аккуратно берёте его и прячете в карман]} 
-{2240}{}{[На краю стола лежит кусок кремня. Аккуратно берёте его и прячете в карман]} 
-{3000}{}{Я могу кожаную куртку подлатать, так что будет лучше новой и броню кожаную сшить, недорого. Только шкуры мне нужны и ещё кое-что...  И учти, носить одежду ты тут не можешь. Охранники не позволят.} 
-{3010}{}{Я хочу улучшить свою кожанку.} 
-{3020}{}{Сшей мне броню из кожи.} 
-{3030}{}{Ничего. [Уходите]} 
-{3040}{}{Моя куртка надо улучшать.} 
-{3050}{}{Хочу кожаную одёжу! Делай!} 
-{4000}{}{У меня достаточно браминьих шкур, но мне ещё нужна верёвка, пара шкур гекко и вода. Ну, и сама куртка, которую улучшать будем... Это будет стоить 400 монет. И учти, носить одежду ты тут не можешь. Охранники не позволят.} 
-{4010}{}{Отлично, вот куртка и деньги...} 
-{4020}{}{Ой, нет... Я передумал.} 
-{4030}{}{На!.. [Протягиваете предметы и деньги]} 
-{4040}{}{Уххррр!.. [Чешите затылок]} 
-{4050}{}{У меня только 300 монет, этого хватит?} 
-{5000}{}{У меня достаточно браминьих шкур, но мне ещё нужны пара шкур гекко, три верёвки и вода. Это будет стоить 400 монет.  И учти, носить одежду ты тут не можешь. Охранники не позволят.} 
-{5010}{}{Отлично, вот всё что нужно... И 400 монет, за работу.} 
-{5020}{}{Ой, нет... Я передумал.} 
-{5030}{}{На!.. [Протягиваете предметы и деньги]} 
-{5040}{}{Уххррр!.. [Ковыряете в носу]} 
-{5050}{}{У меня только 300 монет, этого хватит?} 
-{6000}{}{Давай сюда. Подожди, немного...} 
-{6010}{}{[Ждать]} 
-{7000}{}{Вот, всё готово. Держи.} 
-{7010}{}{Вот, спасибо!.. [Забираете куртку]} 
-{7020}{}{Моя радый! [Забираете куртку]} 
-{8000}{}{Давай сюда. Подожди, немного...} 
-{8010}{}{[Ждать]} 
-{9000}{}{Вот, всё готово. Держи.} 
-{9010}{}{Вот, спасибо!.. [Забираете куртку]} 
-{9020}{}{Моя радый! [Забираете куртку]} 
-{10000}{}{Извини, я сейчас занят. В другой раз.} 
-{10010}{}{Ну, ладно.} 
-{10020}{}{Ыхх!..} 
-{11000}{}{Хочешь подзаработать? Хорошо! Я шью куртки, одежду и всё прочее... В браминьих шкурах у меня нет недостатка, но мне б ещё шкуры гекконов не помешали б...} 
-{11010}{}{[Далее]} 
-{12000}{}{Плачу по 15 монет за шкуру гекко и 35 за шкуры золотых гекко.} 
-{12010}{}{Будут тебе шкуры! Жди... [Уходите за шкурам]} 
-{12020}{}{У-у-у... Нет. Я такими вещами не занимаюсь.} 
-{12030}{}{Угу... [Усиленно киваете головой в знак согласия. Уходите за шкурам]} 
-{12040}{}{Сам ящерку лови! Моя воин!} 
-{12050}{}{Ну, я не против. Только я шкуры снимать не умею.} 
-{12060}{}{Моя ни знаит как ящерку раздевать...} 
-{13000}{}{Тогда тебе стоит обратиться к старому трапперу Логану, уж он научит тебя всем премудростям. Ты можешь найти в хибаре, западнее от центрального въезда в лагерь.} 
-{13010}{}{Что ж, отправлюсь к нему.} 
-{14000}{}{Плачу по 15 монет за шкуру гекко и 35 за шкуры золотых гекко.} 
-{14010}{}{[Отдаёте шкуру гекко]} 
-{14020}{}{[Отдаёте шкуру золотого гекко]} 
-{14030}{}{[Отдаёте пять шкур гекко]} 
-{14040}{}{[Отдаёте пять шкур золотых гекко]} 
-{14050}{}{Отдаю за 20. [Отдаёте шкуру гекко]} 
-{14060}{}{35 мало, давай за 40. [Отдаёте шкуру золотого гекко]} 
-{14070}{}{По 45 отдам пять штук. [Отдаёте пять шкур гекко]} 
-{14080}{}{Что-то дёшево. Давай хоть по 40. [Отдаёте пять шкур золотых гекко]} 
-{14090}{}{Нету шкур.} 
-{15000}{}{Спасибо, но мне пока больше не нужны шкуры.} 
-{15010}{}{Очень жаль.} 
-{15020}{}{Агрхххх...} 
-{16000}{}{Не могу. Какая-то сволочь упёрла у меня кремень. Принесёшь кремень - наточу.} 
-{16010}{}{Хорошо, я достану тебе кремень.} 
-{16020}{}{Ну, не-е-т... Я не собираюсь искать никакой кремень.} 
-{16030}{}{У меня есть кремень. Бери, точи.} 
-{16040}{}{Моя найдёт кремль! Моя быстро приносить!} 
-{16050}{}{Моя ни будет приносить кремль! Сам носи кремль!} 
-{16060}{}{А у моя ест!!! У моя есть! Вота кремль! Точи!} 
-{17000}{}{Эт, запросто... Давай сюда.} 
-{17010}{}{[Отдаёте Бернардо нож]} 
-{17020}{}{Я нож кажется потерял... [Уходите]} 
-{17030}{}{Моя ножик потерять... [Уходите]} 
-{18000}{}{Ну, вот. Всё готово. Петре привет передавай. [Бернардо быстро затачивает нож и отдаёт его вам]} 
-{18010}{}{Спасибо... [Забираете нож и уходите]} 
-{19000}{}{Вот, спасибо! Выручил! Держи за работу полтинник.} 
-{19010}{}{Да, мне было не трудно...} 
-{19020}{}{Моя хороший!} 
-{19030}{}{Вообще-то он стоил сотню.} 
-{19040}{}{Моя хочит больши. Сто давай!} 
+Speech 3 # Я могу кожаную куртку подлатать, так что будет ...
+  Answer 4 # Я хочу улучшить свою кожанку.
+    Demand Property Player Intellect > 3
+  Answer 5 # Сшей мне броню из кожи.
+    Demand Property Player Intellect > 3
+  Answer Exit # Ничего. [Уходите]
+  Answer 4* # Моя куртка надо улучшать.
+    Demand Property Player Intellect < 4
+  Answer 5* # Хочу кожаную одёжу! Делай!
+    Demand Property Player Intellect < 4
 
-[engl] 
-{100}{}{Bernardo} 
-{200}{}{You see Bernardo.} 
-{210}{}{You see Bernardo, a former soldier, now a skinner.} 
-{220}{}{You see Bernardo.} 
-{230}{}{You see Bernardo, a former soldier, now a skinner. Something happened to him.} 
-{240}{}{You see Bernardo.} 
-{250}{}{Вы видите труп Bernardo, a former soldier, now a dead skinner.} 
-{260}{}{You see Bernardo.} 
-{270}{}{You see the remains of Bernardo, one of the former farm guards.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{ } 
-{2000}{}{How can Bernardo help you?@@What do you want from Bernardo?} 
-{2010}{}{Hi, what're you doin' here?} 
-{2020}{}{Bernardo, could you make me a jacket?} 
-{2030}{}{I want to make some money. Do you need help?@@Do you need help? I could work for a little money.} 
-{2040}{}{I've brought pelts for you.@@You said you needed pelts...} 
-{2050}{}{Hellah! What ya?@@What ya here?} 
-{2060}{}{Me wanna clohes! Ya help?} 
-{2070}{}{Me wanna money! Me a work!} 
-{2080}{}{Me pelt here! Me money!} 
-{2090}{}{Bernardo, could you make me a jacket?} 
-{2100}{}{Me wanna clohes! Ya help?} 
-{2110}{}{I've brought pelts for you.@@You said you needed pelts...} 
-{2120}{}{Me pelt here! Me money!} 
-{2130}{}{Petra asked to sharpen a knife for her...} 
-{2140}{}{Petra asked to sharpen a knife for her...} 
-{2150}{}{Petra wann shaarp 'nife! Sarp 'nife!} 
-{2160}{}{Petra wann shaarp 'nife! Sarp 'nife!} 
-{2170}{}{Petra asked to sharpen a knife for her...} 
-{2180}{}{Petra wann shaarp 'nife! Sarp 'nife!} 
-{2190}{}{I've brought flint for you. Here it is.} 
-{2200}{}{Me brin' flinch, take.} 
-{2210}{}{You know what, I won't look for flint for you.} 
-{2220}{}{Me not gona find fling! You find fling!} 
-{2230}{}{[You see a piece of flint lying on the edge of the table. While Bernardo isn't looking, you take it cautiously and hide in your pocket]} 
-{2240}{}{[You see a piece of flint lying on the edge of the table. You take it cautiously and hide in your pocket]} 
-{3000}{}{I can patch up a leather jacket the way it would be better than a new one or make leather armor, inexpensive. I only need pelts and something else... And take into account, you can't wear any clothes here. Guards won't let you.} 
-{3010}{}{I want to improve my leather jacket.} 
-{3020}{}{Make leather armor for me.} 
-{3030}{}{Never mind. [Leave]} 
-{3040}{}{Me good leather jack.} 
-{3050}{}{Me wan' leazer wear! Do!} 
-{4000}{}{I am not short on brahmin hides, but I still need a rope, a couple of gecko pelts and water. And of course the leather jacket which we want to improve. It will cost you $400. And take into account, you can't wear any clothes here. Guards won't let you.} 
-{4010}{}{Great, here's the jacket and money...} 
-{4020}{}{I changed my mind.} 
-{4030}{}{Her! [Give him items and money]} 
-{4040}{}{Uhh-r-r!.. [Scratch yours head]} 
-{4050}{}{I only have $300, is it enough?} 
-{5000}{}{I am not short on brahmin hides, but I still need three ropes, a couple of gecko pelts and water. It will cost you $400. And take into account, you can't wear any clothes here. Guards won't let you.} 
-{5010}{}{Fine, that's all I needed... And $400, for the work.} 
-{5020}{}{Oh, no.. I've changed my mind.} 
-{5030}{}{Her!.. [Give him the money]} 
-{5040}{}{Uhh-r-r!.. [Scratch yours head]} 
-{5050}{}{I only have $300, is it enough?} 
-{6000}{}{Gimme. Wait a little...} 
-{6010}{}{[Wait]} 
-{7000}{}{All's done. Take it.} 
-{7010}{}{Thanks! [Take the jacket]} 
-{7020}{}{Me glaad! [Take the jacket]} 
-{8000}{}{Gimme. Wait a little...} 
-{8010}{}{[Wait]} 
-{9000}{}{All's done. Take it.} 
-{9010}{}{Thanks!.. [Take the jacket]} 
-{9020}{}{Me glaad! [Take the jacket]} 
-{10000}{}{Sorry, I'm busy right now. Come back later.} 
-{10010}{}{Okay.} 
-{10020}{}{Uhh!..} 
-{11000}{}{Wanna have a job? Fine! I make jackets, clothes, other stuff... I have plenty of brahmin hides, but I need gecko pelts.} 
-{11010}{}{[-more-]} 
-{12000}{}{I pay $15 for a gecko pelt and $35 for a golden one.} 
-{12010}{}{You'll have  your pelts! Just wait... [Leave]} 
-{12020}{}{U-uh, no. I'm not used to doing such things.} 
-{12030}{}{Uhu... [You nod several times intensively and leave]} 
-{12040}{}{You catch lizars! Me warrior!} 
-{12050}{}{I have nothing against that. Only I don't know how to skin geckos.} 
-{12060}{}{Me don' know how lizard skin...} 
-{13000}{}{Then you should talk to the old trapper Logan, he can teach you everything about that. You can find him in his shack, to the West from central entrance to the Camp.} 
-{13010}{}{Okay, I'm gonna find him.} 
-{14000}{}{I pay $15 for gecko pelt and $35 for a golden one.} 
-{14010}{}{[Give him a gecko pelt]} 
-{14020}{}{[Give him a golden gecko pelt]} 
-{14030}{}{[Give him five gecko pelts]} 
-{14040}{}{[Give him five gloden gecko pelts]} 
-{14050}{}{I'll give it to you for $20. [Give him gecko pelt]} 
-{14060}{}{$55 is not enough, I want $60. [Give him a golden gecko pelt]} 
-{14070}{}{I'll give you five pelts, each for $20. [Give him five gecko pelts]} 
-{14080}{}{Too cheap. I want $60 at least. [Give him five gloden gecko pelts]} 
-{14090}{}{No pelts.} 
-{15000}{}{Thanks, I don't need pelts for now. Come back later} 
-{15010}{}{It is a pity.} 
-{15020}{}{Argh-h...} 
-{16000}{}{I can't. Some bastard stole my flint. If you find a new one for me  - I'll sharpen it.} 
-{16010}{}{Okay, I'll find flint.} 
-{16020}{}{No-o. I'm not going looking for a flint.} 
-{16030}{}{I have flint. You can take it} 
-{16040}{}{Me finda flinch! Me be fast!} 
-{16050}{}{Me not finda flinch! You finda flinch!} 
-{16060}{}{Uh, I has!!! I has! Her flinch! Sharp!} 
-{17000}{}{Easily... Gimme.} 
-{17010}{}{[Give Bernardo the knife]} 
-{17020}{}{Looks like, I've lost the knife... [Leave]} 
-{17030}{}{Me lose knif... [Leave]} 
-{18000}{}{Here, done. My regards to Petra. [Bernardo sharpens the knife and gives it to you]} 
-{18010}{}{Thanks. [Take the knife and leave]} 
-{19000}{}{Oh, thanks! You helped me! Take $50 for your troubles.} 
-{19010}{}{It wasn't too much trouble...} 
-{19020}{}{Me good!} 
-{19030}{}{Actually, it cost me $100.} 
-{19040}{}{Me wann more. Give hudred!} 
+Speech 4 # У меня достаточно браминьих шкур, но мне ещё ну...
+  Answer 6 # Отлично, вот куртка и деньги...
+    Demand Property Player Intellect > 3
+    Demand Item Player bottle_caps > 399
+    Demand Item Player rope > 0
+    Demand Item Player gecko_pelt > 1
+    Demand Item Player leather_jacket > 0
+    Demand Item Player bottle_full > 0
+    Result Item Player bottle_caps -= 400
+    Result Item Player bottle_full -= 1
+    Result Item Player rope -= 1
+    Result Item Player gecko_pelt -= 2
+    Result Item Player leather_jacket -= 1
+  Answer 2 # Ой, нет... Я передумал.
+    Demand Property Player Intellect > 3
+  Answer 6* # На!.. [Протягиваете предметы и деньги]
+    Demand Property Player Intellect < 4
+    Demand Item Player bottle_caps > 399
+    Demand Item Player rope > 0
+    Demand Item Player gecko_pelt > 1
+    Demand Item Player leather_jacket > 0
+    Demand Item Player bottle_full > 0
+    Result Item Player bottle_caps -= 400
+    Result Item Player bottle_full -= 1
+    Result Item Player rope -= 1
+    Result Item Player gecko_pelt -= 2
+    Result Item Player leather_jacket -= 1
+  Answer 2* # Уххррр!.. [Чешите затылок]
+    Demand Property Player Intellect < 4
+  Answer 6** # У меня только 300 монет, этого хватит?
+    Demand Property Player Intellect > 3
+    Demand Item Player bottle_caps > 299
+    Demand Property Player SkillSpeech > 29
+    Demand Item Player rope > 0
+    Demand Item Player gecko_pelt > 1
+    Demand Item Player leather_jacket > 0
+    Demand Item Player bottle_full > 0
+    Result Item Player bottle_caps -= 300
+    Result Item Player bottle_full -= 1
+    Result Item Player rope -= 1
+    Result Item Player gecko_pelt -= 2
+    Result Item Player leather_jacket -= 1
 
-[ukra] 
-{100}{}{Бернардо} 
-{200}{}{Вы видите Бернардо.} 
-{210}{}{Вы видите Бернардо, одного из бывших солдат, а ныне скорняка на Ферме.} 
-{220}{}{Вы видите Бернардо.} 
-{230}{}{Вы видите Бернардо, одного из бывших солдат, а ныне скорняка на Ферме. Что-то с ним случилось.} 
-{240}{}{Вы видите Бернардо.} 
-{250}{}{Вы видите труп Бернардо, одного из бывших солдат, а ныне мёртвого скорняка на ферме.} 
-{260}{}{Вы видите Бернардо.} 
-{270}{}{Вы видите останки жестоко убитого Бернардо, одного из бывших солдат, охранявших ферму.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{ } 
-{2000}{}{Чем Бернардо тебе может помочь?@@Что ты хотел@sex@|||а| от Бернардо?} 
-{2010}{}{Привет, что ты делаешь здесь?@@Привет, а чем ты занимаешься?} 
-{2020}{}{Бернардо, сошьёшь мне куртку?} 
-{2030}{}{Подзаработать хочу. Помощь не нужна?@@Помощь не требуется? Я б поработал@sex@|||а|.} 
-{2040}{}{Я тебе шкуры прин@sex@|ёс||есла|.@@Ты шкуры просил.@@Ты сказал, что тебе шкуры нужны...} 
-{2050}{}{Здрасте! Ты чё?@@Хто твоя здеся?} 
-{2060}{}{Моя хочеть одежду! Твоя помогать?} 
-{2070}{}{Моя хочит дениг! Моя работник!} 
-{2080}{}{Моя принёс шкур! Давай денюх!} 
-{2090}{}{Бернардо, сошьёшь мне куртку?} 
-{2100}{}{Моя хочеть одежду! Твоя помогать?} 
-{2110}{}{Я тебе шкуры прин@sex@|ёс||есла|.@@Ты шкуры просил.@@Ты сказал, что тебе шкуры нужны...} 
-{2120}{}{Моя принёс шкур! Давай денюх!} 
-{2130}{}{Петра попросила заточить для неё нож...} 
-{2140}{}{Петра попросила заточить для неё нож...} 
-{2150}{}{Петра хотеть острый ножик! Точи ножик!} 
-{2160}{}{Петра хотеть острый ножик! Точи ножик!} 
-{2170}{}{Петра попросила заточить для неё нож...} 
-{2180}{}{Петра хотеть острый ножик! Точи ножик!} 
-{2190}{}{Я принёс кремень. Вот бери.} 
-{2200}{}{Моя притаскивать кремль. Бери.} 
-{2210}{}{Ты, знаешь. Я, пожалуй, не стану искать кремень для тебя.} 
-{2220}{}{Моя ни будет приносить кремль! Сам носи кремль!} 
-{2230}{}{[Вы видите лежащий на краю стола кремень. Пока Бернардо не видит, аккуратно берёте его и прячете в карман]} 
-{2240}{}{[На краю стола лежит кусок кремня. Аккуратно берёте его и прячете в карман]} 
-{3000}{}{Без проблем! Я могу кожаную куртку подлатать, так что будет лучше новой и броню кожаную сшить, недорого. Только шкуры мне нужны и ещё кое-что...  И учти, носить одежду ты тут не можешь. Охранники не позволят.} 
-{3010}{}{Я хочу улучшить свою кожанку.} 
-{3020}{}{Сшей мне броню из кожи.} 
-{3030}{}{Ничего. [Уходите]} 
-{3040}{}{Моя куртка надо улучшать.} 
-{3050}{}{Хочу кожаную одёжу! Делай!} 
-{4000}{}{У меня достаточно браминьих шкур, но мне ещё нужна верёвка, пара шкур гекко и вода. Ну, и сама куртка, которую улучшать будем... Это будет стоить 400 монет. И учти, носить одежду ты тут не можешь. Охранники не позволят.} 
-{4010}{}{Отлично, вот куртка и деньги...} 
-{4020}{}{Ой, нет... Я передумал.} 
-{4030}{}{На!.. [Протягиваете предметы и деньги]} 
-{4040}{}{Уххррр!.. [Чешите затылок]} 
-{4050}{}{У меня только 300 монет, этого хватит?} 
-{5000}{}{У меня достаточно браминьих шкур, но мне ещё нужны пара шкур гекко, три верёвки и вода. Это будет стоить 400 монет.  И учти, носить одежду ты тут не можешь. Охранники не позволят.} 
-{5010}{}{Отлично, вот всё что нужно... И 400 монет, за работу.} 
-{5020}{}{Ой, нет... Я передумал.} 
-{5030}{}{На!.. [Протягиваете предметы и деньги]} 
-{5040}{}{Уххррр!.. [Ковыряете в носу]} 
-{5050}{}{У меня только 300 монет, этого хватит?} 
-{6000}{}{Давай сюда. Подожди, немного...} 
-{6010}{}{[Ждать]} 
-{7000}{}{Вот, всё готово. Держи.} 
-{7010}{}{Вот, спасибо!.. [Забираете куртку]} 
-{7020}{}{Моя радый! [Забираете куртку]} 
-{8000}{}{Давай сюда. Подожди, немного...} 
-{8010}{}{[Ждать]} 
-{9000}{}{Вот, всё готово. Держи.} 
-{9010}{}{Вот, спасибо!.. [Забираете куртку]} 
-{9020}{}{Моя радый! [Забираете куртку]} 
-{10000}{}{Извини, я сейчас занят. В другой раз.} 
-{10010}{}{Ну, ладно.} 
-{10020}{}{Ыхх!..} 
-{11000}{}{Хочешь подзаработать? Хорошо! Я шью куртки, одежду и всё прочее... В браминьих шкурах у меня нет недостатка, но мне б ещё шкуры гекконов не помешали б...} 
-{11010}{}{[Далее]} 
-{12000}{}{Плачу по 15 монет за шкуру гекко и 35 за шкуры золотых гекко.} 
-{12010}{}{Будут тебе шкуры! Жди... [Уходите за шкурам]} 
-{12020}{}{У-у-у... Нет. Я такими вещами не занимаюсь.} 
-{12030}{}{Угу... [Усиленно киваете головой в знак согласия. Уходите за шкурам]} 
-{12040}{}{Сам ящерку лови! Моя воин!} 
-{12050}{}{Ну, я не против. Только я шкуры снимать не умею.} 
-{12060}{}{Моя ни знаит как ящерку раздевать...} 
-{13000}{}{Тогда тебе стоит обратиться к старому трапперу Логану, уж он научит тебя всем премудростям. Ты можешь найти в хибаре, западнее от центрального въезда в лагерь.} 
-{13010}{}{Что ж, отправлюсь к нему.} 
-{14000}{}{Плачу по 15 монет за шкуру гекко и 35 за шкуры золотых гекко.} 
-{14010}{}{[Отдаёте шкуру гекко]} 
-{14020}{}{[Отдаёте шкуру золотого гекко]} 
-{14030}{}{[Отдаёте пять шкур гекко]} 
-{14040}{}{[Отдаёте пять шкур золотых гекко]} 
-{14050}{}{Отдаю за 20. [Отдаёте шкуру гекко]} 
-{14060}{}{35 мало, давай за 40. [Отдаёте шкуру золотого гекко]} 
-{14070}{}{По 45 отдам пять штук. [Отдаёте пять шкур гекко]} 
-{14080}{}{Что-то дёшево. Давай хоть по 40. [Отдаёте пять шкур золотых гекко]} 
-{14090}{}{Нету шкур.} 
-{15000}{}{Спасибо, но мне пока больше не нужны шкуры.} 
-{15010}{}{Очень жаль.} 
-{15020}{}{Агрхххх...} 
-{16000}{}{Не могу. Какая-то сволочь упёрла у меня кремень. Принесёшь кремень - наточу.} 
-{16010}{}{Хорошо, я достану тебе кремень.} 
-{16020}{}{Ну, не-е-т... Я не собираюсь искать никакой кремень.} 
-{16030}{}{У меня есть кремень. Бери, точи.} 
-{16040}{}{Моя найдёт кремль! Моя быстро приносить!} 
-{16050}{}{Моя ни будет приносить кремль! Сам носи кремль!} 
-{16060}{}{А у моя ест!!! У моя есть! Вота кремль! Точи!} 
-{17000}{}{Эт, запросто... Давай сюда.} 
-{17010}{}{[Отдаёте Бернардо нож]} 
-{17020}{}{Я нож кажется потерял... [Уходите]} 
-{17030}{}{Моя ножик потерять... [Уходите]} 
-{18000}{}{Ну, вот. Всё готово. Петре привет передавай. [Бернардо быстро затачивает нож и отдаёт его вам]} 
-{18010}{}{Спасибо... [Забираете нож и уходите]} 
-{19000}{}{Вот, спасибо! Выручил! Держи за работу полтинник.} 
-{19010}{}{Да, мне было не трудно...} 
-{19020}{}{Моя хороший!} 
-{19030}{}{Вообще-то он стоил сотню.} 
-{19040}{}{Моя хочит больши. Сто давай!} 
+Speech 5 # У меня достаточно браминьих шкур, но мне ещё ну...
+  Answer 8 # Отлично, вот всё что нужно... И 400 монет, за р...
+    Demand Property Player Intellect > 3
+    Demand Item Player bottle_caps > 399
+    Demand Item Player rope > 2
+    Demand Item Player gecko_pelt > 1
+    Demand Item Player bottle_full > 0
+    Result Item Player bottle_caps -= 400
+    Result Item Player bottle_full -= 1
+    Result Item Player rope -= 3
+    Result Item Player gecko_pelt -= 2
+  Answer 2 # Ой, нет... Я передумал.
+    Demand Property Player Intellect > 3
+  Answer 8* # На!.. [Протягиваете предметы и деньги]
+    Demand Property Player Intellect < 4
+    Demand Item Player bottle_caps > 399
+    Demand Item Player rope > 2
+    Demand Item Player gecko_pelt > 1
+    Demand Item Player bottle_full > 0
+    Result Item Player bottle_caps -= 400
+    Result Item Player bottle_full -= 1
+    Result Item Player rope -= 3
+    Result Item Player gecko_pelt -= 2
+  Answer 2* # Уххррр!.. [Ковыряете в носу]
+    Demand Property Player Intellect < 4
+  Answer 8** # У меня только 300 монет, этого хватит?
+    Demand Property Player Intellect > 3
+    Demand Item Player bottle_caps > 299
+    Demand Property Player SkillSpeech > 29
+    Demand Item Player rope > 2
+    Demand Item Player gecko_pelt > 1
+    Demand Item Player bottle_full > 0
+    Result Item Player bottle_caps -= 300
+    Result Item Player bottle_full -= 1
+    Result Item Player rope -= 3
+    Result Item Player gecko_pelt -= 2
 
+Speech 6 # Давай сюда. Подожди, немного...
+  Answer 7 # [Ждать]
+
+Speech 7 # Вот, всё готово. Держи.
+  Answer 2 # Вот, спасибо!.. [Забираете куртку]
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieBernardoLjCount += 1
+    Result Item Player cured_leather_armor += 1
+  Answer 2* # Моя радый! [Забираете куртку]
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieBernardoLjCount += 1
+    Result Item Player cured_leather_armor += 1
+
+Speech 8 # Давай сюда. Подожди, немного...
+  Answer 9 # [Ждать]
+
+Speech 9 # Вот, всё готово. Держи.
+  Answer 2 # Вот, спасибо!.. [Забираете куртку]
+    Demand Property Player Intellect > 3
+    Result Item Player leather_armor += 1
+    Result Property Player QuestNewbieBernardoLjCount += 1
+  Answer 2* # Моя радый! [Забираете куртку]
+    Demand Property Player Intellect < 4
+    Result Item Player leather_armor += 1
+    Result Property Player QuestNewbieBernardoLjCount += 1
+
+Speech 10 # Извини, я сейчас занят. В другой раз.
+  Answer 2 # Ну, ладно.
+    Demand Property Player Intellect > 3
+  Answer 2* # Ыхх!..
+    Demand Property Player Intellect < 4
+
+Speech 11 # Хочешь подзаработать? Хорошо! Я шью куртки, оде...
+  Answer 12 # [Далее]
+
+Speech 12 # Плачу по 15 монет за шкуру гекко и 35 за шкуры ...
+  Answer Exit # Будут тебе шкуры! Жди... [Уходите за шкурам]
+    Demand Property Player QuestNewbieBernardoPelt == 0
+    Demand Property Player Intellect > 3
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieBernardoPelt = 1
+  Answer 2 # У-у-у... Нет. Я такими вещами не занимаюсь.
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieBernardoPelt = 3
+  Answer Exit* # Угу... [Усиленно киваете головой в знак согласи...
+    Demand Property Player QuestNewbieBernardoPelt == 0
+    Demand Property Player Intellect > 3
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieBernardoPelt = 1
+  Answer 2* # Сам ящерку лови! Моя воин!
+    Demand Property Player Intellect < 4
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieBernardoPelt = 3
+  Answer 14 # Ну, я не против. Только я шкуры снимать не умею.
+    Demand Property Player PerkGeckoSkinning < 1
+    Demand Property Player Intellect > 3
+  Answer 14* # Моя ни знаит как ящерку раздевать...
+    Demand Property Player PerkGeckoSkinning < 1
+    Demand Property Player Intellect < 4
+
+Speech 14 # Тогда тебе стоит обратиться к старому трапперу ...
+  Answer Exit # Что ж, отправлюсь к нему.
+
+Speech 17 # Плачу по 15 монет за шкуру гекко и 35 за шкуры ...
+  Answer 17 # [Отдаёте шкуру гекко]
+    Demand Item Player gecko_pelt > 0
+    Result Property Player QuestNewbieBernardoPCount += 1
+    Result Property Player Experience += 15
+    Result Item Player bottle_caps += 15
+    Result Item Player gecko_pelt -= 1
+  Answer 17* # [Отдаёте шкуру золотого гекко]
+    Demand Item Player golden_gecko_pelt > 0
+    Result Property Player QuestNewbieBernardoPCount += 1
+    Result Property Player Experience += 15
+    Result Item Player bottle_caps += 35
+    Result Item Player golden_gecko_pelt -= 1
+  Answer 17** # [Отдаёте пять шкур гекко]
+    Demand Item Player gecko_pelt > 4
+    Result Property Player QuestNewbieBernardoPCount += 4
+    Result Property Player Experience += 100
+    Result Item Player bottle_caps += 75
+    Result Item Player gecko_pelt -= 5
+  Answer 17*** # [Отдаёте пять шкур золотых гекко]
+    Demand Item Player golden_gecko_pelt > 4
+    Result Property Player QuestNewbieBernardoPCount += 4
+    Result Property Player Experience += 100
+    Result Item Player bottle_caps += 180
+    Result Item Player golden_gecko_pelt -= 5
+  Answer 17**** # Отдаю за 20. [Отдаёте шкуру гекко]
+    Demand Item Player gecko_pelt > 0
+    Demand Property Player SkillSpeech > 29
+    Result Property Player QuestNewbieBernardoPCount += 1
+    Result Property Player Experience += 15
+    Result Item Player bottle_caps += 20
+    Result Item Player gecko_pelt -= 1
+  Answer 17***** # 35 мало, давай за 40. [Отдаёте шкуру золотого г...
+    Demand Item Player golden_gecko_pelt > 0
+    Demand Property Player SkillSpeech > 29
+    Result Property Player QuestNewbieBernardoPCount += 1
+    Result Property Player Experience += 15
+    Result Item Player bottle_caps += 40
+    Result Item Player golden_gecko_pelt -= 1
+  Answer 17****** # По 45 отдам пять штук. [Отдаёте пять шкур гекко]
+    Demand Item Player gecko_pelt > 4
+    Demand Property Player SkillSpeech > 29
+    Result Property Player QuestNewbieBernardoPCount += 4
+    Result Property Player Experience += 100
+    Result Item Player bottle_caps += 100
+    Result Item Player gecko_pelt -= 5
+  Answer 17******* # Что-то дёшево. Давай хоть по 40. [Отдаёте пять ...
+    Demand Item Player golden_gecko_pelt > 4
+    Demand Property Player SkillSpeech > 29
+    Result Property Player QuestNewbieBernardoPCount += 4
+    Result Property Player Experience += 100
+    Result Item Player bottle_caps += 200
+    Result Item Player golden_gecko_pelt -= 5
+  Answer 2 # Нету шкур.
+
+Speech 18 # Спасибо, но мне пока больше не нужны шкуры.
+  Answer 2 # Очень жаль.
+    Demand Property Player Intellect > 3
+  Answer 2* # Агрхххх...
+    Demand Property Player Intellect < 4
+
+Speech 19 # Не могу. Какая-то сволочь упёрла у меня кремень...
+  Answer 2 # Хорошо, я достану тебе кремень.
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieBernardoFlint = 1
+  Answer 2* # Ну, не-е-т... Я не собираюсь искать никакой кре...
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieBernardoFlint = 2
+  Answer 20 # У меня есть кремень. Бери, точи.
+    Demand Property Player Intellect > 3
+    Demand Item Player flint > 0
+    Result Item Player flint -= 1
+    Result Property Player QuestNewbieBernardoFlint = 3
+    Result Property Npc Experience += 150
+  Answer 2** # Моя найдёт кремль! Моя быстро приносить!
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieBernardoFlint = 1
+  Answer 2*** # Моя ни будет приносить кремль! Сам носи кремль!
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieBernardoFlint = 2
+  Answer 20* # А у моя ест!!! У моя есть! Вота кремль! Точи!
+    Demand Property Player Intellect < 4
+    Demand Item Player flint > 0
+    Result Item Player flint -= 1
+    Result Property Player QuestNewbieBernardoFlint = 3
+    Result Property Npc Experience += 150
+
+Speech 20 # Эт, запросто... Давай сюда.
+  Answer 21 # [Отдаёте Бернардо нож]
+    Demand Item Player knife > 0
+    Result Item Player knife -= 1
+    Result Item Player combat_knife += 1
+    Result Property Player QuestNewbieBernardoKnifeSharpen = 1
+  Answer Exit # Я нож кажется потерял... [Уходите]
+    Demand Property Player Intellect > 3
+  Answer Exit* # Моя ножик потерять... [Уходите]
+    Demand Property Player Intellect < 4
+
+Speech 21 # Ну, вот. Всё готово. Петре привет передавай. [Б...
+  Answer Exit # Спасибо... [Забираете нож и уходите]
+
+Speech 22 # Вот, спасибо! Выручил! Держи за работу полтинник.
+  Answer 2 # Да, мне было не трудно...
+    Demand Property Player Intellect > 3
+    Result Item Player bottle_caps += 50
+    Result Property Player Experience += 150
+    Result Property Player QuestNewbieBernardoFlint = 3
+  Answer 2* # Моя хороший!
+    Demand Property Player Intellect < 4
+    Result Item Player bottle_caps += 50
+    Result Property Player Experience += 150
+    Result Property Player QuestNewbieBernardoFlint = 3
+  Answer 2** # Вообще-то он стоил сотню.
+    Demand Property Player Intellect > 3
+    Demand Property Player SkillSpeech > 29
+    Result Item Player bottle_caps += 100
+    Result Property Player Experience += 150
+    Result Property Player QuestNewbieBernardoFlint = 3
+  Answer 2*** # Моя хочит больши. Сто давай!
+    Demand Property Player Intellect < 4
+    Demand Property Player SkillSpeech > 29
+    Result Item Player bottle_caps += 100
+    Result Property Player Experience += 150
+    Result Property Player QuestNewbieBernardoFlint = 3
+
+[Text russ]
+{Name}{}{Бернардо}
+{DescAliveShort}{}{Вы видите Бернардо.}
+{DescAliveFull}{}{Вы видите Бернардо, одного из бывших солдат, а ныне скорняка на Ферме.}
+{DescKnockoutShort}{}{Вы видите Бернардо.}
+{DescKnockoutFull}{}{Вы видите Бернардо, одного из бывших солдат, а ныне скорняка на Ферме. Что-то с ним случилось.}
+{DescDeadShort}{}{Вы видите Бернардо.}
+{DescDeadFull}{}{Вы видите труп Бернардо, одного из бывших солдат, а ныне мёртвого скорняка на ферме.}
+{DescCriticalDeadShort}{}{Вы видите Бернардо.}
+{DescCriticalDeadFull}{}{Вы видите останки жестоко убитого Бернардо, одного из бывших солдат, охранявших ферму.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{ }
+{Speech 2}{}{Чем Бернардо тебе может помочь?@@Что ты хотел@sex@||а| от Бернардо?}
+{Speech 2 Answer 3}{}{Привет, что ты делаешь здесь?@@Привет, а чем ты занимаешься?}
+{Speech 2 Answer 3*}{}{Бернардо, сошьёшь мне куртку?}
+{Speech 2 Answer 11}{}{Подзаработать хочу. Помощь не нужна?@@Помощь не требуется? Я б поработал@sex@||а|.}
+{Speech 2 Answer 17}{}{Я тебе шкуры прин@sex@|ёс|есла|.@@Ты шкуры просил.@@Ты сказал, что тебе шкуры нужны...}
+{Speech 2 Answer 2}{}{Здрасте! Ты чё?@@Хто твоя здеся?}
+{Speech 2 Answer 3**}{}{Моя хочеть одежду! Твоя помогать?}
+{Speech 2 Answer 11*}{}{Моя хочит дениг! Моя работник!}
+{Speech 2 Answer 17*}{}{Моя принёс шкур! Давай денюх!}
+{Speech 2 Answer 10}{}{Бернардо, сошьёшь мне куртку?}
+{Speech 2 Answer 10*}{}{Моя хочеть одежду! Твоя помогать?}
+{Speech 2 Answer 18}{}{Я тебе шкуры прин@sex@|ёс|есла|.@@Ты шкуры просил.@@Ты сказал, что тебе шкуры нужны...}
+{Speech 2 Answer 18*}{}{Моя принёс шкур! Давай денюх!}
+{Speech 2 Answer 20}{}{Петра попросила заточить для неё нож...}
+{Speech 2 Answer 19}{}{Петра попросила заточить для неё нож...}
+{Speech 2 Answer 20*}{}{Петра хотеть острый ножик! Точи ножик!}
+{Speech 2 Answer 19*}{}{Петра хотеть острый ножик! Точи ножик!}
+{Speech 2 Answer 20**}{}{Петра попросила заточить для неё нож...}
+{Speech 2 Answer 20***}{}{Петра хотеть острый ножик! Точи ножик!}
+{Speech 2 Answer 22}{}{Я принёс кремень. Вот бери.}
+{Speech 2 Answer 22*}{}{Моя притаскивать кремль. Бери.}
+{Speech 2 Answer 2*}{}{Ты, знаешь. Я, пожалуй, не стану искать кремень для тебя.}
+{Speech 2 Answer 2**}{}{Моя ни будет приносить кремль! Сам носи кремль!}
+{Speech 2 Answer 2***}{}{[Вы видите лежащий на краю стола кремень. Пока Бернардо не видит, аккуратно берёте его и прячете в карман]}
+{Speech 2 Answer 2****}{}{[На краю стола лежит кусок кремня. Аккуратно берёте его и прячете в карман]}
+{Speech 3}{}{Я могу кожаную куртку подлатать, так что будет лучше новой и броню кожаную сшить, недорого. Только шкуры мне нужны и ещё кое-что...  И учти, носить одежду ты тут не можешь. Охранники не позволят.}
+{Speech 3 Answer 4}{}{Я хочу улучшить свою кожанку.}
+{Speech 3 Answer 5}{}{Сшей мне броню из кожи.}
+{Speech 3 Answer Exit}{}{Ничего. [Уходите]}
+{Speech 3 Answer 4*}{}{Моя куртка надо улучшать.}
+{Speech 3 Answer 5*}{}{Хочу кожаную одёжу! Делай!}
+{Speech 4}{}{У меня достаточно браминьих шкур, но мне ещё нужна верёвка, пара шкур гекко и вода. Ну, и сама куртка, которую улучшать будем... Это будет стоить 400 монет. И учти, носить одежду ты тут не можешь. Охранники не позволят.}
+{Speech 4 Answer 6}{}{Отлично, вот куртка и деньги...}
+{Speech 4 Answer 2}{}{Ой, нет... Я передумал.}
+{Speech 4 Answer 6*}{}{На!.. [Протягиваете предметы и деньги]}
+{Speech 4 Answer 2*}{}{Уххррр!.. [Чешите затылок]}
+{Speech 4 Answer 6**}{}{У меня только 300 монет, этого хватит?}
+{Speech 5}{}{У меня достаточно браминьих шкур, но мне ещё нужны пара шкур гекко, три верёвки и вода. Это будет стоить 400 монет.  И учти, носить одежду ты тут не можешь. Охранники не позволят.}
+{Speech 5 Answer 8}{}{Отлично, вот всё что нужно... И 400 монет, за работу.}
+{Speech 5 Answer 2}{}{Ой, нет... Я передумал.}
+{Speech 5 Answer 8*}{}{На!.. [Протягиваете предметы и деньги]}
+{Speech 5 Answer 2*}{}{Уххррр!.. [Ковыряете в носу]}
+{Speech 5 Answer 8**}{}{У меня только 300 монет, этого хватит?}
+{Speech 6}{}{Давай сюда. Подожди, немного...}
+{Speech 6 Answer 7}{}{[Ждать]}
+{Speech 7}{}{Вот, всё готово. Держи.}
+{Speech 7 Answer 2}{}{Вот, спасибо!.. [Забираете куртку]}
+{Speech 7 Answer 2*}{}{Моя радый! [Забираете куртку]}
+{Speech 8}{}{Давай сюда. Подожди, немного...}
+{Speech 8 Answer 9}{}{[Ждать]}
+{Speech 9}{}{Вот, всё готово. Держи.}
+{Speech 9 Answer 2}{}{Вот, спасибо!.. [Забираете куртку]}
+{Speech 9 Answer 2*}{}{Моя радый! [Забираете куртку]}
+{Speech 10}{}{Извини, я сейчас занят. В другой раз.}
+{Speech 10 Answer 2}{}{Ну, ладно.}
+{Speech 10 Answer 2*}{}{Ыхх!..}
+{Speech 11}{}{Хочешь подзаработать? Хорошо! Я шью куртки, одежду и всё прочее... В браминьих шкурах у меня нет недостатка, но мне б ещё шкуры гекконов не помешали б...}
+{Speech 11 Answer 12}{}{[Далее]}
+{Speech 12}{}{Плачу по 15 монет за шкуру гекко и 35 за шкуры золотых гекко.}
+{Speech 12 Answer Exit}{}{Будут тебе шкуры! Жди... [Уходите за шкурам]}
+{Speech 12 Answer 2}{}{У-у-у... Нет. Я такими вещами не занимаюсь.}
+{Speech 12 Answer Exit*}{}{Угу... [Усиленно киваете головой в знак согласия. Уходите за шкурам]}
+{Speech 12 Answer 2*}{}{Сам ящерку лови! Моя воин!}
+{Speech 12 Answer 14}{}{Ну, я не против. Только я шкуры снимать не умею.}
+{Speech 12 Answer 14*}{}{Моя ни знаит как ящерку раздевать...}
+{Speech 14}{}{Тогда тебе стоит обратиться к старому трапперу Логану, уж он научит тебя всем премудростям. Ты можешь найти в хибаре, западнее от центрального въезда в лагерь.}
+{Speech 14 Answer Exit}{}{Что ж, отправлюсь к нему.}
+{Speech 17}{}{Плачу по 15 монет за шкуру гекко и 35 за шкуры золотых гекко.}
+{Speech 17 Answer 17}{}{[Отдаёте шкуру гекко]}
+{Speech 17 Answer 17*}{}{[Отдаёте шкуру золотого гекко]}
+{Speech 17 Answer 17**}{}{[Отдаёте пять шкур гекко]}
+{Speech 17 Answer 17***}{}{[Отдаёте пять шкур золотых гекко]}
+{Speech 17 Answer 17****}{}{Отдаю за 20. [Отдаёте шкуру гекко]}
+{Speech 17 Answer 17*****}{}{35 мало, давай за 40. [Отдаёте шкуру золотого гекко]}
+{Speech 17 Answer 17******}{}{По 45 отдам пять штук. [Отдаёте пять шкур гекко]}
+{Speech 17 Answer 17*******}{}{Что-то дёшево. Давай хоть по 40. [Отдаёте пять шкур золотых гекко]}
+{Speech 17 Answer 2}{}{Нету шкур.}
+{Speech 18}{}{Спасибо, но мне пока больше не нужны шкуры.}
+{Speech 18 Answer 2}{}{Очень жаль.}
+{Speech 18 Answer 2*}{}{Агрхххх...}
+{Speech 19}{}{Не могу. Какая-то сволочь упёрла у меня кремень. Принесёшь кремень - наточу.}
+{Speech 19 Answer 2}{}{Хорошо, я достану тебе кремень.}
+{Speech 19 Answer 2*}{}{Ну, не-е-т... Я не собираюсь искать никакой кремень.}
+{Speech 19 Answer 20}{}{У меня есть кремень. Бери, точи.}
+{Speech 19 Answer 2**}{}{Моя найдёт кремль! Моя быстро приносить!}
+{Speech 19 Answer 2***}{}{Моя ни будет приносить кремль! Сам носи кремль!}
+{Speech 19 Answer 20*}{}{А у моя ест!!! У моя есть! Вота кремль! Точи!}
+{Speech 20}{}{Эт, запросто... Давай сюда.}
+{Speech 20 Answer 21}{}{[Отдаёте Бернардо нож]}
+{Speech 20 Answer Exit}{}{Я нож кажется потерял... [Уходите]}
+{Speech 20 Answer Exit*}{}{Моя ножик потерять... [Уходите]}
+{Speech 21}{}{Ну, вот. Всё готово. Петре привет передавай. [Бернардо быстро затачивает нож и отдаёт его вам]}
+{Speech 21 Answer Exit}{}{Спасибо... [Забираете нож и уходите]}
+{Speech 22}{}{Вот, спасибо! Выручил! Держи за работу полтинник.}
+{Speech 22 Answer 2}{}{Да, мне было не трудно...}
+{Speech 22 Answer 2*}{}{Моя хороший!}
+{Speech 22 Answer 2**}{}{Вообще-то он стоил сотню.}
+{Speech 22 Answer 2***}{}{Моя хочит больши. Сто давай!}
+
+[Text engl]
+{Name}{}{Bernardo}
+{DescAliveShort}{}{You see Bernardo.}
+{DescAliveFull}{}{You see Bernardo, a former soldier, now a skinner.}
+{DescKnockoutShort}{}{You see Bernardo.}
+{DescKnockoutFull}{}{You see Bernardo, a former soldier, now a skinner. Something happened to him.}
+{DescDeadShort}{}{You see Bernardo.}
+{DescDeadFull}{}{Вы видите труп Bernardo, a former soldier, now a dead skinner.}
+{DescCriticalDeadShort}{}{You see Bernardo.}
+{DescCriticalDeadFull}{}{You see the remains of Bernardo, one of the former farm guards.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{ }
+{Speech 2}{}{How can Bernardo help you?@@What do you want from Bernardo?}
+{Speech 2 Answer 3}{}{Hi, what're you doin' here?}
+{Speech 2 Answer 3*}{}{Bernardo, could you make me a jacket?}
+{Speech 2 Answer 11}{}{I want to make some money. Do you need help?@@Do you need help? I could work for a little money.}
+{Speech 2 Answer 17}{}{I've brought pelts for you.@@You said you needed pelts...}
+{Speech 2 Answer 2}{}{Hellah! What ya?@@What ya here?}
+{Speech 2 Answer 3**}{}{Me wanna clohes! Ya help?}
+{Speech 2 Answer 11*}{}{Me wanna money! Me a work!}
+{Speech 2 Answer 17*}{}{Me pelt here! Me money!}
+{Speech 2 Answer 10}{}{Bernardo, could you make me a jacket?}
+{Speech 2 Answer 10*}{}{Me wanna clohes! Ya help?}
+{Speech 2 Answer 18}{}{I've brought pelts for you.@@You said you needed pelts...}
+{Speech 2 Answer 18*}{}{Me pelt here! Me money!}
+{Speech 2 Answer 20}{}{Petra asked to sharpen a knife for her...}
+{Speech 2 Answer 19}{}{Petra asked to sharpen a knife for her...}
+{Speech 2 Answer 20*}{}{Petra wann shaarp 'nife! Sarp 'nife!}
+{Speech 2 Answer 19*}{}{Petra wann shaarp 'nife! Sarp 'nife!}
+{Speech 2 Answer 20**}{}{Petra asked to sharpen a knife for her...}
+{Speech 2 Answer 20***}{}{Petra wann shaarp 'nife! Sarp 'nife!}
+{Speech 2 Answer 22}{}{I've brought flint for you. Here it is.}
+{Speech 2 Answer 22*}{}{Me brin' flinch, take.}
+{Speech 2 Answer 2*}{}{You know what, I won't look for flint for you.}
+{Speech 2 Answer 2**}{}{Me not gona find fling! You find fling!}
+{Speech 2 Answer 2***}{}{[You see a piece of flint lying on the edge of the table. While Bernardo isn't looking, you take it cautiously and hide in your pocket]}
+{Speech 2 Answer 2****}{}{[You see a piece of flint lying on the edge of the table. You take it cautiously and hide in your pocket]}
+{Speech 3}{}{I can patch up a leather jacket the way it would be better than a new one or make leather armor, inexpensive. I only need pelts and something else... And take into account, you can't wear any clothes here. Guards won't let you.}
+{Speech 3 Answer 4}{}{I want to improve my leather jacket.}
+{Speech 3 Answer 5}{}{Make leather armor for me.}
+{Speech 3 Answer Exit}{}{Never mind. [Leave]}
+{Speech 3 Answer 4*}{}{Me good leather jack.}
+{Speech 3 Answer 5*}{}{Me wan' leazer wear! Do!}
+{Speech 4}{}{I am not short on brahmin hides, but I still need a rope, a couple of gecko pelts and water. And of course the leather jacket which we want to improve. It will cost you $400. And take into account, you can't wear any clothes here. Guards won't let you.}
+{Speech 4 Answer 6}{}{Great, here's the jacket and money...}
+{Speech 4 Answer 2}{}{I changed my mind.}
+{Speech 4 Answer 6*}{}{Her! [Give him items and money]}
+{Speech 4 Answer 2*}{}{Uhh-r-r!.. [Scratch yours head]}
+{Speech 4 Answer 6**}{}{I only have $300, is it enough?}
+{Speech 5}{}{I am not short on brahmin hides, but I still need three ropes, a couple of gecko pelts and water. It will cost you $400. And take into account, you can't wear any clothes here. Guards won't let you.}
+{Speech 5 Answer 8}{}{Fine, that's all I needed... And $400, for the work.}
+{Speech 5 Answer 2}{}{Oh, no.. I've changed my mind.}
+{Speech 5 Answer 8*}{}{Her!.. [Give him the money]}
+{Speech 5 Answer 2*}{}{Uhh-r-r!.. [Scratch yours head]}
+{Speech 5 Answer 8**}{}{I only have $300, is it enough?}
+{Speech 6}{}{Gimme. Wait a little...}
+{Speech 6 Answer 7}{}{[Wait]}
+{Speech 7}{}{All's done. Take it.}
+{Speech 7 Answer 2}{}{Thanks! [Take the jacket]}
+{Speech 7 Answer 2*}{}{Me glaad! [Take the jacket]}
+{Speech 8}{}{Gimme. Wait a little...}
+{Speech 8 Answer 9}{}{[Wait]}
+{Speech 9}{}{All's done. Take it.}
+{Speech 9 Answer 2}{}{Thanks!.. [Take the jacket]}
+{Speech 9 Answer 2*}{}{Me glaad! [Take the jacket]}
+{Speech 10}{}{Sorry, I'm busy right now. Come back later.}
+{Speech 10 Answer 2}{}{Okay.}
+{Speech 10 Answer 2*}{}{Uhh!..}
+{Speech 11}{}{Wanna have a job? Fine! I make jackets, clothes, other stuff... I have plenty of brahmin hides, but I need gecko pelts.}
+{Speech 11 Answer 12}{}{[-more-]}
+{Speech 12}{}{I pay $15 for a gecko pelt and $35 for a golden one.}
+{Speech 12 Answer Exit}{}{You'll have  your pelts! Just wait... [Leave]}
+{Speech 12 Answer 2}{}{U-uh, no. I'm not used to doing such things.}
+{Speech 12 Answer Exit*}{}{Uhu... [You nod several times intensively and leave]}
+{Speech 12 Answer 2*}{}{You catch lizars! Me warrior!}
+{Speech 12 Answer 14}{}{I have nothing against that. Only I don't know how to skin geckos.}
+{Speech 12 Answer 14*}{}{Me don' know how lizard skin...}
+{Speech 14}{}{Then you should talk to the old trapper Logan, he can teach you everything about that. You can find him in his shack, to the West from central entrance to the Camp.}
+{Speech 14 Answer Exit}{}{Okay, I'm gonna find him.}
+{Speech 17}{}{I pay $15 for gecko pelt and $35 for a golden one.}
+{Speech 17 Answer 17}{}{[Give him a gecko pelt]}
+{Speech 17 Answer 17*}{}{[Give him a golden gecko pelt]}
+{Speech 17 Answer 17**}{}{[Give him five gecko pelts]}
+{Speech 17 Answer 17***}{}{[Give him five gloden gecko pelts]}
+{Speech 17 Answer 17****}{}{I'll give it to you for $20. [Give him gecko pelt]}
+{Speech 17 Answer 17*****}{}{$55 is not enough, I want $60. [Give him a golden gecko pelt]}
+{Speech 17 Answer 17******}{}{I'll give you five pelts, each for $20. [Give him five gecko pelts]}
+{Speech 17 Answer 17*******}{}{Too cheap. I want $60 at least. [Give him five gloden gecko pelts]}
+{Speech 17 Answer 2}{}{No pelts.}
+{Speech 18}{}{Thanks, I don't need pelts for now. Come back later}
+{Speech 18 Answer 2}{}{It is a pity.}
+{Speech 18 Answer 2*}{}{Argh-h...}
+{Speech 19}{}{I can't. Some bastard stole my flint. If you find a new one for me  - I'll sharpen it.}
+{Speech 19 Answer 2}{}{Okay, I'll find flint.}
+{Speech 19 Answer 2*}{}{No-o. I'm not going looking for a flint.}
+{Speech 19 Answer 20}{}{I have flint. You can take it}
+{Speech 19 Answer 2**}{}{Me finda flinch! Me be fast!}
+{Speech 19 Answer 2***}{}{Me not finda flinch! You finda flinch!}
+{Speech 19 Answer 20*}{}{Uh, I has!!! I has! Her flinch! Sharp!}
+{Speech 20}{}{Easily... Gimme.}
+{Speech 20 Answer 21}{}{[Give Bernardo the knife]}
+{Speech 20 Answer Exit}{}{Looks like, I've lost the knife... [Leave]}
+{Speech 20 Answer Exit*}{}{Me lose knif... [Leave]}
+{Speech 21}{}{Here, done. My regards to Petra. [Bernardo sharpens the knife and gives it to you]}
+{Speech 21 Answer Exit}{}{Thanks. [Take the knife and leave]}
+{Speech 22}{}{Oh, thanks! You helped me! Take $50 for your troubles.}
+{Speech 22 Answer 2}{}{It wasn't too much trouble...}
+{Speech 22 Answer 2*}{}{Me good!}
+{Speech 22 Answer 2**}{}{Actually, it cost me $100.}
+{Speech 22 Answer 2***}{}{Me wann more. Give hudred!}
+
+[Text ukra]
+{Name}{}{Бернардо}
+{DescAliveShort}{}{Вы видите Бернардо.}
+{DescAliveFull}{}{Вы видите Бернардо, одного из бывших солдат, а ныне скорняка на Ферме.}
+{DescKnockoutShort}{}{Вы видите Бернардо.}
+{DescKnockoutFull}{}{Вы видите Бернардо, одного из бывших солдат, а ныне скорняка на Ферме. Что-то с ним случилось.}
+{DescDeadShort}{}{Вы видите Бернардо.}
+{DescDeadFull}{}{Вы видите труп Бернардо, одного из бывших солдат, а ныне мёртвого скорняка на ферме.}
+{DescCriticalDeadShort}{}{Вы видите Бернардо.}
+{DescCriticalDeadFull}{}{Вы видите останки жестоко убитого Бернардо, одного из бывших солдат, охранявших ферму.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{ }
+{Speech 2}{}{Чем Бернардо тебе может помочь?@@Что ты хотел@sex@||а| от Бернардо?}
+{Speech 2 Answer 3}{}{Привет, что ты делаешь здесь?@@Привет, а чем ты занимаешься?}
+{Speech 2 Answer 3*}{}{Бернардо, сошьёшь мне куртку?}
+{Speech 2 Answer 11}{}{Подзаработать хочу. Помощь не нужна?@@Помощь не требуется? Я б поработал@sex@||а|.}
+{Speech 2 Answer 17}{}{Я тебе шкуры прин@sex@|ёс|есла|.@@Ты шкуры просил.@@Ты сказал, что тебе шкуры нужны...}
+{Speech 2 Answer 2}{}{Здрасте! Ты чё?@@Хто твоя здеся?}
+{Speech 2 Answer 3**}{}{Моя хочеть одежду! Твоя помогать?}
+{Speech 2 Answer 11*}{}{Моя хочит дениг! Моя работник!}
+{Speech 2 Answer 17*}{}{Моя принёс шкур! Давай денюх!}
+{Speech 2 Answer 10}{}{Бернардо, сошьёшь мне куртку?}
+{Speech 2 Answer 10*}{}{Моя хочеть одежду! Твоя помогать?}
+{Speech 2 Answer 18}{}{Я тебе шкуры прин@sex@|ёс|есла|.@@Ты шкуры просил.@@Ты сказал, что тебе шкуры нужны...}
+{Speech 2 Answer 18*}{}{Моя принёс шкур! Давай денюх!}
+{Speech 2 Answer 20}{}{Петра попросила заточить для неё нож...}
+{Speech 2 Answer 19}{}{Петра попросила заточить для неё нож...}
+{Speech 2 Answer 20*}{}{Петра хотеть острый ножик! Точи ножик!}
+{Speech 2 Answer 19*}{}{Петра хотеть острый ножик! Точи ножик!}
+{Speech 2 Answer 20**}{}{Петра попросила заточить для неё нож...}
+{Speech 2 Answer 20***}{}{Петра хотеть острый ножик! Точи ножик!}
+{Speech 2 Answer 22}{}{Я принёс кремень. Вот бери.}
+{Speech 2 Answer 22*}{}{Моя притаскивать кремль. Бери.}
+{Speech 2 Answer 2*}{}{Ты, знаешь. Я, пожалуй, не стану искать кремень для тебя.}
+{Speech 2 Answer 2**}{}{Моя ни будет приносить кремль! Сам носи кремль!}
+{Speech 2 Answer 2***}{}{[Вы видите лежащий на краю стола кремень. Пока Бернардо не видит, аккуратно берёте его и прячете в карман]}
+{Speech 2 Answer 2****}{}{[На краю стола лежит кусок кремня. Аккуратно берёте его и прячете в карман]}
+{Speech 3}{}{Без проблем! Я могу кожаную куртку подлатать, так что будет лучше новой и броню кожаную сшить, недорого. Только шкуры мне нужны и ещё кое-что...  И учти, носить одежду ты тут не можешь. Охранники не позволят.}
+{Speech 3 Answer 4}{}{Я хочу улучшить свою кожанку.}
+{Speech 3 Answer 5}{}{Сшей мне броню из кожи.}
+{Speech 3 Answer Exit}{}{Ничего. [Уходите]}
+{Speech 3 Answer 4*}{}{Моя куртка надо улучшать.}
+{Speech 3 Answer 5*}{}{Хочу кожаную одёжу! Делай!}
+{Speech 4}{}{У меня достаточно браминьих шкур, но мне ещё нужна верёвка, пара шкур гекко и вода. Ну, и сама куртка, которую улучшать будем... Это будет стоить 400 монет. И учти, носить одежду ты тут не можешь. Охранники не позволят.}
+{Speech 4 Answer 6}{}{Отлично, вот куртка и деньги...}
+{Speech 4 Answer 2}{}{Ой, нет... Я передумал.}
+{Speech 4 Answer 6*}{}{На!.. [Протягиваете предметы и деньги]}
+{Speech 4 Answer 2*}{}{Уххррр!.. [Чешите затылок]}
+{Speech 4 Answer 6**}{}{У меня только 300 монет, этого хватит?}
+{Speech 5}{}{У меня достаточно браминьих шкур, но мне ещё нужны пара шкур гекко, три верёвки и вода. Это будет стоить 400 монет.  И учти, носить одежду ты тут не можешь. Охранники не позволят.}
+{Speech 5 Answer 8}{}{Отлично, вот всё что нужно... И 400 монет, за работу.}
+{Speech 5 Answer 2}{}{Ой, нет... Я передумал.}
+{Speech 5 Answer 8*}{}{На!.. [Протягиваете предметы и деньги]}
+{Speech 5 Answer 2*}{}{Уххррр!.. [Ковыряете в носу]}
+{Speech 5 Answer 8**}{}{У меня только 300 монет, этого хватит?}
+{Speech 6}{}{Давай сюда. Подожди, немного...}
+{Speech 6 Answer 7}{}{[Ждать]}
+{Speech 7}{}{Вот, всё готово. Держи.}
+{Speech 7 Answer 2}{}{Вот, спасибо!.. [Забираете куртку]}
+{Speech 7 Answer 2*}{}{Моя радый! [Забираете куртку]}
+{Speech 8}{}{Давай сюда. Подожди, немного...}
+{Speech 8 Answer 9}{}{[Ждать]}
+{Speech 9}{}{Вот, всё готово. Держи.}
+{Speech 9 Answer 2}{}{Вот, спасибо!.. [Забираете куртку]}
+{Speech 9 Answer 2*}{}{Моя радый! [Забираете куртку]}
+{Speech 10}{}{Извини, я сейчас занят. В другой раз.}
+{Speech 10 Answer 2}{}{Ну, ладно.}
+{Speech 10 Answer 2*}{}{Ыхх!..}
+{Speech 11}{}{Хочешь подзаработать? Хорошо! Я шью куртки, одежду и всё прочее... В браминьих шкурах у меня нет недостатка, но мне б ещё шкуры гекконов не помешали б...}
+{Speech 11 Answer 12}{}{[Далее]}
+{Speech 12}{}{Плачу по 15 монет за шкуру гекко и 35 за шкуры золотых гекко.}
+{Speech 12 Answer Exit}{}{Будут тебе шкуры! Жди... [Уходите за шкурам]}
+{Speech 12 Answer 2}{}{У-у-у... Нет. Я такими вещами не занимаюсь.}
+{Speech 12 Answer Exit*}{}{Угу... [Усиленно киваете головой в знак согласия. Уходите за шкурам]}
+{Speech 12 Answer 2*}{}{Сам ящерку лови! Моя воин!}
+{Speech 12 Answer 14}{}{Ну, я не против. Только я шкуры снимать не умею.}
+{Speech 12 Answer 14*}{}{Моя ни знаит как ящерку раздевать...}
+{Speech 14}{}{Тогда тебе стоит обратиться к старому трапперу Логану, уж он научит тебя всем премудростям. Ты можешь найти в хибаре, западнее от центрального въезда в лагерь.}
+{Speech 14 Answer Exit}{}{Что ж, отправлюсь к нему.}
+{Speech 17}{}{Плачу по 15 монет за шкуру гекко и 35 за шкуры золотых гекко.}
+{Speech 17 Answer 17}{}{[Отдаёте шкуру гекко]}
+{Speech 17 Answer 17*}{}{[Отдаёте шкуру золотого гекко]}
+{Speech 17 Answer 17**}{}{[Отдаёте пять шкур гекко]}
+{Speech 17 Answer 17***}{}{[Отдаёте пять шкур золотых гекко]}
+{Speech 17 Answer 17****}{}{Отдаю за 20. [Отдаёте шкуру гекко]}
+{Speech 17 Answer 17*****}{}{35 мало, давай за 40. [Отдаёте шкуру золотого гекко]}
+{Speech 17 Answer 17******}{}{По 45 отдам пять штук. [Отдаёте пять шкур гекко]}
+{Speech 17 Answer 17*******}{}{Что-то дёшево. Давай хоть по 40. [Отдаёте пять шкур золотых гекко]}
+{Speech 17 Answer 2}{}{Нету шкур.}
+{Speech 18}{}{Спасибо, но мне пока больше не нужны шкуры.}
+{Speech 18 Answer 2}{}{Очень жаль.}
+{Speech 18 Answer 2*}{}{Агрхххх...}
+{Speech 19}{}{Не могу. Какая-то сволочь упёрла у меня кремень. Принесёшь кремень - наточу.}
+{Speech 19 Answer 2}{}{Хорошо, я достану тебе кремень.}
+{Speech 19 Answer 2*}{}{Ну, не-е-т... Я не собираюсь искать никакой кремень.}
+{Speech 19 Answer 20}{}{У меня есть кремень. Бери, точи.}
+{Speech 19 Answer 2**}{}{Моя найдёт кремль! Моя быстро приносить!}
+{Speech 19 Answer 2***}{}{Моя ни будет приносить кремль! Сам носи кремль!}
+{Speech 19 Answer 20*}{}{А у моя ест!!! У моя есть! Вота кремль! Точи!}
+{Speech 20}{}{Эт, запросто... Давай сюда.}
+{Speech 20 Answer 21}{}{[Отдаёте Бернардо нож]}
+{Speech 20 Answer Exit}{}{Я нож кажется потерял... [Уходите]}
+{Speech 20 Answer Exit*}{}{Моя ножик потерять... [Уходите]}
+{Speech 21}{}{Ну, вот. Всё готово. Петре привет передавай. [Бернардо быстро затачивает нож и отдаёт его вам]}
+{Speech 21 Answer Exit}{}{Спасибо... [Забираете нож и уходите]}
+{Speech 22}{}{Вот, спасибо! Выручил! Держи за работу полтинник.}
+{Speech 22 Answer 2}{}{Да, мне было не трудно...}
+{Speech 22 Answer 2*}{}{Моя хороший!}
+{Speech 22 Answer 2**}{}{Вообще-то он стоил сотню.}
+{Speech 22 Answer 2***}{}{Моя хочит больши. Сто давай!}

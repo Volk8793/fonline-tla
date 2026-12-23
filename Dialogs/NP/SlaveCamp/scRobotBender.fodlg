@@ -1,431 +1,577 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 4 # Игрок с пивом, робот отключен
+    Demand Item Player beer > 0
+    Demand Property Player QuestNewbieBenderActive == 0
+  Answer 2 # Игрок без пива, робот отключен
+    Demand Item Player beer < 1
+    Demand Property Player QuestNewbieBenderActive == 0
+  Answer 3 # Глупый персонаж, робот включен, не знакомы
+    Demand Property Player QuestNewbieBenderActive == 1
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNameMemPlayerNpc == 0
+    Demand Script Dialog::IsNotNameMemNpcPlayer
+  Answer 90 # Умный персонаж, робот включен, не знакомы
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieBenderActive == 1
+    Demand Property Player QuestNameMemPlayerNpc == 0
+    Demand Script Dialog::IsNotNameMemNpcPlayer
+  Answer 30 # Робот включен, знакомы
+    Demand Property Player QuestNewbieBenderActive == 1
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNameMemPlayerNpc == 1
 
-[dialog] 
-& 
-1 1000 None 1 # 
-4 1010 D _item p beer > 0 D _param p QuestNewbieBenderActive = 0 # 
-2 1020 D _item p beer < 1 D _param p QuestNewbieBenderActive = 0 # 
-3 1030 D _param p QuestNewbieBenderActive = 1 D _param p Intellect < 4 D _param p QuestNameMemPlayerNpc = 0 D _script Dialog::IsNotNameMemNpcPlayer 0 # 
-90 1040 D _param p Intellect > 3 D _param p QuestNewbieBenderActive = 1 D _param p QuestNameMemPlayerNpc = 0 D _script Dialog::IsNotNameMemNpcPlayer 0 # 
-30 1050 D _param p QuestNewbieBenderActive = 1 D _script Dialog::IsNameMemNpcPlayer 0 D _param p QuestNameMemPlayerNpc = 1 @ 
-2 2000 None 0 @ 
-3 3000 None 0 @ 
-4 4000 None 0 # 
-0 4010 D _param p Intellect > 3 # 
-5 4020 D _item p beer > 0 D _param p Intellect < 4 R _item p beer - 1 R _param p QuestNewbieBenderActive = 1 # 
-5 4030 D _item p beer > 0 D _param p Intellect > 3 R _item p beer - 1 R _param p QuestNewbieBenderActive = 1 # 
-0 4040 D _param p Intellect < 4 @ 
-5 5000 None 0 # 
-90 5010 D _param p Intellect > 3 # 
-6 5020 D _param p Intellect < 4 # 
-0 5030 @ 
-6 6000 None 0 # 
-80 6010 D _param p Intellect < 4 R _script Dialog::DecLoyality 1 1 # 
-0 6020 D _param p Intellect < 4 @ 
-80 7000 None 0 # 
-81 7010 D _param p Perception > 4 D _item p bottle_caps > 0 R _item p bottle_caps - 99 R _script Dialog::r_InfoMessage 1 1 # 
-82 7020 D _item p bottle_caps > 0 D _param p Perception < 5 R _item p bottle_caps - 99 # 
-83 7030 D _item p bottle_caps < 1 @ 
-81 8000 None 0 # 
-65507 8010 # 
-0 8020 @ 
-82 9000 None 0 # 
-83 9010 @ 
-83 10000 None 0 @ 
-90 11000 None 0 # 
-91 11010 @ 
-91 12000 None 0 # 
-92 12010 # 
-0 12020 @ 
-92 13000 None 0 # 
-93 13010 # 
-0 13020 @ 
-93 14000 None 0 # 
-94 14010 D _param p SkillSpeech < 30 R _param p QuestNameMemPlayerNpc = 1 R _script Dialog::SetNameMemNpcPlayer 1 1 R _script Dialog::AddLoyality 1 1 # 
-95 14020 D _param p SkillSpeech > 29 D _param p PerkSmoothTalker < 1 R _script Dialog::AddLoyality 1 2 R _param p QuestNameMemPlayerNpc = 1 R _script Dialog::SetNameMemNpcPlayer 1 1 R _param p SkillRepair + 15 R _param p Experience + 225 R _script Dialog::r_InfoMessage 1 2 # 
-95 14030 D _param p PerkSmoothTalker > 0 R _param p Experience + 440 R _param p SkillRepair + 15 R _script Dialog::SetNameMemNpcPlayer 1 1 R _param p QuestNameMemPlayerNpc = 1 R _script Dialog::r_InfoMessage 1 2 R _script Dialog::AddLoyality 1 2 @ 
-94 15000 None 0 # 
-96 15010 @ 
-95 16000 None 0 # 
-96 16010 @ 
-96 17000 None 0 # 
-97 17010 D _param p SkillRepair > 39 # 
-98 17020 D _param p SkillRepair < 40 @ 
-97 18000 None 0 # 
-99 18010 D _param p SkillRepair < 60 D _param p Luck < 5 # 
-99 18020 D _param p SkillRepair < 60 D _param p Luck > 4 R _param p Experience + 150 # 
-99 18030 D _param p SkillRepair > 59 R _param p Experience + 300 @ 
-98 19000 None 0 # 
-20 19010 @ 
-99 20000 None 0 # 
-20 20010 @ 
-20 21000 None 0 # 
-3 21010 D _item p v15_computer_part < 1 # 
-31 21020 D _item p v15_computer_part < 1 R _param p QuestNewbieBenderDetails = 1 # 
-21 21030 D _item p v15_computer_part > 0 D _param p SkillRepair < 40 R _item p v15_computer_part - 1 R _param p Experience + 400 R _param p QuestNewbieBenderDetails = 2 # 
-21 21040 D _item p v15_computer_part > 0 D _param p SkillRepair > 39 R _item p v15_computer_part - 1 R _param p Experience + 500 R _param p QuestNewbieBenderDetails = 2 # 
-3 21050 D _item p v15_computer_part > 0 # 
-0 21060 @ 
-21 22000 None 0 # 
-31 22010 @ 
-22 23000 None 0 # 
-31 23010 D _item p v15_computer_part < 1 # 
-21 23020 D _item p v15_computer_part > 0 D _param p SkillRepair > 39 R _param p QuestNewbieBenderDetails = 2 R _param p Experience + 500 R _item p v15_computer_part - 1 # 
-21 23030 D _item p v15_computer_part > 0 R _param p QuestNewbieBenderDetails = 2 R _item p v15_computer_part - 1 R _param p Experience + 500 # 
-3 23040 D _item p v15_computer_part > 0 R _param p QuestNewbieBenderDetails = 3 # 
-3 23050 D _item p v15_computer_part < 1 R _param p QuestNewbieBenderDetails = 3 # 
-0 23060 @ 
-30 24000 None 0 # 
-23 24010 D _param p QuestNewbieBenderDetails = 0 # 
-40 24020 D _param p QuestNewbieBenderFlint = 0 # 
-22 24030 D _param p QuestNewbieBenderDetails = 1 # 
-31 24040 D _param p QuestNewbieBenderDetails > 1 D _param p QuestNewbieBenderFlint > 1 # 
-40 24050 D _param p QuestNewbieBenderFlint = 1 # 
-0 24060 @ 
-31 25000 None 0 # 
-22 25010 D _param p QuestNewbieBenderDetails = 1 # 
-40 25020 D _param p QuestNewbieBenderFlint = 1 # 
-0 25030 @ 
-23 26000 None 0 # 
-20 26010 @ 
-40 27000 None 0 # 
-3 27010 D _item p flint < 1 R _param p QuestNewbieBenderFlint = 4 # 
-31 27020 D _item p flint < 1 R _param p QuestNewbieBenderFlint = 1 # 
-41 27030 D _param p SkillSpeech > 29 R _param p QuestNewbieBenderFlint = 3 R _param p Experience + 450 # 
-31 27040 D _item p flint > 0 R _param p QuestNewbieBenderFlint = 2 R _param p Experience + 350 R _item p bottle_caps + 50 R _item p flint - 1 # 
-3 27050 D _item p flint > 0 R _param p QuestNewbieBenderFlint = 4 # 
-42 27060 D _item p flint > 0 D _param p SkillSpeech > 29 R _item p flint - 1 R _param p Experience + 4000 R _item p bottle_caps + 100 R _param p QuestNewbieBenderFlint = 2 # 
-0 27070 @ 
-41 28000 None 0 # 
-31 28010 @ 
-42 29000 None 0 # 
-31 29010 & 
+Speech 2 # Не бейте меня!.. я предам кого угодно!@@Убить в...
 
-[russ] 
-{100}{}{Бендер} 
-{200}{}{Вы видите Бендера Родригеса.} 
-{210}{}{Надпись на корпусе робота "Робот сгибатель, Made in Mexico".} 
-{220}{}{Вы видите Бендера Родригеса, он в отключке.} 
-{230}{}{Надпись на корпусе робота "Робот сгибатель, Made in Mexico".} 
-{240}{}{Вы видите Бендера Родригеса, робот сломан.} 
-{250}{}{Надпись на корпусе сломанного робота "Робот сгибатель, Made in Mexico".} 
-{260}{}{Вы видите Бендера Родригеса, робот совершенно сломан.} 
-{270}{}{Надпись на корпусе разрушенного робота "Робот сгибатель, Made in Mexico".} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Игрок с пивом, робот отключен} 
-{1020}{}{Игрок без пива, робот отключен} 
-{1030}{}{Глупый персонаж, робот включен, не знакомы} 
-{1040}{}{Умный персонаж, робот включен, не знакомы} 
-{1050}{}{Робот включен, знакомы} 
-{2000}{}{Не бейте меня!.. я предам кого угодно!@@Убить всех человеков… убить… о, детка, давай убьем всех человеков?..@@Мне так плохо! Хочу, чтобы все умерли!@@Кто любимый мамочкин робот?@@Не вините себя... Просто бейте себя ржавыми цепями!} 
-{3000}{}{Пока, неудачни@sex@|к||ца|!@@Поцелуй мой блестящий зад!@@Пока, начинка для гроба.@@Счастливо оставаться, неудачни@sex@|к||ца|!!!} 
-{4000}{}{Пива! [C любопытством разглядываете робота. Как он здесь оказался]} 
-{4010}{}{Странный какой-то, лучше его не трогать...} 
-{4020}{}{Робот хотеть пить? Моя давать пить! [Сначала тычите ему в сенсоры пальцем, затем решаете залить в него пива]} 
-{4030}{}{С чего бы вокруг этого робота столько пивных бутылок? Может он работает на спиртном? [Заливаете в робота пиво]} 
-{4040}{}{Моя уходить.} 
-{5000}{}{[Робот начинает более осмысленно двигаться и пропадает безумный блеск его сенсоров]} 
-{5010}{}{Вау! Настоящий робот, да ещё и в рабочем состоянии! Или это дурацкий новогодний костюм?} 
-{5020}{}{Ух-х-х! Живая машинка!} 
-{5030}{}{[Молча уходите]} 
-{6000}{}{Слушай, @sex@|приятель||детка|, я очень спешу. Давай по-быстрому.} 
-{6010}{}{Моя не знать, чо роботы пить огненная вода!} 
-{6020}{}{Моя должен идти!} 
-{7000}{}{Эй, деревенщина! Смотри-ка туда!.. [Указывает на горизонт]} 
-{7010}{}{Моя смотреть! Чо тама?!} 
-{7020}{}{Моя смотреть! Чо тама?!} 
-{7030}{}{Моя смотреть! Чо тама?!} 
-{8000}{}{Туда, туда смотри, тузем@sex@|ец||ка|! [Указывает на горизонт, а другой рукой, тем временем, пытается залезть Вам в карман]} 
-{8010}{}{Плохой робот! Моя побивать плохой робот! [Атаковать]} 
-{8020}{}{Ты плохой робот! Моя не говорить с плохой робот!} 
-{9000}{}{Туда, туда смотри, тузем@sex@|ец||ка|... [Указывает на горизонт]} 
-{9010}{}{Моя ничого не увидеть, чо тама?! [Вы пялитесь на просторы Пустоши, но ничего не замечаете]} 
-{10000}{}{Счастливо оставаться, неудачни@sex@|к||ца|!!!!@@Поцелуй мой блестящий зад!} 
-{11000}{}{Поцелуй мой блестящий зад!} 
-{11010}{}{Не такой уж он и блестящий.} 
-{12000}{}{Получше твоего, кусок мяса. Слушай, @sex@|приятель||детка|, я очень спешу. Давай по-быстрому.} 
-{12010}{}{Я и не знал@sex@|||а|, что роботам нужна выпивка.} 
-{12020}{}{Не очень-то и хотелось...} 
-{13000}{}{Да мне не нужна выпивка! Я могу завязать в любой момент.} 
-{13010}{}{Правда? А что ты здесь делаешь, ты вообще работаешь?} 
-{13020}{}{Я лучше пойду.} 
-{14000}{}{Я сгибаю прутья, только на это и запрограммирован. Я лучший. Я могу согнуть прут под любым углом. Кстати, меня зовут Бендер.} 
-{14010}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?} 
-{14020}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?} 
-{14030}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?} 
-{15000}{}{Нет, я не могу этим заниматься с тех пор, как выяснил, что эти прутья нужны для будок самоубийств.} 
-{15010}{}{[Далее]} 
-{16000}{}{Ну, хорошо, смотри, берёшь прут... [Несколько раз сгибает металлическую арматуру, умение сгибать может пригодиться при ремонте]} 
-{16010}{}{[Далее]} 
-{17000}{}{Ух, ну и утомил@sex@|||а| ты меня, надо выпить бы пивка! [Достаёт две бутылки пива и вливает в себя]} 
-{17010}{}{Ты употребляешь много выпивки, Бендер. Кажется тебе нужен ремонт, хочешь я посмотрю?} 
-{17020}{}{Ты употребляешь много выпивки, Бендер. Тебе нужна починка, хочешь я посмотрю?} 
-{18000}{}{Давай, кусок мяса!} 
-{18010}{}{[Вы ковыряетесь во внутренностях робота, но безуспешно. Это явно сложновато для вас]} 
-{18020}{}{[Вы ковыряетесь во внутренностях робота. Получилось?! Вам повезло, ведь ремонт явно сложноват для ваших знаний]} 
-{18030}{}{[Вы мастерски чините и настраиваете робота]} 
-{19000}{}{Ну, да! Ты мне насмотришь, кусок мяса! Лучше-ка ты мне притащи одну детальку...} 
-{19010}{}{[Далее]} 
-{20000}{}{[Жужжит, вибрирует и искрится]} 
-{20010}{}{Как всё запущено... Настройки здесь мало, для нормального ремонта понадобятся запчасти...} 
-{21000}{}{Принеси детали компьютера. Разгрохай какую нибудь старую железяку и вынь запчасти.} 
-{21010}{}{Нет, я не хочу... Где я тебе найду эти детали?} 
-{21020}{}{Хорошо, я принесу тебе детали.} 
-{21030}{}{Да у меня есть с собой. Вот, держи. Такие?} 
-{21040}{}{У меня есть с собой то что нужно. Сейчас установлю...} 
-{21050}{}{У меня есть с собой нужные детали. Но тебе я их не дам...} 
-{21060}{}{Мне некогда. @@Я должен идти.} 
-{22000}{}{О, да!.. Это то что надо! А ты не так уж плох@sex@|, кусок мяса||а, детка|.} 
-{22010}{}{Ты тоже ничего, робот...} 
-{23000}{}{Ну, что прин@sex@|ёс||есла|?@@Ну, что наш@sex@|ёл||ла|?@@Где мои запчасти, @sex@|кусок мяса||детка|?!} 
-{23010}{}{Нет, я пока не наш@sex@|ел||ла| то что нужно...@@Нет, нету деталей...@@У меня не было времени заняться твоей проблемой, Бендер.} 
-{23020}{}{Да у меня есть с собой то что нужно. Сейчас установлю...} 
-{23030}{}{Вот, держи. Такие?} 
-{23040}{}{Да, у меня есть детали... Но ты их не получишь, глупый робот!!!} 
-{23050}{}{Я не хочу искать тебе детали. И вообще ты мне не нравишься.@@Я не стану искать тебе детали. И вообще отвали, грубая консервная банка.} 
-{23060}{}{Мне некогда. @@Я должен идти.} 
-{24000}{}{Привет, кусок мяса!@@Привет, @sex@|парень||детка|!@@Как делишки, неудач@sex@|ник||ца|?!} 
-{24010}{}{Привет!@@Привет, Бендер!@@Как сам, робот?!} 
-{24020}{}{Привет, Бендер! Как твой металлический зад?@@Привет, блестящая задница!} 
-{24030}{}{Привет, Бендер! Я по поводу запчастей...@@Бендер, я на счёт деталей...@@Я по поводу твоих запчастей...} 
-{24040}{}{Привет!@@Привет, Бендер!@@Как сам, робот?!@@Привет, Бендер! Как твой металлический зад?@@Привет, блестящая задница!} 
-{24050}{}{Привет, Бендер! Я по поводу кремня...@@Бендер, я на счёт твоей задницы...@@Я по поводу кремня для зада...} 
-{24060}{}{Мне некогда. @@Я должен идти.} 
-{25000}{}{Ну, что скажешь, кусок мяса?@@Чего тебе, @sex@|парень||детка|.@@Как делишки, неудач@sex@|ник||ца|?!@@Может в картишки, неудач@sex@|ник||ца|?} 
-{25010}{}{Привет, Бендер! Я по поводу запчастей...@@Бендер, я на счёт деталей...@@Я по поводу твоих запчастей...} 
-{25020}{}{Привет, Бендер! Я по поводу кремня...@@Бендер, я на счёт твоей задницы...@@Я по поводу кремня для зада...} 
-{25030}{}{Мне некогда. @@Я должен идти.} 
-{26000}{}{Есть дельце, кусок мяса!@@Слушай, неудачник, сделай-ка для меня кое-что...} 
-{26010}{}{Что ты хочешь?@@Что тебе нужно, робот?} 
-{27000}{}{У тебя шлифовального камня нет? Моя металлическая задница несколько потускнела. Принеси мне кремень. Заплачу полсотни монет.} 
-{27010}{}{Я не твой раб, камни таскать! Не дождёшься...} 
-{27020}{}{Будет тебе кремень...@@Ладно, будет блестеть твоя задница...@@Ну, хорошо, принесу тебе кремень...} 
-{27030}{}{Послушай, Бендер, ведь твой зад и без того сверкает как рождественская ёлка - смотреть больно. Не нужно его шлифовать.} 
-{27040}{}{Есть у меня. Бери.} 
-{27050}{}{У меня есть кремень, но ты его не получишь.} 
-{27060}{}{У меня есть кремень, но достать его было не так-то просто. Может накинешь несколько монет сверху?} 
-{27070}{}{Мне некогда. @@Я должен идти.} 
-{28000}{}{Да, ты прав! Я и так достаточно крут!!!} 
-{28010}{}{Верно, ты крут, Бендер!} 
-{29000}{}{Ну, хорошо, хорошо... Вот, держи сотню и давай его сюда поскорее!!!} 
-{29010}{}{Вот и отличненько, робот!} 
-{100000001}{}{Бендер наглым образом обокрал Вас.} 
-{100000002}{}{Вы сумели убедить Бендера научить вас сгибать. [Ремонт +15]} 
+Speech 3 # Пока, неудачни@sex@|к|ца|!@@Поцелуй мой блестящ...
 
-[engl] 
-{100}{}{Bender} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Игрок с пивом, робот отключен} 
-{1020}{}{Игрок без пива, робот отключен} 
-{1030}{}{Глупый персонаж, робот включен, не знакомы} 
-{1040}{}{Умный персонаж, робот включен, не знакомы} 
-{1050}{}{Робот включен, знакомы} 
-{2000}{}{Don't hit me! I'll betray anyone!@@Kill all humans...kill...oh, babe, let's kill all humans!@@I'm so sick! I want everybody dead!@@Who's mommy's sweet robot?@@Don't blame yourself... Just beat yourself with rusty chains!} 
-{3000}{}{Bye, loser!@@Bite my shiny metal ass!@@Bye, coffin's filling.@@Good luck, loser!!!} 
-{4000}{}{Beer! [You look all over the robot. How could he get here...]} 
-{4010}{}{Some weird shit, better not touch it...} 
-{4020}{}{Robo wanna drink? Me give drink! [At first you prod his sensors with a finger, then you decide to fill it up with beer]} 
-{4030}{}{Why is there so many beer bottles around the robot? Maybe it works on beer? [Fill up the robot with beer]} 
-{4040}{}{Me go.} 
-{5000}{}{[The robot starts to move more sensibly and the insane glitter in his sensors disappears]} 
-{5010}{}{Wow! A real robot and even in working condition! Or is it an idiotic Halloween costume?} 
-{5020}{}{U-uh! A living machine!} 
-{5030}{}{[Leave silently]} 
-{6000}{}{Look here, @sex@|buddy||babe|, I'm in a hurry. Be quick.} 
-{6010}{}{Me don' know what robos drink firewater!} 
-{6020}{}{Me now go!} 
-{7000}{}{Hay, redneck! Look there! [Points at the horizon]} 
-{7010}{}{Me look! Whatcha there?!} 
-{7020}{}{Me look! Whatcha there?!} 
-{7030}{}{Me look! Whatcha there?!} 
-{8000}{}{There, look there, savage! [Points at the horizon while trying to pick yours pocket]} 
-{8010}{}{Bad robo! Me beat bad robo! [Attack]} 
-{8020}{}{You bad robo! Me don't speak bad robo!} 
-{9000}{}{There, look there, tribal... [Points at the horizon]} 
-{9010}{}{Me not see there, whatch there? [You stare at the wasteland, but see nothing]} 
-{10000}{}{Good luck, loser!!!@@Bite my shiny metal ass!} 
-{11000}{}{Bite my shiny metal ass!} 
-{11010}{}{It's not even shiny.} 
-{12000}{}{Better than yours, meatbag. Look, @sex@|buddy||babe|, I'm in a hurry. Be quick.} 
-{12010}{}{I didn't know that robots need booze.} 
-{12020}{}{Whatever...} 
-{13000}{}{But I don't need booze! I can give it up any moment.} 
-{13010}{}{Really? What are you doing here? Do you work?} 
-{13020}{}{I'd better leave.} 
-{14000}{}{I bend rods. That's the only thing I was programmed for. I'm the best. I can bend a rod at any angle. By the way, my name's Bender.} 
-{14010}{}{I'm @pname@. Could you teach me how to bend?@@My name is @pname@. Could you teach me how to bend?} 
-{14020}{}{I'm @pname@. Could you teach me how to bend?@@My name is @pname@. Could you teach me how to bend?} 
-{14030}{}{I'm @pname@. Could you teach me how to bend?@@My name is @pname@. Could you teach me how to bend?} 
-{15000}{}{No, I can't continue doing it since I found out that these rods are used for suicide booths.} 
-{15010}{}{[-more-]} 
-{16000}{}{Okay, look here, so you take the rod... [Bends the rod several times. the skill could be useful when fixing something]} 
-{16010}{}{[-more-]} 
-{17000}{}{Huh, you got me tired, time for a beer! [Pours a couple of bottles into himself]} 
-{17010}{}{You drink a lot, Bender. It seems to me, you are in need of repair, do you want me to examine you?} 
-{17020}{}{You drink a lot, Bender. You are in need of repair, do you want me to examine you?} 
-{18000}{}{Come on, meatbag!} 
-{18010}{}{[You rummage inside the robot, but without success. It is obviously too hard for you]} 
-{18020}{}{[You rummage inside the robot and... succeed?! You're lucky, the repair is obviously too complicated for your skills]} 
-{18030}{}{[You repair and adjust the robot skillfully]} 
-{19000}{}{Don't touch me, meatbag! You could bring me a specific part, though...} 
-{19010}{}{[-more-]} 
-{20000}{}{[Buzzes, vibrates and sparkles]} 
-{20010}{}{Everything's so neglected here... Maintenance won't be enough, some parts must be replaced...} 
-{21000}{}{Bring me computer parts. Break down any old computer and take out the components.} 
-{21010}{}{No, I don't want to... Where will I look for these parts?} 
-{21020}{}{Okay, I'll bring 'em.} 
-{21030}{}{I got them. Here, take them. Is that it?} 
-{21040}{}{I've got all what's needed. Installing right now...} 
-{21050}{}{I've got the necessary parts with me. But I'm not gonna give them to you...} 
-{21060}{}{I have no time. @@I gotta go.} 
-{22000}{}{Oh, yes! That's exactly what I need! You're not so bad a piece of meat.} 
-{22010}{}{You're not a bad fellow too, for a robot...} 
-{23000}{}{So, have you brought the parts?@@So, have you found the parts?@@Where are my parts, meatbag?!} 
-{23010}{}{I haven't found the necessary parts yet...@@No, not yet.@@I didn't have time for your problems, Bender.} 
-{23020}{}{I've got all that's necessary. Installing right now...} 
-{23030}{}{Here, take them. Are these the right ones?} 
-{23040}{}{Yes, I've got the parts... But you won't get them, stupid robot!!!} 
-{23050}{}{I don't wanna look for the parts. I don't even like you.@@I don't wanna lookk for the parts. You can rust away for all I care, tin can.} 
-{23060}{}{I have no time. @@I gotta go.} 
-{24000}{}{Hello, meatbag!@@Hi, @sex@|buddy||babe|.@@How do you do, loser?!} 
-{24010}{}{Hi!@@Hi, Bender!@@How're you, robot?!} 
-{24020}{}{Hi, Bender! How's your metal ass doing?@@Hi, shiny ass!} 
-{24030}{}{Hi, Bender! I'm about the parts...@@Bender, I'm about the parts...@@Concerning your parts...} 
-{24040}{}{Hi!@@Hi, Bender!@@How're you, robot?!@@Hi, Bender! How's your metal ass doing?@@Hi, shiny ass!} 
-{24050}{}{Hi, Bender! About the flint...@@Bender, concerning your ass...@@About your ass-flint...} 
-{24060}{}{I have no time. @@I gotta go.} 
-{25000}{}{So, what do you want to tell me, meatbag?@@Whatcha need, @sex@|buddy||babe|?@@How are you, loser?!@@Wanna play cards, loser?} 
-{25010}{}{Hi, Bender! About the parts...@@Bender, I'm about the parts...@@Concerning your parts...} 
-{25020}{}{Hi, Bender! About the flint...@@Bender, concerning your ass...@@About your ass-flint...} 
-{25030}{}{I have no time. @@I gotta go.} 
-{26000}{}{I've got some work for you, meatbag!@@Hey, loser, do a job for me...} 
-{26010}{}{Whatcha need?@@Whatcha need, robot?} 
-{27000}{}{Do you have a sander stone? My metal ass grew a little dim. I'll pay you $50.} 
-{27010}{}{I'm not your slave!} 
-{27020}{}{Okay, I'll get you some flint...@@I could get you some flint...@@Okay, I'll bring you some flint...} 
-{27030}{}{Look, Bender, your ass is already shining like a Christmas tree without any polishing!} 
-{27040}{}{I got it. Take.} 
-{27050}{}{I've got some flint, but you won't get it.} 
-{27060}{}{I have some flint, but it was pretty hard to get it. Would you mark up the price?} 
-{27070}{}{I have no time. @@I gotta go.} 
-{28000}{}{Yes, you're right! I am cool enough!!!} 
-{28010}{}{Yep, you're cool, Bender!} 
-{29000}{}{Well, okay, okay... Take a hundred and give it to me now!!!} 
-{29010}{}{That's nice, robot!} 
-{100000001}{}{Bender has unscrupulously robbed you.} 
-{100000002}{}{You got Bender to teach you how to bend. [+15 to repair]} 
+Speech 4 # Пива! [C любопытством разглядываете робота. Как...
+  Answer Exit # Странный какой-то, лучше его не трогать...
+    Demand Property Player Intellect > 3
+  Answer 5 # Робот хотеть пить? Моя давать пить! [Сначала ты...
+    Demand Item Player beer > 0
+    Demand Property Player Intellect < 4
+    Result Item Player beer -= 1
+    Result Property Player QuestNewbieBenderActive = 1
+  Answer 5* # С чего бы вокруг этого робота столько пивных бу...
+    Demand Item Player beer > 0
+    Demand Property Player Intellect > 3
+    Result Item Player beer -= 1
+    Result Property Player QuestNewbieBenderActive = 1
+  Answer Exit* # Моя уходить.
+    Demand Property Player Intellect < 4
 
-[ukra] 
-{100}{}{Бендер} 
-{200}{}{Вы видите Бендера Родригеса.} 
-{210}{}{Надпись на корпусе робота "Робот сгибатель, Made in Mexico".} 
-{220}{}{Вы видите Бендера Родригеса, он в отключке.} 
-{230}{}{Надпись на корпусе робота "Робот сгибатель, Made in Mexico".} 
-{240}{}{Вы видите Бендера Родригеса, робот сломан.} 
-{250}{}{Надпись на корпусе сломанного робота "Робот сгибатель, Made in Mexico".} 
-{260}{}{Вы видите Бендера Родригеса, робот совершенно сломан.} 
-{270}{}{Надпись на корпусе разрушенного робота "Робот сгибатель, Made in Mexico".} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Игрок с пивом, робот отключен} 
-{1020}{}{Игрок без пива, робот отключен} 
-{1030}{}{Глупый персонаж, робот включен, не знакомы} 
-{1040}{}{Умный персонаж, робот включен, не знакомы} 
-{1050}{}{Робот включен, знакомы} 
-{2000}{}{Не бейте меня!.. я предам кого угодно!@@Убить всех человеков… убить… о, детка, давай убьем всех человеков?..@@Мне так плохо! Хочу, чтобы все умерли!@@Кто любимый мамочкин робот?@@Не вините себя... Просто бейте себя ржавыми цепями!} 
-{3000}{}{Пока, неудачни@sex@|к||ца|!@@Поцелуй мой блестящий зад!@@Пока, начинка для гроба.@@Счастливо оставаться, неудачни@sex@|к||ца|!!!} 
-{4000}{}{Пива! [C любопытством разглядываете робота. Как он здесь оказался]} 
-{4010}{}{Странный какой-то, лучше его не трогать...} 
-{4020}{}{Робот хотеть пить? Моя давать пить! [Сначала тычите ему в сенсоры пальцем, затем решаете залить в него пива]} 
-{4030}{}{С чего бы вокруг этого робота столько пивных бутылок? Может он работает на спиртном? [Заливаете в робота пиво]} 
-{4040}{}{Моя уходить.} 
-{5000}{}{[Робот начинает более осмысленно двигаться и пропадает безумный блеск его сенсоров]} 
-{5010}{}{Вау! Настоящий робот, да ещё и в рабочем состоянии! Или это дурацкий новогодний костюм?} 
-{5020}{}{Ух-х-х! Живая машинка!} 
-{5030}{}{[Молча уходите]} 
-{6000}{}{Слушай, @sex@|приятель||детка|, я очень спешу. Давай по-быстрому.} 
-{6010}{}{Моя не знать, чо роботы пить огненная вода!} 
-{6020}{}{Моя должен идти!} 
-{7000}{}{Эй, деревенщина! Смотри-ка туда!.. [Указывает на горизонт]} 
-{7010}{}{Моя смотреть! Чо тама?!} 
-{7020}{}{Моя смотреть! Чо тама?!} 
-{7030}{}{Моя смотреть! Чо тама?!} 
-{8000}{}{Туда, туда смотри, тузем@sex@|ец||ка|! [Указывает на горизонт, а другой рукой, тем временем, пытается залезть Вам в карман]} 
-{8010}{}{Плохой робот! Моя побивать плохой робот! [Атаковать]} 
-{8020}{}{Ты плохой робот! Моя не говорить с плохой робот!} 
-{9000}{}{Туда, туда смотри, тузем@sex@|ец||ка|... [Указывает на горизонт]} 
-{9010}{}{Моя ничого не увидеть, чо тама?! [Вы пялитесь на просторы Пустоши, но ничего не замечаете]} 
-{10000}{}{Счастливо оставаться, неудачни@sex@|к||ца|!!!!@@Поцелуй мой блестящий зад!} 
-{11000}{}{Поцелуй мой блестящий зад!} 
-{11010}{}{Не такой уж он и блестящий.} 
-{12000}{}{Получше твоего, кусок мяса. Слушай, @sex@|приятель||детка|, я очень спешу. Давай по-быстрому.} 
-{12010}{}{Я и не знал@sex@|||а|, что роботам нужна выпивка.} 
-{12020}{}{Не очень-то и хотелось...} 
-{13000}{}{Да мне не нужна выпивка! Я могу завязать в любой момент.} 
-{13010}{}{Правда? А что ты здесь делаешь, ты вообще работаешь?} 
-{13020}{}{Я лучше пойду.} 
-{14000}{}{Я сгибаю прутья, только на это и запрограммирован. Я лучший. Я могу согнуть прут под любым углом. Кстати, меня зовут Бендер.} 
-{14010}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?} 
-{14020}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?} 
-{14030}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?} 
-{15000}{}{Нет, я не могу этим заниматься с тех пор, как выяснил, что эти прутья нужны для будок самоубийств.} 
-{15010}{}{[Далее]} 
-{16000}{}{Ну, хорошо, смотри, берёшь прут... [Несколько раз сгибает металлическую арматуру, умение сгибать может пригодиться при ремонте]} 
-{16010}{}{[Далее]} 
-{17000}{}{Ух, ну и утомил@sex@|||а| ты меня, надо выпить бы пивка! [Достаёт две бутылки пива и вливает в себя]} 
-{17010}{}{Ты употребляешь много выпивки, Бендер. Кажется тебе нужен ремонт, хочешь я посмотрю?} 
-{17020}{}{Ты употребляешь много выпивки, Бендер. Тебе нужна починка, хочешь я посмотрю?} 
-{18000}{}{Давай, кусок мяса!} 
-{18010}{}{[Вы ковыряетесь во внутренностях робота, но безуспешно. Это явно сложновато для вас]} 
-{18020}{}{[Вы ковыряетесь во внутренностях робота. Получилось?! Вам повезло, ведь ремонт явно сложноват для ваших знаний]} 
-{18030}{}{[Вы мастерски чините и настраиваете робота]} 
-{19000}{}{Ну, да! Ты мне насмотришь, кусок мяса! Лучше-ка ты мне притащи одну детальку...} 
-{19010}{}{[Далее]} 
-{20000}{}{[Жужжит, вибрирует и искрится]} 
-{20010}{}{Как всё запущено... Настройки здесь мало, для нормального ремонта понадобятся запчасти...} 
-{21000}{}{Принеси детали компьютера. Разгрохай какую нибудь старую железяку и вынь запчасти.} 
-{21010}{}{Нет, я не хочу... Где я тебе найду эти детали?} 
-{21020}{}{Хорошо, я принесу тебе детали.} 
-{21030}{}{Да у меня есть с собой. Вот, держи. Такие?} 
-{21040}{}{У меня есть с собой то что нужно. Сейчас установлю...} 
-{21050}{}{У меня есть с собой нужные детали. Но тебе я их не дам...} 
-{21060}{}{Мне некогда. @@Я должен идти.} 
-{22000}{}{О, да!.. Это то что надо! А ты не так уж плох@sex@|, кусок мяса||а, детка|.} 
-{22010}{}{Ты тоже ничего, робот...} 
-{23000}{}{Ну, что прин@sex@|ёс||есла|?@@Ну, что наш@sex@|ёл||ла|?@@Где мои запчасти, @sex@|кусок мяса||детка|?!} 
-{23010}{}{Нет, я пока не наш@sex@|ел||ла| то что нужно...@@Нет, нету деталей...@@У меня не было времени заняться твоей проблемой, Бендер.} 
-{23020}{}{Да у меня есть с собой то что нужно. Сейчас установлю...} 
-{23030}{}{Вот, держи. Такие?} 
-{23040}{}{Да, у меня есть детали... Но ты их не получишь, глупый робот!!!} 
-{23050}{}{Я не хочу искать тебе детали. И вообще ты мне не нравишься.@@Я не стану искать тебе детали. И вообще отвали, грубая консервная банка.} 
-{23060}{}{Мне некогда. @@Я должен идти.} 
-{24000}{}{Привет, кусок мяса!@@Привет, @sex@|парень||детка|!@@Как делишки, неудач@sex@|ник||ца|?!} 
-{24010}{}{Привет!@@Привет, Бендер!@@Как сам, робот?!} 
-{24020}{}{Привет, Бендер! Как твой металлический зад?@@Привет, блестящая задница!} 
-{24030}{}{Привет, Бендер! Я по поводу запчастей...@@Бендер, я на счёт деталей...@@Я по поводу твоих запчастей...} 
-{24040}{}{Привет!@@Привет, Бендер!@@Как сам, робот?!@@Привет, Бендер! Как твой металлический зад?@@Привет, блестящая задница!} 
-{24050}{}{Привет, Бендер! Я по поводу кремня...@@Бендер, я на счёт твоей задницы...@@Я по поводу кремня для зада...} 
-{24060}{}{Мне некогда. @@Я должен идти.} 
-{25000}{}{Ну, что скажешь, кусок мяса?@@Чего тебе, @sex@|парень||детка|.@@Как делишки, неудач@sex@|ник||ца|?!@@Может в картишки, неудач@sex@|ник||ца|?} 
-{25010}{}{Привет, Бендер! Я по поводу запчастей...@@Бендер, я на счёт деталей...@@Я по поводу твоих запчастей...} 
-{25020}{}{Привет, Бендер! Я по поводу кремня...@@Бендер, я на счёт твоей задницы...@@Я по поводу кремня для зада...} 
-{25030}{}{Мне некогда. @@Я должен идти.} 
-{26000}{}{Есть дельце, кусок мяса!@@Слушай, неудачник, сделай-ка для меня кое-что...} 
-{26010}{}{Что ты хочешь?@@Что тебе нужно, робот?} 
-{27000}{}{У тебя шлифовального камня нет? Моя металлическая задница несколько потускнела. Принеси мне кремень. Заплачу полсотни монет.} 
-{27010}{}{Я не твой раб, камни таскать! Не дождёшься...} 
-{27020}{}{Будет тебе кремень...@@Ладно, будет блестеть твоя задница...@@Ну, хорошо, принесу тебе кремень...} 
-{27030}{}{Послушай, Бендер, ведь твой зад и без того сверкает как рождественская ёлка - смотреть больно. Не нужно его шлифовать.} 
-{27040}{}{Есть у меня. Бери.} 
-{27050}{}{У меня есть кремень, но ты его не получишь.} 
-{27060}{}{У меня есть кремень, но достать его было не так-то просто. Может накинешь несколько монет сверху?} 
-{27070}{}{Мне некогда. @@Я должен идти.} 
-{28000}{}{Да, ты прав! Я и так достаточно крут!!!} 
-{28010}{}{Верно, ты крут, Бендер!} 
-{29000}{}{Ну, хорошо, хорошо... Вот, держи сотню и давай его сюда поскорее!!!} 
-{29010}{}{Вот и отличненько, робот!} 
-{100000001}{}{Бендер наглым образом обокрал Вас.} 
-{100000002}{}{Вы сумели убедить Бендера научить вас сгибать. [Ремонт +15]} 
+Speech 5 # [Робот начинает более осмысленно двигаться и пр...
+  Answer 90 # Вау! Настоящий робот, да ещё и в рабочем состоя...
+    Demand Property Player Intellect > 3
+  Answer 6 # Ух-х-х! Живая машинка!
+    Demand Property Player Intellect < 4
+  Answer Exit # [Молча уходите]
+
+Speech 6 # Слушай, @sex@|приятель|детка|, я очень спешу. Д...
+  Answer 80 # Моя не знать, чо роботы пить огненная вода!
+    Demand Property Player Intellect < 4
+    Result Script Dialog::DecLoyality 1
+  Answer Exit # Моя должен идти!
+    Demand Property Player Intellect < 4
+
+Speech 80 # Эй, деревенщина! Смотри-ка туда!.. [Указывает н...
+  Answer 81 # Моя смотреть! Чо тама?!
+    Demand Property Player Perception > 4
+    Demand Item Player bottle_caps > 0
+    Result Item Player bottle_caps -= 99
+    Result Script Dialog::r_InfoMessage 1
+  Answer 82 # Моя смотреть! Чо тама?!
+    Demand Item Player bottle_caps > 0
+    Demand Property Player Perception < 5
+    Result Item Player bottle_caps -= 99
+  Answer 83 # Моя смотреть! Чо тама?!
+    Demand Item Player bottle_caps < 1
+
+Speech 81 # Туда, туда смотри, тузем@sex@|ец|ка|! [Указывае...
+  Answer Attack # Плохой робот! Моя побивать плохой робот! [Атако...
+  Answer Exit # Ты плохой робот! Моя не говорить с плохой робот!
+
+Speech 82 # Туда, туда смотри, тузем@sex@|ец|ка|... [Указыв...
+  Answer 83 # Моя ничого не увидеть, чо тама?! [Вы пялитесь н...
+
+Speech 83 # Счастливо оставаться, неудачни@sex@|к|ца|!!!!@@...
+
+Speech 90 # Поцелуй мой блестящий зад!
+  Answer 91 # Не такой уж он и блестящий.
+
+Speech 91 # Получше твоего, кусок мяса. Слушай, @sex@|прият...
+  Answer 92 # Я и не знал@sex@||а|, что роботам нужна выпивка.
+  Answer Exit # Не очень-то и хотелось...
+
+Speech 92 # Да мне не нужна выпивка! Я могу завязать в любо...
+  Answer 93 # Правда? А что ты здесь делаешь, ты вообще работ...
+  Answer Exit # Я лучше пойду.
+
+Speech 93 # Я сгибаю прутья, только на это и запрограммиров...
+  Answer 94 # Я @pname@. А не мог бы ты и меня научить сгибат...
+    Demand Property Player SkillSpeech < 30
+    Result Property Player QuestNameMemPlayerNpc = 1
+    Result Script Dialog::SetNameMemNpcPlayer 1
+    Result Script Dialog::AddLoyality 1
+  Answer 95 # Я @pname@. А не мог бы ты и меня научить сгибат...
+    Demand Property Player SkillSpeech > 29
+    Demand Property Player PerkSmoothTalker < 1
+    Result Script Dialog::AddLoyality 2
+    Result Property Player QuestNameMemPlayerNpc = 1
+    Result Script Dialog::SetNameMemNpcPlayer 1
+    Result Property Player SkillRepair += 15
+    Result Property Player Experience += 225
+    Result Script Dialog::r_InfoMessage 2
+  Answer 95* # Я @pname@. А не мог бы ты и меня научить сгибат...
+    Demand Property Player PerkSmoothTalker > 0
+    Result Property Player Experience += 440
+    Result Property Player SkillRepair += 15
+    Result Script Dialog::SetNameMemNpcPlayer 1
+    Result Property Player QuestNameMemPlayerNpc = 1
+    Result Script Dialog::r_InfoMessage 2
+    Result Script Dialog::AddLoyality 2
+
+Speech 94 # Нет, я не могу этим заниматься с тех пор, как в...
+  Answer 96 # [Далее]
+
+Speech 95 # Ну, хорошо, смотри, берёшь прут... [Несколько р...
+  Answer 96 # [Далее]
+
+Speech 96 # Ух, ну и утомил@sex@||а| ты меня, надо выпить б...
+  Answer 97 # Ты употребляешь много выпивки, Бендер. Кажется ...
+    Demand Property Player SkillRepair > 39
+  Answer 98 # Ты употребляешь много выпивки, Бендер. Тебе нуж...
+    Demand Property Player SkillRepair < 40
+
+Speech 97 # Давай, кусок мяса!
+  Answer 99 # [Вы ковыряетесь во внутренностях робота, но без...
+    Demand Property Player SkillRepair < 60
+    Demand Property Player Luck < 5
+  Answer 99* # [Вы ковыряетесь во внутренностях робота. Получи...
+    Demand Property Player SkillRepair < 60
+    Demand Property Player Luck > 4
+    Result Property Player Experience += 150
+  Answer 99** # [Вы мастерски чините и настраиваете робота]
+    Demand Property Player SkillRepair > 59
+    Result Property Player Experience += 300
+
+Speech 98 # Ну, да! Ты мне насмотришь, кусок мяса! Лучше-ка...
+  Answer 20 # [Далее]
+
+Speech 99 # [Жужжит, вибрирует и искрится]
+  Answer 20 # Как всё запущено... Настройки здесь мало, для н...
+
+Speech 20 # Принеси детали компьютера. Разгрохай какую нибу...
+  Answer 3 # Нет, я не хочу... Где я тебе найду эти детали?
+    Demand Item Player v15_computer_part < 1
+  Answer 31 # Хорошо, я принесу тебе детали.
+    Demand Item Player v15_computer_part < 1
+    Result Property Player QuestNewbieBenderDetails = 1
+  Answer 21 # Да у меня есть с собой. Вот, держи. Такие?
+    Demand Item Player v15_computer_part > 0
+    Demand Property Player SkillRepair < 40
+    Result Item Player v15_computer_part -= 1
+    Result Property Player Experience += 400
+    Result Property Player QuestNewbieBenderDetails = 2
+  Answer 21* # У меня есть с собой то что нужно. Сейчас устано...
+    Demand Item Player v15_computer_part > 0
+    Demand Property Player SkillRepair > 39
+    Result Item Player v15_computer_part -= 1
+    Result Property Player Experience += 500
+    Result Property Player QuestNewbieBenderDetails = 2
+  Answer 3* # У меня есть с собой нужные детали. Но тебе я их...
+    Demand Item Player v15_computer_part > 0
+  Answer Exit # Мне некогда. @@Я должен идти.
+
+Speech 21 # О, да!.. Это то что надо! А ты не так уж плох@s...
+  Answer 31 # Ты тоже ничего, робот...
+
+Speech 22 # Ну, что прин@sex@|ёс|есла|?@@Ну, что наш@sex@|ё...
+  Answer 31 # Нет, я пока не наш@sex@|ел|ла| то что нужно...@...
+    Demand Item Player v15_computer_part < 1
+  Answer 21 # Да у меня есть с собой то что нужно. Сейчас уст...
+    Demand Item Player v15_computer_part > 0
+    Demand Property Player SkillRepair > 39
+    Result Property Player QuestNewbieBenderDetails = 2
+    Result Property Player Experience += 500
+    Result Item Player v15_computer_part -= 1
+  Answer 21* # Вот, держи. Такие?
+    Demand Item Player v15_computer_part > 0
+    Result Property Player QuestNewbieBenderDetails = 2
+    Result Item Player v15_computer_part -= 1
+    Result Property Player Experience += 500
+  Answer 3 # Да, у меня есть детали... Но ты их не получишь,...
+    Demand Item Player v15_computer_part > 0
+    Result Property Player QuestNewbieBenderDetails = 3
+  Answer 3* # Я не хочу искать тебе детали. И вообще ты мне н...
+    Demand Item Player v15_computer_part < 1
+    Result Property Player QuestNewbieBenderDetails = 3
+  Answer Exit # Мне некогда. @@Я должен идти.
+
+Speech 30 # Привет, кусок мяса!@@Привет, @sex@|парень|детка...
+  Answer 23 # Привет!@@Привет, Бендер!@@Как сам, робот?!
+    Demand Property Player QuestNewbieBenderDetails == 0
+  Answer 40 # Привет, Бендер! Как твой металлический зад?@@Пр...
+    Demand Property Player QuestNewbieBenderFlint == 0
+  Answer 22 # Привет, Бендер! Я по поводу запчастей...@@Бенде...
+    Demand Property Player QuestNewbieBenderDetails == 1
+  Answer 31 # Привет!@@Привет, Бендер!@@Как сам, робот?!@@При...
+    Demand Property Player QuestNewbieBenderDetails > 1
+    Demand Property Player QuestNewbieBenderFlint > 1
+  Answer 40* # Привет, Бендер! Я по поводу кремня...@@Бендер, ...
+    Demand Property Player QuestNewbieBenderFlint == 1
+  Answer Exit # Мне некогда. @@Я должен идти.
+
+Speech 31 # Ну, что скажешь, кусок мяса?@@Чего тебе, @sex@|...
+  Answer 22 # Привет, Бендер! Я по поводу запчастей...@@Бенде...
+    Demand Property Player QuestNewbieBenderDetails == 1
+  Answer 40 # Привет, Бендер! Я по поводу кремня...@@Бендер, ...
+    Demand Property Player QuestNewbieBenderFlint == 1
+  Answer Exit # Мне некогда. @@Я должен идти.
+
+Speech 23 # Есть дельце, кусок мяса!@@Слушай, неудачник, сд...
+  Answer 20 # Что ты хочешь?@@Что тебе нужно, робот?
+
+Speech 40 # У тебя шлифовального камня нет? Моя металлическ...
+  Answer 3 # Я не твой раб, камни таскать! Не дождёшься...
+    Demand Item Player flint < 1
+    Result Property Player QuestNewbieBenderFlint = 4
+  Answer 31 # Будет тебе кремень...@@Ладно, будет блестеть тв...
+    Demand Item Player flint < 1
+    Result Property Player QuestNewbieBenderFlint = 1
+  Answer 41 # Послушай, Бендер, ведь твой зад и без того свер...
+    Demand Property Player SkillSpeech > 29
+    Result Property Player QuestNewbieBenderFlint = 3
+    Result Property Player Experience += 450
+  Answer 31* # Есть у меня. Бери.
+    Demand Item Player flint > 0
+    Result Property Player QuestNewbieBenderFlint = 2
+    Result Property Player Experience += 350
+    Result Item Player bottle_caps += 50
+    Result Item Player flint -= 1
+  Answer 3* # У меня есть кремень, но ты его не получишь.
+    Demand Item Player flint > 0
+    Result Property Player QuestNewbieBenderFlint = 4
+  Answer 42 # У меня есть кремень, но достать его было не так...
+    Demand Item Player flint > 0
+    Demand Property Player SkillSpeech > 29
+    Result Item Player flint -= 1
+    Result Property Player Experience += 4000
+    Result Item Player bottle_caps += 100
+    Result Property Player QuestNewbieBenderFlint = 2
+  Answer Exit # Мне некогда. @@Я должен идти.
+
+Speech 41 # Да, ты прав! Я и так достаточно крут!!!
+  Answer 31 # Верно, ты крут, Бендер!
+
+Speech 42 # Ну, хорошо, хорошо... Вот, держи сотню и давай ...
+  Answer 31 # Вот и отличненько, робот!
+
+[Text russ]
+{Name}{}{Бендер}
+{DescAliveShort}{}{Вы видите Бендера Родригеса.}
+{DescAliveFull}{}{Надпись на корпусе робота "Робот сгибатель, Made in Mexico".}
+{DescKnockoutShort}{}{Вы видите Бендера Родригеса, он в отключке.}
+{DescKnockoutFull}{}{Надпись на корпусе робота "Робот сгибатель, Made in Mexico".}
+{DescDeadShort}{}{Вы видите Бендера Родригеса, робот сломан.}
+{DescDeadFull}{}{Надпись на корпусе сломанного робота "Робот сгибатель, Made in Mexico".}
+{DescCriticalDeadShort}{}{Вы видите Бендера Родригеса, робот совершенно сломан.}
+{DescCriticalDeadFull}{}{Надпись на корпусе разрушенного робота "Робот сгибатель, Made in Mexico".}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 4}{}{Игрок с пивом, робот отключен}
+{Speech 1 Answer 2}{}{Игрок без пива, робот отключен}
+{Speech 1 Answer 3}{}{Глупый персонаж, робот включен, не знакомы}
+{Speech 1 Answer 90}{}{Умный персонаж, робот включен, не знакомы}
+{Speech 1 Answer 30}{}{Робот включен, знакомы}
+{Speech 2}{}{Не бейте меня!.. я предам кого угодно!@@Убить всех человеков… убить… о, детка, давай убьем всех человеков?..@@Мне так плохо! Хочу, чтобы все умерли!@@Кто любимый мамочкин робот?@@Не вините себя... Просто бейте себя ржавыми цепями!}
+{Speech 3}{}{Пока, неудачни@sex@|к|ца|!@@Поцелуй мой блестящий зад!@@Пока, начинка для гроба.@@Счастливо оставаться, неудачни@sex@|к|ца|!!!}
+{Speech 4}{}{Пива! [C любопытством разглядываете робота. Как он здесь оказался]}
+{Speech 4 Answer Exit}{}{Странный какой-то, лучше его не трогать...}
+{Speech 4 Answer 5}{}{Робот хотеть пить? Моя давать пить! [Сначала тычите ему в сенсоры пальцем, затем решаете залить в него пива]}
+{Speech 4 Answer 5*}{}{С чего бы вокруг этого робота столько пивных бутылок? Может он работает на спиртном? [Заливаете в робота пиво]}
+{Speech 4 Answer Exit*}{}{Моя уходить.}
+{Speech 5}{}{[Робот начинает более осмысленно двигаться и пропадает безумный блеск его сенсоров]}
+{Speech 5 Answer 90}{}{Вау! Настоящий робот, да ещё и в рабочем состоянии! Или это дурацкий новогодний костюм?}
+{Speech 5 Answer 6}{}{Ух-х-х! Живая машинка!}
+{Speech 5 Answer Exit}{}{[Молча уходите]}
+{Speech 6}{}{Слушай, @sex@|приятель|детка|, я очень спешу. Давай по-быстрому.}
+{Speech 6 Answer 80}{}{Моя не знать, чо роботы пить огненная вода!}
+{Speech 6 Answer Exit}{}{Моя должен идти!}
+{Speech 80}{}{Эй, деревенщина! Смотри-ка туда!.. [Указывает на горизонт]}
+{Speech 80 Answer 81}{}{Моя смотреть! Чо тама?!}
+{Speech 80 Answer 82}{}{Моя смотреть! Чо тама?!}
+{Speech 80 Answer 83}{}{Моя смотреть! Чо тама?!}
+{Speech 81}{}{Туда, туда смотри, тузем@sex@|ец|ка|! [Указывает на горизонт, а другой рукой, тем временем, пытается залезть Вам в карман]}
+{Speech 81 Answer Attack}{}{Плохой робот! Моя побивать плохой робот! [Атаковать]}
+{Speech 81 Answer Exit}{}{Ты плохой робот! Моя не говорить с плохой робот!}
+{Speech 82}{}{Туда, туда смотри, тузем@sex@|ец|ка|... [Указывает на горизонт]}
+{Speech 82 Answer 83}{}{Моя ничого не увидеть, чо тама?! [Вы пялитесь на просторы Пустоши, но ничего не замечаете]}
+{Speech 83}{}{Счастливо оставаться, неудачни@sex@|к|ца|!!!!@@Поцелуй мой блестящий зад!}
+{Speech 90}{}{Поцелуй мой блестящий зад!}
+{Speech 90 Answer 91}{}{Не такой уж он и блестящий.}
+{Speech 91}{}{Получше твоего, кусок мяса. Слушай, @sex@|приятель|детка|, я очень спешу. Давай по-быстрому.}
+{Speech 91 Answer 92}{}{Я и не знал@sex@||а|, что роботам нужна выпивка.}
+{Speech 91 Answer Exit}{}{Не очень-то и хотелось...}
+{Speech 92}{}{Да мне не нужна выпивка! Я могу завязать в любой момент.}
+{Speech 92 Answer 93}{}{Правда? А что ты здесь делаешь, ты вообще работаешь?}
+{Speech 92 Answer Exit}{}{Я лучше пойду.}
+{Speech 93}{}{Я сгибаю прутья, только на это и запрограммирован. Я лучший. Я могу согнуть прут под любым углом. Кстати, меня зовут Бендер.}
+{Speech 93 Answer 94}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?}
+{Speech 93 Answer 95}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?}
+{Speech 93 Answer 95*}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?}
+{Speech 94}{}{Нет, я не могу этим заниматься с тех пор, как выяснил, что эти прутья нужны для будок самоубийств.}
+{Speech 94 Answer 96}{}{[Далее]}
+{Speech 95}{}{Ну, хорошо, смотри, берёшь прут... [Несколько раз сгибает металлическую арматуру, умение сгибать может пригодиться при ремонте]}
+{Speech 95 Answer 96}{}{[Далее]}
+{Speech 96}{}{Ух, ну и утомил@sex@||а| ты меня, надо выпить бы пивка! [Достаёт две бутылки пива и вливает в себя]}
+{Speech 96 Answer 97}{}{Ты употребляешь много выпивки, Бендер. Кажется тебе нужен ремонт, хочешь я посмотрю?}
+{Speech 96 Answer 98}{}{Ты употребляешь много выпивки, Бендер. Тебе нужна починка, хочешь я посмотрю?}
+{Speech 97}{}{Давай, кусок мяса!}
+{Speech 97 Answer 99}{}{[Вы ковыряетесь во внутренностях робота, но безуспешно. Это явно сложновато для вас]}
+{Speech 97 Answer 99*}{}{[Вы ковыряетесь во внутренностях робота. Получилось?! Вам повезло, ведь ремонт явно сложноват для ваших знаний]}
+{Speech 97 Answer 99**}{}{[Вы мастерски чините и настраиваете робота]}
+{Speech 98}{}{Ну, да! Ты мне насмотришь, кусок мяса! Лучше-ка ты мне притащи одну детальку...}
+{Speech 98 Answer 20}{}{[Далее]}
+{Speech 99}{}{[Жужжит, вибрирует и искрится]}
+{Speech 99 Answer 20}{}{Как всё запущено... Настройки здесь мало, для нормального ремонта понадобятся запчасти...}
+{Speech 20}{}{Принеси детали компьютера. Разгрохай какую нибудь старую железяку и вынь запчасти.}
+{Speech 20 Answer 3}{}{Нет, я не хочу... Где я тебе найду эти детали?}
+{Speech 20 Answer 31}{}{Хорошо, я принесу тебе детали.}
+{Speech 20 Answer 21}{}{Да у меня есть с собой. Вот, держи. Такие?}
+{Speech 20 Answer 21*}{}{У меня есть с собой то что нужно. Сейчас установлю...}
+{Speech 20 Answer 3*}{}{У меня есть с собой нужные детали. Но тебе я их не дам...}
+{Speech 20 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 21}{}{О, да!.. Это то что надо! А ты не так уж плох@sex@|, кусок мяса|а, детка|.}
+{Speech 21 Answer 31}{}{Ты тоже ничего, робот...}
+{Speech 22}{}{Ну, что прин@sex@|ёс|есла|?@@Ну, что наш@sex@|ёл|ла|?@@Где мои запчасти, @sex@|кусок мяса|детка|?!}
+{Speech 22 Answer 31}{}{Нет, я пока не наш@sex@|ел|ла| то что нужно...@@Нет, нету деталей...@@У меня не было времени заняться твоей проблемой, Бендер.}
+{Speech 22 Answer 21}{}{Да у меня есть с собой то что нужно. Сейчас установлю...}
+{Speech 22 Answer 21*}{}{Вот, держи. Такие?}
+{Speech 22 Answer 3}{}{Да, у меня есть детали... Но ты их не получишь, глупый робот!!!}
+{Speech 22 Answer 3*}{}{Я не хочу искать тебе детали. И вообще ты мне не нравишься.@@Я не стану искать тебе детали. И вообще отвали, грубая консервная банка.}
+{Speech 22 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 30}{}{Привет, кусок мяса!@@Привет, @sex@|парень|детка|!@@Как делишки, неудач@sex@|ник|ца|?!}
+{Speech 30 Answer 23}{}{Привет!@@Привет, Бендер!@@Как сам, робот?!}
+{Speech 30 Answer 40}{}{Привет, Бендер! Как твой металлический зад?@@Привет, блестящая задница!}
+{Speech 30 Answer 22}{}{Привет, Бендер! Я по поводу запчастей...@@Бендер, я на счёт деталей...@@Я по поводу твоих запчастей...}
+{Speech 30 Answer 31}{}{Привет!@@Привет, Бендер!@@Как сам, робот?!@@Привет, Бендер! Как твой металлический зад?@@Привет, блестящая задница!}
+{Speech 30 Answer 40*}{}{Привет, Бендер! Я по поводу кремня...@@Бендер, я на счёт твоей задницы...@@Я по поводу кремня для зада...}
+{Speech 30 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 31}{}{Ну, что скажешь, кусок мяса?@@Чего тебе, @sex@|парень|детка|.@@Как делишки, неудач@sex@|ник|ца|?!@@Может в картишки, неудач@sex@|ник|ца|?}
+{Speech 31 Answer 22}{}{Привет, Бендер! Я по поводу запчастей...@@Бендер, я на счёт деталей...@@Я по поводу твоих запчастей...}
+{Speech 31 Answer 40}{}{Привет, Бендер! Я по поводу кремня...@@Бендер, я на счёт твоей задницы...@@Я по поводу кремня для зада...}
+{Speech 31 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 23}{}{Есть дельце, кусок мяса!@@Слушай, неудачник, сделай-ка для меня кое-что...}
+{Speech 23 Answer 20}{}{Что ты хочешь?@@Что тебе нужно, робот?}
+{Speech 40}{}{У тебя шлифовального камня нет? Моя металлическая задница несколько потускнела. Принеси мне кремень. Заплачу полсотни монет.}
+{Speech 40 Answer 3}{}{Я не твой раб, камни таскать! Не дождёшься...}
+{Speech 40 Answer 31}{}{Будет тебе кремень...@@Ладно, будет блестеть твоя задница...@@Ну, хорошо, принесу тебе кремень...}
+{Speech 40 Answer 41}{}{Послушай, Бендер, ведь твой зад и без того сверкает как рождественская ёлка - смотреть больно. Не нужно его шлифовать.}
+{Speech 40 Answer 31*}{}{Есть у меня. Бери.}
+{Speech 40 Answer 3*}{}{У меня есть кремень, но ты его не получишь.}
+{Speech 40 Answer 42}{}{У меня есть кремень, но достать его было не так-то просто. Может накинешь несколько монет сверху?}
+{Speech 40 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 41}{}{Да, ты прав! Я и так достаточно крут!!!}
+{Speech 41 Answer 31}{}{Верно, ты крут, Бендер!}
+{Speech 42}{}{Ну, хорошо, хорошо... Вот, держи сотню и давай его сюда поскорее!!!}
+{Speech 42 Answer 31}{}{Вот и отличненько, робот!}
+{100000001}{}{Бендер наглым образом обокрал Вас.}
+{100000002}{}{Вы сумели убедить Бендера научить вас сгибать. [Ремонт +15]}
+
+[Text engl]
+{Name}{}{Bender}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 4}{}{Игрок с пивом, робот отключен}
+{Speech 1 Answer 2}{}{Игрок без пива, робот отключен}
+{Speech 1 Answer 3}{}{Глупый персонаж, робот включен, не знакомы}
+{Speech 1 Answer 90}{}{Умный персонаж, робот включен, не знакомы}
+{Speech 1 Answer 30}{}{Робот включен, знакомы}
+{Speech 2}{}{Don't hit me! I'll betray anyone!@@Kill all humans...kill...oh, babe, let's kill all humans!@@I'm so sick! I want everybody dead!@@Who's mommy's sweet robot?@@Don't blame yourself... Just beat yourself with rusty chains!}
+{Speech 3}{}{Bye, loser!@@Bite my shiny metal ass!@@Bye, coffin's filling.@@Good luck, loser!!!}
+{Speech 4}{}{Beer! [You look all over the robot. How could he get here...]}
+{Speech 4 Answer Exit}{}{Some weird shit, better not touch it...}
+{Speech 4 Answer 5}{}{Robo wanna drink? Me give drink! [At first you prod his sensors with a finger, then you decide to fill it up with beer]}
+{Speech 4 Answer 5*}{}{Why is there so many beer bottles around the robot? Maybe it works on beer? [Fill up the robot with beer]}
+{Speech 4 Answer Exit*}{}{Me go.}
+{Speech 5}{}{[The robot starts to move more sensibly and the insane glitter in his sensors disappears]}
+{Speech 5 Answer 90}{}{Wow! A real robot and even in working condition! Or is it an idiotic Halloween costume?}
+{Speech 5 Answer 6}{}{U-uh! A living machine!}
+{Speech 5 Answer Exit}{}{[Leave silently]}
+{Speech 6}{}{Look here, @sex@|buddy|babe|, I'm in a hurry. Be quick.}
+{Speech 6 Answer 80}{}{Me don' know what robos drink firewater!}
+{Speech 6 Answer Exit}{}{Me now go!}
+{Speech 80}{}{Hay, redneck! Look there! [Points at the horizon]}
+{Speech 80 Answer 81}{}{Me look! Whatcha there?!}
+{Speech 80 Answer 82}{}{Me look! Whatcha there?!}
+{Speech 80 Answer 83}{}{Me look! Whatcha there?!}
+{Speech 81}{}{There, look there, savage! [Points at the horizon while trying to pick yours pocket]}
+{Speech 81 Answer Attack}{}{Bad robo! Me beat bad robo! [Attack]}
+{Speech 81 Answer Exit}{}{You bad robo! Me don't speak bad robo!}
+{Speech 82}{}{There, look there, tribal... [Points at the horizon]}
+{Speech 82 Answer 83}{}{Me not see there, whatch there? [You stare at the wasteland, but see nothing]}
+{Speech 83}{}{Good luck, loser!!!@@Bite my shiny metal ass!}
+{Speech 90}{}{Bite my shiny metal ass!}
+{Speech 90 Answer 91}{}{It's not even shiny.}
+{Speech 91}{}{Better than yours, meatbag. Look, @sex@|buddy|babe|, I'm in a hurry. Be quick.}
+{Speech 91 Answer 92}{}{I didn't know that robots need booze.}
+{Speech 91 Answer Exit}{}{Whatever...}
+{Speech 92}{}{But I don't need booze! I can give it up any moment.}
+{Speech 92 Answer 93}{}{Really? What are you doing here? Do you work?}
+{Speech 92 Answer Exit}{}{I'd better leave.}
+{Speech 93}{}{I bend rods. That's the only thing I was programmed for. I'm the best. I can bend a rod at any angle. By the way, my name's Bender.}
+{Speech 93 Answer 94}{}{I'm @pname@. Could you teach me how to bend?@@My name is @pname@. Could you teach me how to bend?}
+{Speech 93 Answer 95}{}{I'm @pname@. Could you teach me how to bend?@@My name is @pname@. Could you teach me how to bend?}
+{Speech 93 Answer 95*}{}{I'm @pname@. Could you teach me how to bend?@@My name is @pname@. Could you teach me how to bend?}
+{Speech 94}{}{No, I can't continue doing it since I found out that these rods are used for suicide booths.}
+{Speech 94 Answer 96}{}{[-more-]}
+{Speech 95}{}{Okay, look here, so you take the rod... [Bends the rod several times. the skill could be useful when fixing something]}
+{Speech 95 Answer 96}{}{[-more-]}
+{Speech 96}{}{Huh, you got me tired, time for a beer! [Pours a couple of bottles into himself]}
+{Speech 96 Answer 97}{}{You drink a lot, Bender. It seems to me, you are in need of repair, do you want me to examine you?}
+{Speech 96 Answer 98}{}{You drink a lot, Bender. You are in need of repair, do you want me to examine you?}
+{Speech 97}{}{Come on, meatbag!}
+{Speech 97 Answer 99}{}{[You rummage inside the robot, but without success. It is obviously too hard for you]}
+{Speech 97 Answer 99*}{}{[You rummage inside the robot and... succeed?! You're lucky, the repair is obviously too complicated for your skills]}
+{Speech 97 Answer 99**}{}{[You repair and adjust the robot skillfully]}
+{Speech 98}{}{Don't touch me, meatbag! You could bring me a specific part, though...}
+{Speech 98 Answer 20}{}{[-more-]}
+{Speech 99}{}{[Buzzes, vibrates and sparkles]}
+{Speech 99 Answer 20}{}{Everything's so neglected here... Maintenance won't be enough, some parts must be replaced...}
+{Speech 20}{}{Bring me computer parts. Break down any old computer and take out the components.}
+{Speech 20 Answer 3}{}{No, I don't want to... Where will I look for these parts?}
+{Speech 20 Answer 31}{}{Okay, I'll bring 'em.}
+{Speech 20 Answer 21}{}{I got them. Here, take them. Is that it?}
+{Speech 20 Answer 21*}{}{I've got all what's needed. Installing right now...}
+{Speech 20 Answer 3*}{}{I've got the necessary parts with me. But I'm not gonna give them to you...}
+{Speech 20 Answer Exit}{}{I have no time. @@I gotta go.}
+{Speech 21}{}{Oh, yes! That's exactly what I need! You're not so bad a piece of meat.}
+{Speech 21 Answer 31}{}{You're not a bad fellow too, for a robot...}
+{Speech 22}{}{So, have you brought the parts?@@So, have you found the parts?@@Where are my parts, meatbag?!}
+{Speech 22 Answer 31}{}{I haven't found the necessary parts yet...@@No, not yet.@@I didn't have time for your problems, Bender.}
+{Speech 22 Answer 21}{}{I've got all that's necessary. Installing right now...}
+{Speech 22 Answer 21*}{}{Here, take them. Are these the right ones?}
+{Speech 22 Answer 3}{}{Yes, I've got the parts... But you won't get them, stupid robot!!!}
+{Speech 22 Answer 3*}{}{I don't wanna look for the parts. I don't even like you.@@I don't wanna lookk for the parts. You can rust away for all I care, tin can.}
+{Speech 22 Answer Exit}{}{I have no time. @@I gotta go.}
+{Speech 30}{}{Hello, meatbag!@@Hi, @sex@|buddy|babe|.@@How do you do, loser?!}
+{Speech 30 Answer 23}{}{Hi!@@Hi, Bender!@@How're you, robot?!}
+{Speech 30 Answer 40}{}{Hi, Bender! How's your metal ass doing?@@Hi, shiny ass!}
+{Speech 30 Answer 22}{}{Hi, Bender! I'm about the parts...@@Bender, I'm about the parts...@@Concerning your parts...}
+{Speech 30 Answer 31}{}{Hi!@@Hi, Bender!@@How're you, robot?!@@Hi, Bender! How's your metal ass doing?@@Hi, shiny ass!}
+{Speech 30 Answer 40*}{}{Hi, Bender! About the flint...@@Bender, concerning your ass...@@About your ass-flint...}
+{Speech 30 Answer Exit}{}{I have no time. @@I gotta go.}
+{Speech 31}{}{So, what do you want to tell me, meatbag?@@Whatcha need, @sex@|buddy|babe|?@@How are you, loser?!@@Wanna play cards, loser?}
+{Speech 31 Answer 22}{}{Hi, Bender! About the parts...@@Bender, I'm about the parts...@@Concerning your parts...}
+{Speech 31 Answer 40}{}{Hi, Bender! About the flint...@@Bender, concerning your ass...@@About your ass-flint...}
+{Speech 31 Answer Exit}{}{I have no time. @@I gotta go.}
+{Speech 23}{}{I've got some work for you, meatbag!@@Hey, loser, do a job for me...}
+{Speech 23 Answer 20}{}{Whatcha need?@@Whatcha need, robot?}
+{Speech 40}{}{Do you have a sander stone? My metal ass grew a little dim. I'll pay you $50.}
+{Speech 40 Answer 3}{}{I'm not your slave!}
+{Speech 40 Answer 31}{}{Okay, I'll get you some flint...@@I could get you some flint...@@Okay, I'll bring you some flint...}
+{Speech 40 Answer 41}{}{Look, Bender, your ass is already shining like a Christmas tree without any polishing!}
+{Speech 40 Answer 31*}{}{I got it. Take.}
+{Speech 40 Answer 3*}{}{I've got some flint, but you won't get it.}
+{Speech 40 Answer 42}{}{I have some flint, but it was pretty hard to get it. Would you mark up the price?}
+{Speech 40 Answer Exit}{}{I have no time. @@I gotta go.}
+{Speech 41}{}{Yes, you're right! I am cool enough!!!}
+{Speech 41 Answer 31}{}{Yep, you're cool, Bender!}
+{Speech 42}{}{Well, okay, okay... Take a hundred and give it to me now!!!}
+{Speech 42 Answer 31}{}{That's nice, robot!}
+{100000001}{}{Bender has unscrupulously robbed you.}
+{100000002}{}{You got Bender to teach you how to bend. [+15 to repair]}
+
+[Text ukra]
+{Name}{}{Бендер}
+{DescAliveShort}{}{Вы видите Бендера Родригеса.}
+{DescAliveFull}{}{Надпись на корпусе робота "Робот сгибатель, Made in Mexico".}
+{DescKnockoutShort}{}{Вы видите Бендера Родригеса, он в отключке.}
+{DescKnockoutFull}{}{Надпись на корпусе робота "Робот сгибатель, Made in Mexico".}
+{DescDeadShort}{}{Вы видите Бендера Родригеса, робот сломан.}
+{DescDeadFull}{}{Надпись на корпусе сломанного робота "Робот сгибатель, Made in Mexico".}
+{DescCriticalDeadShort}{}{Вы видите Бендера Родригеса, робот совершенно сломан.}
+{DescCriticalDeadFull}{}{Надпись на корпусе разрушенного робота "Робот сгибатель, Made in Mexico".}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 4}{}{Игрок с пивом, робот отключен}
+{Speech 1 Answer 2}{}{Игрок без пива, робот отключен}
+{Speech 1 Answer 3}{}{Глупый персонаж, робот включен, не знакомы}
+{Speech 1 Answer 90}{}{Умный персонаж, робот включен, не знакомы}
+{Speech 1 Answer 30}{}{Робот включен, знакомы}
+{Speech 2}{}{Не бейте меня!.. я предам кого угодно!@@Убить всех человеков… убить… о, детка, давай убьем всех человеков?..@@Мне так плохо! Хочу, чтобы все умерли!@@Кто любимый мамочкин робот?@@Не вините себя... Просто бейте себя ржавыми цепями!}
+{Speech 3}{}{Пока, неудачни@sex@|к|ца|!@@Поцелуй мой блестящий зад!@@Пока, начинка для гроба.@@Счастливо оставаться, неудачни@sex@|к|ца|!!!}
+{Speech 4}{}{Пива! [C любопытством разглядываете робота. Как он здесь оказался]}
+{Speech 4 Answer Exit}{}{Странный какой-то, лучше его не трогать...}
+{Speech 4 Answer 5}{}{Робот хотеть пить? Моя давать пить! [Сначала тычите ему в сенсоры пальцем, затем решаете залить в него пива]}
+{Speech 4 Answer 5*}{}{С чего бы вокруг этого робота столько пивных бутылок? Может он работает на спиртном? [Заливаете в робота пиво]}
+{Speech 4 Answer Exit*}{}{Моя уходить.}
+{Speech 5}{}{[Робот начинает более осмысленно двигаться и пропадает безумный блеск его сенсоров]}
+{Speech 5 Answer 90}{}{Вау! Настоящий робот, да ещё и в рабочем состоянии! Или это дурацкий новогодний костюм?}
+{Speech 5 Answer 6}{}{Ух-х-х! Живая машинка!}
+{Speech 5 Answer Exit}{}{[Молча уходите]}
+{Speech 6}{}{Слушай, @sex@|приятель|детка|, я очень спешу. Давай по-быстрому.}
+{Speech 6 Answer 80}{}{Моя не знать, чо роботы пить огненная вода!}
+{Speech 6 Answer Exit}{}{Моя должен идти!}
+{Speech 80}{}{Эй, деревенщина! Смотри-ка туда!.. [Указывает на горизонт]}
+{Speech 80 Answer 81}{}{Моя смотреть! Чо тама?!}
+{Speech 80 Answer 82}{}{Моя смотреть! Чо тама?!}
+{Speech 80 Answer 83}{}{Моя смотреть! Чо тама?!}
+{Speech 81}{}{Туда, туда смотри, тузем@sex@|ец|ка|! [Указывает на горизонт, а другой рукой, тем временем, пытается залезть Вам в карман]}
+{Speech 81 Answer Attack}{}{Плохой робот! Моя побивать плохой робот! [Атаковать]}
+{Speech 81 Answer Exit}{}{Ты плохой робот! Моя не говорить с плохой робот!}
+{Speech 82}{}{Туда, туда смотри, тузем@sex@|ец|ка|... [Указывает на горизонт]}
+{Speech 82 Answer 83}{}{Моя ничого не увидеть, чо тама?! [Вы пялитесь на просторы Пустоши, но ничего не замечаете]}
+{Speech 83}{}{Счастливо оставаться, неудачни@sex@|к|ца|!!!!@@Поцелуй мой блестящий зад!}
+{Speech 90}{}{Поцелуй мой блестящий зад!}
+{Speech 90 Answer 91}{}{Не такой уж он и блестящий.}
+{Speech 91}{}{Получше твоего, кусок мяса. Слушай, @sex@|приятель|детка|, я очень спешу. Давай по-быстрому.}
+{Speech 91 Answer 92}{}{Я и не знал@sex@||а|, что роботам нужна выпивка.}
+{Speech 91 Answer Exit}{}{Не очень-то и хотелось...}
+{Speech 92}{}{Да мне не нужна выпивка! Я могу завязать в любой момент.}
+{Speech 92 Answer 93}{}{Правда? А что ты здесь делаешь, ты вообще работаешь?}
+{Speech 92 Answer Exit}{}{Я лучше пойду.}
+{Speech 93}{}{Я сгибаю прутья, только на это и запрограммирован. Я лучший. Я могу согнуть прут под любым углом. Кстати, меня зовут Бендер.}
+{Speech 93 Answer 94}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?}
+{Speech 93 Answer 95}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?}
+{Speech 93 Answer 95*}{}{Я @pname@. А не мог бы ты и меня научить сгибать?@@Меня зовут @pname@. Можешь и меня научить сгибать?}
+{Speech 94}{}{Нет, я не могу этим заниматься с тех пор, как выяснил, что эти прутья нужны для будок самоубийств.}
+{Speech 94 Answer 96}{}{[Далее]}
+{Speech 95}{}{Ну, хорошо, смотри, берёшь прут... [Несколько раз сгибает металлическую арматуру, умение сгибать может пригодиться при ремонте]}
+{Speech 95 Answer 96}{}{[Далее]}
+{Speech 96}{}{Ух, ну и утомил@sex@||а| ты меня, надо выпить бы пивка! [Достаёт две бутылки пива и вливает в себя]}
+{Speech 96 Answer 97}{}{Ты употребляешь много выпивки, Бендер. Кажется тебе нужен ремонт, хочешь я посмотрю?}
+{Speech 96 Answer 98}{}{Ты употребляешь много выпивки, Бендер. Тебе нужна починка, хочешь я посмотрю?}
+{Speech 97}{}{Давай, кусок мяса!}
+{Speech 97 Answer 99}{}{[Вы ковыряетесь во внутренностях робота, но безуспешно. Это явно сложновато для вас]}
+{Speech 97 Answer 99*}{}{[Вы ковыряетесь во внутренностях робота. Получилось?! Вам повезло, ведь ремонт явно сложноват для ваших знаний]}
+{Speech 97 Answer 99**}{}{[Вы мастерски чините и настраиваете робота]}
+{Speech 98}{}{Ну, да! Ты мне насмотришь, кусок мяса! Лучше-ка ты мне притащи одну детальку...}
+{Speech 98 Answer 20}{}{[Далее]}
+{Speech 99}{}{[Жужжит, вибрирует и искрится]}
+{Speech 99 Answer 20}{}{Как всё запущено... Настройки здесь мало, для нормального ремонта понадобятся запчасти...}
+{Speech 20}{}{Принеси детали компьютера. Разгрохай какую нибудь старую железяку и вынь запчасти.}
+{Speech 20 Answer 3}{}{Нет, я не хочу... Где я тебе найду эти детали?}
+{Speech 20 Answer 31}{}{Хорошо, я принесу тебе детали.}
+{Speech 20 Answer 21}{}{Да у меня есть с собой. Вот, держи. Такие?}
+{Speech 20 Answer 21*}{}{У меня есть с собой то что нужно. Сейчас установлю...}
+{Speech 20 Answer 3*}{}{У меня есть с собой нужные детали. Но тебе я их не дам...}
+{Speech 20 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 21}{}{О, да!.. Это то что надо! А ты не так уж плох@sex@|, кусок мяса|а, детка|.}
+{Speech 21 Answer 31}{}{Ты тоже ничего, робот...}
+{Speech 22}{}{Ну, что прин@sex@|ёс|есла|?@@Ну, что наш@sex@|ёл|ла|?@@Где мои запчасти, @sex@|кусок мяса|детка|?!}
+{Speech 22 Answer 31}{}{Нет, я пока не наш@sex@|ел|ла| то что нужно...@@Нет, нету деталей...@@У меня не было времени заняться твоей проблемой, Бендер.}
+{Speech 22 Answer 21}{}{Да у меня есть с собой то что нужно. Сейчас установлю...}
+{Speech 22 Answer 21*}{}{Вот, держи. Такие?}
+{Speech 22 Answer 3}{}{Да, у меня есть детали... Но ты их не получишь, глупый робот!!!}
+{Speech 22 Answer 3*}{}{Я не хочу искать тебе детали. И вообще ты мне не нравишься.@@Я не стану искать тебе детали. И вообще отвали, грубая консервная банка.}
+{Speech 22 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 30}{}{Привет, кусок мяса!@@Привет, @sex@|парень|детка|!@@Как делишки, неудач@sex@|ник|ца|?!}
+{Speech 30 Answer 23}{}{Привет!@@Привет, Бендер!@@Как сам, робот?!}
+{Speech 30 Answer 40}{}{Привет, Бендер! Как твой металлический зад?@@Привет, блестящая задница!}
+{Speech 30 Answer 22}{}{Привет, Бендер! Я по поводу запчастей...@@Бендер, я на счёт деталей...@@Я по поводу твоих запчастей...}
+{Speech 30 Answer 31}{}{Привет!@@Привет, Бендер!@@Как сам, робот?!@@Привет, Бендер! Как твой металлический зад?@@Привет, блестящая задница!}
+{Speech 30 Answer 40*}{}{Привет, Бендер! Я по поводу кремня...@@Бендер, я на счёт твоей задницы...@@Я по поводу кремня для зада...}
+{Speech 30 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 31}{}{Ну, что скажешь, кусок мяса?@@Чего тебе, @sex@|парень|детка|.@@Как делишки, неудач@sex@|ник|ца|?!@@Может в картишки, неудач@sex@|ник|ца|?}
+{Speech 31 Answer 22}{}{Привет, Бендер! Я по поводу запчастей...@@Бендер, я на счёт деталей...@@Я по поводу твоих запчастей...}
+{Speech 31 Answer 40}{}{Привет, Бендер! Я по поводу кремня...@@Бендер, я на счёт твоей задницы...@@Я по поводу кремня для зада...}
+{Speech 31 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 23}{}{Есть дельце, кусок мяса!@@Слушай, неудачник, сделай-ка для меня кое-что...}
+{Speech 23 Answer 20}{}{Что ты хочешь?@@Что тебе нужно, робот?}
+{Speech 40}{}{У тебя шлифовального камня нет? Моя металлическая задница несколько потускнела. Принеси мне кремень. Заплачу полсотни монет.}
+{Speech 40 Answer 3}{}{Я не твой раб, камни таскать! Не дождёшься...}
+{Speech 40 Answer 31}{}{Будет тебе кремень...@@Ладно, будет блестеть твоя задница...@@Ну, хорошо, принесу тебе кремень...}
+{Speech 40 Answer 41}{}{Послушай, Бендер, ведь твой зад и без того сверкает как рождественская ёлка - смотреть больно. Не нужно его шлифовать.}
+{Speech 40 Answer 31*}{}{Есть у меня. Бери.}
+{Speech 40 Answer 3*}{}{У меня есть кремень, но ты его не получишь.}
+{Speech 40 Answer 42}{}{У меня есть кремень, но достать его было не так-то просто. Может накинешь несколько монет сверху?}
+{Speech 40 Answer Exit}{}{Мне некогда. @@Я должен идти.}
+{Speech 41}{}{Да, ты прав! Я и так достаточно крут!!!}
+{Speech 41 Answer 31}{}{Верно, ты крут, Бендер!}
+{Speech 42}{}{Ну, хорошо, хорошо... Вот, держи сотню и давай его сюда поскорее!!!}
+{Speech 42 Answer 31}{}{Вот и отличненько, робот!}
+{100000001}{}{Бендер наглым образом обокрал Вас.}
+{100000002}{}{Вы сумели убедить Бендера научить вас сгибать. [Ремонт +15]}

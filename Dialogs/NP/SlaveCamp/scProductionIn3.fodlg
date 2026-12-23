@@ -1,103 +1,113 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # У игрока недостаточный уровень
+    Demand Property Player Level < 3
+  Answer 4 # Уровень достаточный, первый раз
+    Demand Property Player Level > 2
+    Demand Script Dialog::IsNotNameMemNpcPlayer
+    Result Script Dialog::SetNameMemNpcPlayer 1
+  Answer 5 # Уровень достаточный, непервый раз
+    Demand Property Player Level > 2
+    Demand Script Dialog::IsNameMemNpcPlayer
 
-[dialog] 
-& 
-1 1000 None 1 # 
-2 1010 D _param p Level < 3 # 
-4 1020 D _param p Level > 2 D _script Dialog::IsNotNameMemNpcPlayer 0 R _script Dialog::SetNameMemNpcPlayer 1 1 # 
-5 1030 D _param p Level > 2 D _script Dialog::IsNameMemNpcPlayer 0 @ 
-2 2000 None 0 # 
-3 2010 # 
-0 2020 @ 
-3 3000 None 0 # 
-65507 3010 # 
-0 3020 @ 
-4 4000 None 0 # 
-0 4010 # 
-0 4020 R _script scBase::r_Transit 1 20 @ 
-5 5000 None 0 # 
-0 5010 # 
-0 5020 R _script scBase::r_Transit 1 20 # 
-6 5030 @ 
-6 6000 None 0 # 
-0 6010 R _script scBase::r_Transit 1 20 # 
-0 6020 & 
+Speech 2 # Ты че тут трешься? [Презрительно смотрит на вас]
+  Answer 3 # Что это за место?
+  Answer Exit # Ух, я лучше пойду.
 
-[russ] 
-{100}{}{Охранник} 
-{200}{}{Серьезный охранник.} 
-{210}{}{Охранник с каменным лицом. Он явно считает свой пост самым важным на свете.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{У игрока недостаточный уровень} 
-{1020}{}{Уровень достаточный, первый раз} 
-{1030}{}{Уровень достаточный, непервый раз} 
-{2000}{}{Ты че тут трешься? [Презрительно смотрит на вас]} 
-{2010}{}{Что это за место?} 
-{2020}{}{Ух, я лучше пойду.} 
-{3000}{}{Это производственный цех и таким пустоголовым, как ты, тут не место. Вечно все поломать, да спереть пытаетесь. Я понаблюдаю за твоим поведением и решу, стоит ли тебя впускать. Иди пока, говно чтоль покидай, ха-ха.} 
-{3010}{}{Пожалуй, тебе лучше впустить меня, пока сам тебя говном не накормил.} 
-{3020}{}{Зайду попозже.} 
-{4000}{}{Смотрю, ты достаточно адекватно себя ведешь. Можешь проходить, но сперва, выслушай правила. Курт может пристрелить тебя за нарушение раньше, чем решит рассказать о них. Тут все очень просто - не пытайся вынести что либо, выданное Куртом, и не дай бог ты умудришься что-то из этого потерять. Можешь проходить.} 
-{4010}{}{Я лучше позже загляну.} 
-{4020}{}{[Проходите внутрь]} 
-{5000}{}{Заходи, не забывай о порядке.} 
-{5010}{}{Я лучше позже загляну.} 
-{5020}{}{[Проходите внутрь]} 
-{5030}{}{Напомните еще раз о правилах.} 
-{6000}{}{Все очень просто. Ничего не теряй из выданного Куртом и не пытайся вынести за пределы цеха.} 
-{6010}{}{Понятно. [Проходите внутрь]} 
-{6020}{}{Спасибо, загляну попозже.} 
+Speech 3 # Это производственный цех и таким пустоголовым, ...
+  Answer Attack # Пожалуй, тебе лучше впустить меня, пока сам теб...
+  Answer Exit # Зайду попозже.
 
-[engl] 
-{100}{}{Guard} 
-{200}{}{Serious guard.} 
-{210}{}{A guard with a stone cold face. He really believes his duties to be of utmost importance.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{У игрока недостаточный уровень} 
-{1020}{}{Уровень достаточный, первый раз} 
-{1030}{}{Уровень достаточный, непервый раз} 
-{2000}{}{Why are you hanging around? [Looks at you suspiciously]} 
-{2010}{}{What is this place?} 
-{2020}{}{Eh, I'd better go.} 
-{3000}{}{It's a workshop, and it's no place for dimwits like you. You always break and steal shit. I'll keep an eye on your behavior and decide if I should let you in. And for now go clean some shit, he-he.} 
-{3010}{}{You'd better let me in before I make you eat some.} 
-{3020}{}{I'll come later.} 
-{4000}{}{Looks like you know how to behave yourself. You may come in, but first listen to the rules. Kurt may shoot you for violation before he tells you them. It's quite simple. Don't try to smuggle out anything issued by Kurt, and God help you if you happen to lose anything. Now come on in.} 
-{4010}{}{I'd rather come later.} 
-{4020}{}{[Come in]} 
-{5000}{}{Come in, don't forget about order.} 
-{5010}{}{I'd rather come later.} 
-{5020}{}{[Come in]} 
-{5030}{}{Remind me the rules.} 
-{6000}{}{It's simple. Don't lose or take out of the workshop anything that Kurt gives you.} 
-{6010}{}{I see. [Come in]} 
-{6020}{}{I'd rather come later.} 
+Speech 4 # Смотрю, ты достаточно адекватно себя ведешь. Мо...
+  Answer Exit # Я лучше позже загляну.
+  Answer Exit* # [Проходите внутрь]
+    Result Script scBase::r_Transit 20
 
-[ukra] 
-{100}{}{Охранник} 
-{200}{}{Серьезный охранник.} 
-{210}{}{Охранник с каменным лицом. Он явно считает свой пост самым важным на свете.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{У игрока недостаточный уровень} 
-{1020}{}{Уровень достаточный, первый раз} 
-{1030}{}{Уровень достаточный, непервый раз} 
-{2000}{}{Ты че тут трешься? [Презрительно смотрит на вас]} 
-{2010}{}{Что это за место?} 
-{2020}{}{Ух, я лучше пойду.} 
-{3000}{}{Это производственный цех и таким пустоголовым, как ты, тут не место. Вечно все поломать, да спереть пытаетесь. Я понаблюдаю за твоим поведением и решу, стоит ли тебя впускать. Иди пока, говно чтоль покидай, ха-ха.} 
-{3010}{}{Пожалуй, тебе лучше впустить меня, пока сам тебя говном не накормил.} 
-{3020}{}{Зайду попозже.} 
-{4000}{}{Смотрю, ты достаточно адекватно себя ведешь. Можешь проходить, но сперва, выслушай правила. Курт может пристрелить тебя за нарушение раньше, чем решит рассказать о них. Тут все очень просто - не пытайся вынести что либо, выданное Куртом, и не дай бог ты умудришься что-то из этого потерять. Можешь проходить.} 
-{4010}{}{Я лучше позже загляну.} 
-{4020}{}{[Проходите внутрь]} 
-{5000}{}{Заходи, не забывай о порядке.} 
-{5010}{}{Я лучше позже загляну.} 
-{5020}{}{[Проходите внутрь]} 
-{5030}{}{Напомните еще раз о правилах.} 
-{6000}{}{Все очень просто. Ничего не теряй из выданного Куртом и не пытайся вынести за пределы цеха.} 
-{6010}{}{Понятно. [Проходите внутрь]} 
-{6020}{}{Спасибо, загляну попозже.} 
+Speech 5 # Заходи, не забывай о порядке.
+  Answer Exit # Я лучше позже загляну.
+  Answer Exit* # [Проходите внутрь]
+    Result Script scBase::r_Transit 20
+  Answer 6 # Напомните еще раз о правилах.
+
+Speech 6 # Все очень просто. Ничего не теряй из выданного ...
+  Answer Exit # Понятно. [Проходите внутрь]
+    Result Script scBase::r_Transit 20
+  Answer Exit* # Спасибо, загляну попозже.
+
+[Text russ]
+{Name}{}{Охранник}
+{DescAliveShort}{}{Серьезный охранник.}
+{DescAliveFull}{}{Охранник с каменным лицом. Он явно считает свой пост самым важным на свете.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{У игрока недостаточный уровень}
+{Speech 1 Answer 4}{}{Уровень достаточный, первый раз}
+{Speech 1 Answer 5}{}{Уровень достаточный, непервый раз}
+{Speech 2}{}{Ты че тут трешься? [Презрительно смотрит на вас]}
+{Speech 2 Answer 3}{}{Что это за место?}
+{Speech 2 Answer Exit}{}{Ух, я лучше пойду.}
+{Speech 3}{}{Это производственный цех и таким пустоголовым, как ты, тут не место. Вечно все поломать, да спереть пытаетесь. Я понаблюдаю за твоим поведением и решу, стоит ли тебя впускать. Иди пока, говно чтоль покидай, ха-ха.}
+{Speech 3 Answer Attack}{}{Пожалуй, тебе лучше впустить меня, пока сам тебя говном не накормил.}
+{Speech 3 Answer Exit}{}{Зайду попозже.}
+{Speech 4}{}{Смотрю, ты достаточно адекватно себя ведешь. Можешь проходить, но сперва, выслушай правила. Курт может пристрелить тебя за нарушение раньше, чем решит рассказать о них. Тут все очень просто - не пытайся вынести что либо, выданное Куртом, и не дай бог ты умудришься что-то из этого потерять. Можешь проходить.}
+{Speech 4 Answer Exit}{}{Я лучше позже загляну.}
+{Speech 4 Answer Exit*}{}{[Проходите внутрь]}
+{Speech 5}{}{Заходи, не забывай о порядке.}
+{Speech 5 Answer Exit}{}{Я лучше позже загляну.}
+{Speech 5 Answer Exit*}{}{[Проходите внутрь]}
+{Speech 5 Answer 6}{}{Напомните еще раз о правилах.}
+{Speech 6}{}{Все очень просто. Ничего не теряй из выданного Куртом и не пытайся вынести за пределы цеха.}
+{Speech 6 Answer Exit}{}{Понятно. [Проходите внутрь]}
+{Speech 6 Answer Exit*}{}{Спасибо, загляну попозже.}
+
+[Text engl]
+{Name}{}{Guard}
+{DescAliveShort}{}{Serious guard.}
+{DescAliveFull}{}{A guard with a stone cold face. He really believes his duties to be of utmost importance.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{У игрока недостаточный уровень}
+{Speech 1 Answer 4}{}{Уровень достаточный, первый раз}
+{Speech 1 Answer 5}{}{Уровень достаточный, непервый раз}
+{Speech 2}{}{Why are you hanging around? [Looks at you suspiciously]}
+{Speech 2 Answer 3}{}{What is this place?}
+{Speech 2 Answer Exit}{}{Eh, I'd better go.}
+{Speech 3}{}{It's a workshop, and it's no place for dimwits like you. You always break and steal shit. I'll keep an eye on your behavior and decide if I should let you in. And for now go clean some shit, he-he.}
+{Speech 3 Answer Attack}{}{You'd better let me in before I make you eat some.}
+{Speech 3 Answer Exit}{}{I'll come later.}
+{Speech 4}{}{Looks like you know how to behave yourself. You may come in, but first listen to the rules. Kurt may shoot you for violation before he tells you them. It's quite simple. Don't try to smuggle out anything issued by Kurt, and God help you if you happen to lose anything. Now come on in.}
+{Speech 4 Answer Exit}{}{I'd rather come later.}
+{Speech 4 Answer Exit*}{}{[Come in]}
+{Speech 5}{}{Come in, don't forget about order.}
+{Speech 5 Answer Exit}{}{I'd rather come later.}
+{Speech 5 Answer Exit*}{}{[Come in]}
+{Speech 5 Answer 6}{}{Remind me the rules.}
+{Speech 6}{}{It's simple. Don't lose or take out of the workshop anything that Kurt gives you.}
+{Speech 6 Answer Exit}{}{I see. [Come in]}
+{Speech 6 Answer Exit*}{}{I'd rather come later.}
+
+[Text ukra]
+{Name}{}{Охранник}
+{DescAliveShort}{}{Серьезный охранник.}
+{DescAliveFull}{}{Охранник с каменным лицом. Он явно считает свой пост самым важным на свете.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{У игрока недостаточный уровень}
+{Speech 1 Answer 4}{}{Уровень достаточный, первый раз}
+{Speech 1 Answer 5}{}{Уровень достаточный, непервый раз}
+{Speech 2}{}{Ты че тут трешься? [Презрительно смотрит на вас]}
+{Speech 2 Answer 3}{}{Что это за место?}
+{Speech 2 Answer Exit}{}{Ух, я лучше пойду.}
+{Speech 3}{}{Это производственный цех и таким пустоголовым, как ты, тут не место. Вечно все поломать, да спереть пытаетесь. Я понаблюдаю за твоим поведением и решу, стоит ли тебя впускать. Иди пока, говно чтоль покидай, ха-ха.}
+{Speech 3 Answer Attack}{}{Пожалуй, тебе лучше впустить меня, пока сам тебя говном не накормил.}
+{Speech 3 Answer Exit}{}{Зайду попозже.}
+{Speech 4}{}{Смотрю, ты достаточно адекватно себя ведешь. Можешь проходить, но сперва, выслушай правила. Курт может пристрелить тебя за нарушение раньше, чем решит рассказать о них. Тут все очень просто - не пытайся вынести что либо, выданное Куртом, и не дай бог ты умудришься что-то из этого потерять. Можешь проходить.}
+{Speech 4 Answer Exit}{}{Я лучше позже загляну.}
+{Speech 4 Answer Exit*}{}{[Проходите внутрь]}
+{Speech 5}{}{Заходи, не забывай о порядке.}
+{Speech 5 Answer Exit}{}{Я лучше позже загляну.}
+{Speech 5 Answer Exit*}{}{[Проходите внутрь]}
+{Speech 5 Answer 6}{}{Напомните еще раз о правилах.}
+{Speech 6}{}{Все очень просто. Ничего не теряй из выданного Куртом и не пытайся вынести за пределы цеха.}
+{Speech 6 Answer Exit}{}{Понятно. [Проходите внутрь]}
+{Speech 6 Answer Exit*}{}{Спасибо, загляну попозже.}

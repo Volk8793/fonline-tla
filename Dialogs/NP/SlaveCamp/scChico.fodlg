@@ -1,387 +1,571 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 2 # Сила < 4
+    Demand Property Player Strength < 4
+    Demand Property Player QuestNewbieHilarioChico == 0
+  Answer 3 # Сила > 3 но < 10, ещё не боролись
+    Demand Property Player QuestNewbieChicoRate == 0
+    Demand Property Player Strength > 3
+    Demand Property Player Strength < 10
+    Demand Property Player QuestNewbieHilarioChico == 0
+  Answer 2* # Уже боролись, игрок проиграл
+    Demand Property Player QuestNewbieChicoRate == 5
+    Demand Property Player QuestNewbieHilarioChico == 0
+  Answer 13 # Сила > 9
+    Demand Property Player Strength > 9
+    Demand Property Player QuestNewbieHilarioChico == 0
+  Answer 13* # Уже боролись, игрок выиграл
+    Demand Property Player QuestNewbieChicoRate > 0
+    Demand Property Player QuestNewbieChicoRate < 5
+    Demand Property Player Strength < 10
+    Demand Property Player QuestNewbieHilarioChico == 0
+  Answer 20 # Взят квест бармена на возврат долга, перс с инт...
+    Demand Property Player QuestNewbieHilarioChico == 1
+    Demand Property Player Intellect > 3
+  Answer 2** # Сила < 4
+    Demand Property Player Strength < 4
+    Demand Property Player QuestNewbieHilarioChico > 1
+  Answer 3* # Сила > 3 но < 10, ещё не боролись
+    Demand Property Player QuestNewbieHilarioChico > 1
+    Demand Property Player Strength > 3
+    Demand Property Player Strength < 10
+    Demand Property Player QuestNewbieChicoRate == 0
+  Answer 2*** # Уже боролись, игрок проиграл
+    Demand Property Player QuestNewbieHilarioChico > 1
+    Demand Property Player QuestNewbieChicoRate == 0
+  Answer 13** # Сила > 9
+    Demand Property Player QuestNewbieHilarioChico > 1
+    Demand Property Player Strength > 9
+  Answer 13*** # Уже боролись, игрок выиграл
+    Demand Property Player QuestNewbieHilarioChico > 1
+    Demand Property Player QuestNewbieChicoRate > 0
+    Demand Property Player QuestNewbieChicoRate < 5
+    Demand Property Player Strength < 10
 
-[dialog] 
-& 
-1 1000 None 1 # 
-2 1010 D _param p Strength < 4 D _param p QuestNewbieHilarioChico = 0 # 
-3 1020 D _param p QuestNewbieChicoRate = 0 D _param p Strength > 3 D _param p Strength < 10 D _param p QuestNewbieHilarioChico = 0 # 
-2 1030 D _param p QuestNewbieChicoRate = 5 D _param p QuestNewbieHilarioChico = 0 # 
-13 1040 D _param p Strength > 9 D _param p QuestNewbieHilarioChico = 0 # 
-13 1050 D _param p QuestNewbieChicoRate > 0 D _param p QuestNewbieChicoRate < 5 D _param p Strength < 10 D _param p QuestNewbieHilarioChico = 0 # 
-20 1060 D _param p QuestNewbieHilarioChico = 1 D _param p Intellect > 3 # 
-2 1070 D _param p Strength < 4 D _param p QuestNewbieHilarioChico > 1 # 
-3 1080 D _param p QuestNewbieHilarioChico > 1 D _param p Strength > 3 D _param p Strength < 10 D _param p QuestNewbieChicoRate = 0 # 
-2 1090 D _param p QuestNewbieHilarioChico > 1 D _param p QuestNewbieChicoRate = 0 # 
-13 1100 D _param p QuestNewbieHilarioChico > 1 D _param p Strength > 9 # 
-13 1110 D _param p QuestNewbieHilarioChico > 1 D _param p QuestNewbieChicoRate > 0 D _param p QuestNewbieChicoRate < 5 D _param p Strength < 10 @ 
-2 2000 None 0 @ 
-3 3000 None 0 # 
-4 3010 D _param p Intellect > 3 # 
-4 3020 D _param p Intellect < 4 @ 
-4 4000 None 0 # 
-0 4010 D _param p Intellect > 3 # 
-7 4020 D _param p Intellect > 3 # 
-6 4030 D _param p Intellect > 3 # 
-0 4040 D _param p Intellect < 4 # 
-7 4050 D _param p Intellect < 4 # 
-6 4060 D _param p Intellect < 4 @ 
-6 5000 None 0 # 
-4 5010 D _param p Intellect > 3 # 
-7 5020 D _param p Intellect > 3 # 
-7 5030 D _param p Intellect < 4 # 
-4 5040 D _param p Intellect < 4 @ 
-7 6000 None 0 # 
-9 6010 D _item p bottle_caps > 0 R _param p QuestNewbieChicoRate = 0 # 
-9 6020 D _item p bottle_caps > 19 R _param p QuestNewbieChicoRate = 1 R _item p bottle_caps - 20 # 
-9 6030 D _item p bottle_caps > 49 R _param p QuestNewbieChicoRate = 2 R _item p bottle_caps - 50 # 
-9 6040 D _item p bottle_caps > 99 R _param p QuestNewbieChicoRate = 3 R _item p bottle_caps - 100 # 
-9 6050 D _item p bottle_caps > 499 R _param p QuestNewbieChicoRate = 4 R _item p bottle_caps - 500 # 
-0 6060 D _item p bottle_caps < 1 D _param p Intellect > 3 # 
-2 6070 D _param p Intellect < 4 D _item p bottle_caps < 1 @ 
-9 7000 None 0 # 
-9 7010 D _param p Strength > 3 D _param p Strength < 6 D _param p QuestNewbieChicoStrength > 0 D _param p QuestNewbieChicoCounter < 2 R _param p QuestNewbieChicoStrength - 1 R _param p QuestNewbieChicoCounter + 1 # 
-9 7020 D _param p Strength > 5 D _param p Strength < 8 D _param p QuestNewbieChicoStrength > 0 D _param p QuestNewbieChicoCounter < 3 R _param p QuestNewbieChicoStrength - 1 R _param p QuestNewbieChicoCounter + 1 # 
-9 7030 D _param p Strength > 7 D _param p Strength < 10 D _param p QuestNewbieChicoStrength > 0 D _param p QuestNewbieChicoCounter < 4 R _param p QuestNewbieChicoStrength - 1 R _param p QuestNewbieChicoCounter + 1 # 
-10 7040 D _param p QuestNewbieChicoStrength > 0 R _param p IsDamagedRightArm = 1 R _script Dialog::r_InfoMessage 1 1 R _param p Experience + 150 # 
-14 7050 D _param p Strength > 7 D _param p SkillUnarmed > 129 D _param p QuestNewbieChicoCounter = 0 # 
-14 7060 D _param p QuestNewbieChicoStrength = 0 @ 
-10 8000 None 0 # 
-11 8010 D _param p Intellect > 3 D _param p QuestNewbieChicoRate > 0 R _param p CurrentHp / 3 R _script Dialog::r_InfoMessage 1 2 R _param p CurrentAp - 10 R _param p QuestNewbieChicoRate = 5 # 
-0 8020 D _param p Intellect > 3 R _param p QuestNewbieChicoRate = 5 # 
-65507 8030 D _param p Intellect > 3 R _param p QuestNewbieChicoRate = 5 # 
-11 8040 D _param p Intellect < 4 D _param p QuestNewbieChicoRate > 0 R _param p CurrentHp / 3 R _script Dialog::r_InfoMessage 1 2 R _param p CurrentAp - 10 R _param p QuestNewbieChicoRate = 5 # 
-0 8050 D _param p Intellect < 4 R _param p QuestNewbieChicoRate = 5 # 
-65507 8060 D _param p Intellect < 4 R _param p QuestNewbieChicoRate = 5 # 
-12 8070 D _param p QuestNewbieChicoRate = 0 D _param p Intellect > 3 R _param p QuestNewbieChicoRate = 4 # 
-12 8080 D _param p QuestNewbieChicoRate = 0 D _param p Intellect < 4 R _param p QuestNewbieChicoRate = 4 @ 
-11 9000 None 0 @ 
-12 10000 None 0 # 
-11 10010 R _script Dialog::r_InfoMessage 1 2 R _param p CurrentHp / 3 R _param p CurrentAp - 10 R _item p bottle_caps - 100 # 
-11 10020 R _item p bottle_caps - 100 R _script Dialog::r_InfoMessage 1 3 @ 
-13 11000 None 0 @ 
-14 12000 None 0 # 
-0 12010 D _param p QuestNewbieChicoRate = 0 D _param p Intellect > 3 R _param p Experience + 300 R _param p QuestNewbieChicoRate = 4 # 
-15 12020 D _param p QuestNewbieChicoRate = 1 D _param p Intellect > 3 R _param p Experience + 300 R _item p bottle_caps + 40 # 
-15 12030 D _param p QuestNewbieChicoRate = 2 D _param p Intellect > 3 R _param p Experience + 300 R _item p bottle_caps + 100 # 
-15 12040 D _param p QuestNewbieChicoRate = 3 D _param p Intellect > 3 R _param p Experience + 300 R _item p bottle_caps + 200 # 
-16 12050 D _param p QuestNewbieChicoRate = 4 D _param p Intellect > 3 R _param p Experience + 300 # 
-0 12060 D _param p QuestNewbieChicoRate = 0 D _param p Intellect < 4 R _param p Experience + 300 R _param p QuestNewbieChicoRate = 4 # 
-15 12070 D _param p QuestNewbieChicoRate = 1 D _param p Intellect < 4 R _param p Experience + 300 R _item p bottle_caps + 40 # 
-15 12080 D _param p QuestNewbieChicoRate = 2 D _param p Intellect < 4 R _param p Experience + 300 R _item p bottle_caps + 100 # 
-15 12090 D _param p QuestNewbieChicoRate = 3 D _param p Intellect < 4 R _param p Experience + 300 R _item p bottle_caps + 200 # 
-16 12100 D _param p QuestNewbieChicoRate = 4 D _param p Intellect < 4 R _param p Experience + 300 @ 
-15 13000 None 0 @ 
-16 14000 None 0 # 
-0 14010 D _param p Intellect > 3 R _item p power_fist + 1 R _item p bottle_caps + 500 # 
-0 14020 D _param p Intellect < 4 R _item p power_fist + 1 R _item p bottle_caps + 500 @ 
-20 15000 None 0 # 
-21 15010 D _param p Strength < 8 R _param p QuestNewbieHilarioChico = 7 # 
-22 15020 D _param p Strength > 7 R _param p QuestNewbieHilarioChico = 2 # 
-21 15030 D _param p QuestNewbieHilarioChico = 7 D _param p SkillSpeech < 40 # 
-23 15040 D _param p SkillSpeech > 39 R _param p QuestNewbieHilarioChico = 4 R _item p bottle_caps + 200 R _param p Experience + 200 @ 
-21 16000 None 0 # 
-65507 16010 # 
-0 16020 @ 
-22 17000 None 0 # 
-0 17010 @ 
-23 18000 None 0 # 
-0 18010 & 
+Speech 2 # Здоров, @sex@|хлюпик|хилая|!@@Чё хотел, @sex@|с...
 
-[russ] 
-{100}{}{Чико} 
-{200}{}{Вы видите Чико.} 
-{210}{}{Вы видите парня средних лет, крепкого телосложения. Его зовут Чико.} 
-{220}{}{Вы видите Чико. Он в отключке.} 
-{230}{}{Вы видите парня средних лет, крепкого телосложения. Его зовут Чико. Он в отключке.} 
-{240}{}{Вы видите труп Чико.} 
-{250}{}{Вы видите труп парня средних лет, крепкого телосложения.} 
-{260}{}{Вы видите останки Чико.} 
-{270}{}{Вы видите останки парня средних лет, крепкого телосложения. Кто-то жестоко убил его.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Сила < 4} 
-{1020}{}{Сила > 3 но < 10, ещё не боролись} 
-{1030}{}{Уже боролись, игрок проиграл} 
-{1040}{}{Сила > 9} 
-{1050}{}{Уже боролись, игрок выиграл} 
-{1060}{}{Взят квест бармена на возврат долга, перс с интеллектом >3} 
-{1070}{}{Сила < 4} 
-{1080}{}{Сила > 3 но < 10, ещё не боролись} 
-{1090}{}{Уже боролись, игрок проиграл} 
-{1100}{}{Сила > 9} 
-{1110}{}{Уже боролись, игрок выиграл} 
-{2000}{}{Здоров, @sex@|хлюпик||хилая|!@@Чё хотел, @sex@|слабак||слабачка|?@@Ну, что, дохл@sex@|ый||ая|?} 
-{3000}{}{Здоров!@@Привет!@@Здорово@sex@|, мужик|||!} 
-{3010}{}{Привет!@@И тебе привет.@@Здравствуй.} 
-{3020}{}{Моя приветсвовать!@@[Машете рукой]} 
-{4000}{}{Ну что, готов свою силушку проверить?@@Ну что, думаешь справишься со мной?@@Ну как, готов победить старину Чико?@@Как на счёт армрестлинга?} 
-{4010}{}{Ну уж нет...@@Я что, похож@sex@|||а| на идиот@sex@|а||ку|?@@Не, я пош@sex@|ёл||ла|...} 
-{4020}{}{А почему нет? Давай!@@Уж я-то знаю толк в армрестлинге, поверь!} 
-{4030}{}{Ты о чём вообще?} 
-{4040}{}{Неа! Моя нехатеть...@@У-у-у!..} 
-{4050}{}{Моя сильный воин!..@@Моя сейчас побеждать!..} 
-{4060}{}{А-а?.. [Открываете рот пошире]@@А-а?.. [Округляете глаза]@@Чё?..} 
-{5000}{}{О чём? Об армрестлинге, @sex@|болван||идиотка|!} 
-{5010}{}{А-а... Понятно...} 
-{5020}{}{Пфи... Да я тебя как грелку порву!} 
-{5030}{}{Ага!... Моя бороть тебя!} 
-{5040}{}{Ага... И чо?} 
-{6000}{}{На что спор?} 
-{6010}{}{Ни на что.} 
-{6020}{}{Ставлю 20 монет.} 
-{6030}{}{Полтинник.} 
-{6040}{}{Давай на сотку!} 
-{6050}{}{Пятихат! Я в себе уверен!} 
-{6060}{}{Да у меня денег нет, зайду позже...} 
-{6070}{}{Нету деньгов...} 
-{7000}{}{[Ставите руки на стол. Один из фермеров объявляет о начале поединка. Вы начинаете борьбу]} 
-{7010}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]} 
-{7020}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]} 
-{7030}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]} 
-{7040}{}{[Сдаться. Вы боролись как могли, но Чико оказался явно сильнее]@@[Сдаться. Противник явно более силён чем вы]} 
-{7050}{}{[Умело проведённым прямым движением вы опускаете руку Чико на стол]} 
-{7060}{}{[Вы хорошо боролись. Вы опускаете руку противника на стол и побеждаете]} 
-{8000}{}{Я забираю денежки, а ты пош@sex@|ёл||ла| вон от сюда, @sex@|доходяга||хилая|!} 
-{8010}{}{Верни мои деньги, гад!@@Да пошёл ты! Отдай деньги!} 
-{8020}{}{Ладно, твоя взяла...} 
-{8030}{}{Ах ты сволочь... [Атаковать]} 
-{8040}{}{Твоя плохой! Отдавай моё!} 
-{8050}{}{Мф-ф-ф!} 
-{8060}{}{Агр-р-р! [Атаковать]} 
-{8070}{}{Какие деньги, мы же "ни на что" боролись?!} 
-{8080}{}{Агрх! Мои деньги?! "Ни на чо" боролися! Ни давать деньги!} 
-{9000}{}{Пош@sex@|ёл||ла| вон, кусок браминьей лепёшки!} 
-{10000}{}{А для меня сотня это ничто! Гони деньги!} 
-{10010}{}{Нет!} 
-{10020}{}{[Отдаёте 100 монет]} 
-{11000}{}{Здорово!@@Привет!@@Сил@sex@|ён||на| ты!@@Здоров!} 
-{12000}{}{Чёрт! Ну и сил@sex@|ён||на| ты! Немногим удавалось победить старину Чико!} 
-{12010}{}{Да, Чико! Ну, счастливо оставаться...} 
-{12020}{}{Давай-ка мои денежки, Чико!} 
-{12030}{}{Давай-ка мои денежки, Чико!} 
-{12040}{}{Давай-ка мои денежки, Чико!} 
-{12050}{}{Давай-ка мои денежки, Чико!} 
-{12060}{}{Ага! Моя силный!!!} 
-{12070}{}{Моя силный! Чико платить!} 
-{12080}{}{Моя силный! Чико платить!} 
-{12090}{}{Моя силный! Чико платить!} 
-{12100}{}{Моя силный! Чико платить!} 
-{13000}{}{Вот держи свои деньги, чемпион@sex@|||ка|!} 
-{14000}{}{Ты знаешь, у меня нет такой суммы... Но у меня есть одна вещица. Последнее что я унёс с базы. Он стоит гораздо дороже. Думаю тебе пригодится. [Протягивает вам силовой кастет]} 
-{14010}{}{До встречи, Чико. [Забираете силовой кастет]} 
-{14020}{}{Агум-м-м. [Забираете силовой кастет]} 
-{15000}{}{Здорово! Возьмешь мне выпить?@@Привет! Купи-ка мне выпить!} 
-{15010}{}{Выпить не куплю, а морду начищу! Ты не забыл, что должен Хиларио две сотни?} 
-{15020}{}{Выпить не куплю, а морду начищу! Ты не забыл, что должен Хиларио две сотни?} 
-{15030}{}{Обязательно. Только давай-ка ты денежки вернёшь, которые Хиларио задолжал.} 
-{15040}{}{Обязательно. Только давай-ка ты денежки вернёшь, которые Хиларио задолжал. Иначе он больше не сможет выпивкой торговать. Ты ж не хочешь, чтоб твой любимый бар закрылся?} 
-{16000}{}{А не пош@sex@|ёл||ла| бы ты в браминью задницу?! Вместе со своим Хиларио!!!} 
-{16010}{}{Отдавай деньги, скотина! [Атака]} 
-{16020}{}{Ну ладно, я пош@sex@|ёл||ла| [Выход]} 
-{17000}{}{Да ладно, так бы сразу и сказал, верну я ему деньги! Вечером принесу.} 
-{17010}{}{Вот так бы сразу. Вечером зайду, проверю.} 
-{18000}{}{Да ладно, я как раз собирался сегодня отдать долг. Вот держи. Ровно две сотни.} 
-{18010}{}{Хорошо, пойду отдам деньги Хиларио. До встречи.} 
-{100000001}{}{Кажется, Чико повредил вам руку во время борьбы. Ну, что ж, отрицательный опыт - тоже опыт.} 
-{100000002}{}{Вы получаете сокрушительный удар между глаз. Зато теперь вы ближе к пониманию сути пустоши.} 
-{100000003}{}{Вы потеряли несколько монет. Зато теперь вы ближе к пониманию сути пустоши.} 
+Speech 3 # Здоров!@@Привет!@@Здорово@sex@|, мужик||!
+  Answer 4 # Привет!@@И тебе привет.@@Здравствуй.
+    Demand Property Player Intellect > 3
+  Answer 4* # Моя приветсвовать!@@[Машете рукой]
+    Demand Property Player Intellect < 4
 
-[engl] 
-{100}{}{Chico} 
-{200}{}{You see Chico.} 
-{210}{}{You see a heavy-set middle aged guy. His name's Chico.} 
-{220}{}{You see Chico.} 
-{230}{}{You see a heavy-set middle aged guy. His name's Chico.} 
-{240}{}{You see Chico's oorpse.} 
-{250}{}{You see a dead heavy-set middle aged guy.} 
-{260}{}{You see Chico's corpse.} 
-{270}{}{You see a dead heavy-set middle aged guy.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Сила < 4} 
-{1020}{}{Сила > 3 но < 10, ещё не боролись} 
-{1030}{}{Уже боролись, игрок проиграл} 
-{1040}{}{Сила > 9} 
-{1050}{}{Уже боролись, игрок выиграл} 
-{1060}{}{Взят квест бармена на возврат долга, перс с интеллектом >3} 
-{1070}{}{Сила < 4} 
-{1080}{}{Сила > 3 но < 10, ещё не боролись} 
-{1090}{}{Уже боролись, игрок проиграл} 
-{1100}{}{Сила > 9} 
-{1110}{}{Уже боролись, игрок выиграл} 
-{2000}{}{Hey, milksop!@@Whatcha need, wimp?@@So what, weakling?} 
-{3000}{}{Hello!@@Hi!@@Hi, @sex@|man||babe|!} 
-{3010}{}{Hi!@@How are you.@@Hello.} 
-{3020}{}{Me helloh!@@[Wave your hand]} 
-{4000}{}{So, are you ready to see who is stronger?@@So, do you think you can beat me?@@So, are you ready to try to beat Chico?@@What about arm wrestling?} 
-{4010}{}{Not a good idea...@@Do I look like an idiot?@@No, I'd better leave...} 
-{4020}{}{Why not, let's do it!@@Be sure, I'm an arm wrestling expert!} 
-{4030}{}{What are you talking about?} 
-{4040}{}{No! Me not wann...@@U-u-uh!..} 
-{4050}{}{Me a strong worriuh!@@Me now win!} 
-{4060}{}{A-ah?.. [Open your mouth wider]@@A-ah?.. [Round your eyes]@@Wha?..} 
-{5000}{}{About what? About arm wrestling, dumb!} 
-{5010}{}{A-ah... I see...} 
-{5020}{}{Pah! I'm gonna tear you into pieces!} 
-{5030}{}{Uh-huh!... Me beat you!} 
-{5040}{}{Uhu... Wha?} 
-{6000}{}{What's the stake?} 
-{6010}{}{Your dignity.} 
-{6020}{}{I bet $20.} 
-{6030}{}{$50.} 
-{6040}{}{I want $100!} 
-{6050}{}{$500! I'm very self confident!} 
-{6060}{}{Oh, I have no money, I'll visit you later...} 
-{6070}{}{No money...} 
-{7000}{}{[You put your arms on the table. Bartender announces the start. You start wrestling]} 
-{7010}{}{[Wrestle]@@[Do everything in your power]@@[The sweat is dripping, but you don't surrender]@@[Wrestle with all your might]@@[The veins on your temples are pilsating as you wrestle]} 
-{7020}{}{[Wrestle]@@[Do everything in your power]@@[The sweat is dripping, but you don't surrender]@@[Wrestle with all your might]@@[The veins on your temples are pilsating as you wrestle]} 
-{7030}{}{[Wrestle]@@[Do everything in your power]@@[The sweat is dripping, but you don't surrender]@@[Wrestle with all your might]@@[The veins on your temples are pilsating as you wrestle]} 
-{7040}{}{[Surrender. You did your best, but Chico is obviously stronger]@@[Surrender. The opponent is obviously stronger than you]} 
-{7050}{}{[You slam Chico's arm against the table with a skillful smooth move]} 
-{7060}{}{[You did your best in this match. You slam Chico's arm against the table with a skillful smooth move ans win]} 
-{8000}{}{I'm taking money, and you get out of here, wimp!} 
-{8010}{}{Return my money, bastard!@@Give me my money back!} 
-{8020}{}{Okay, you won...} 
-{8030}{}{Ah, you scum... [Attack]} 
-{8040}{}{You bad! Give back my!!!} 
-{8050}{}{Uf-f-f!} 
-{8060}{}{Aghrh-h-h!!! [Attack]} 
-{8070}{}{What money? We weren't betting!} 
-{8080}{}{Argh!!! Me money?! Me no wrestle for money! No give money!} 
-{9000}{}{Get out of here, piece of brahmin shit!} 
-{10000}{}{Hundred is nothing! Pay up!} 
-{10010}{}{No!!!} 
-{10020}{}{[Give $100]} 
-{11000}{}{Hi there!@@Hi!@@You're a strong @sex@|guy||gal|!@@Hello!} 
-{12000}{}{Holy shit! You're fucking strong! Only few could beat Chico!} 
-{12010}{}{Yep, Chico! Good luck...} 
-{12020}{}{Just give me my money, Chico!} 
-{12030}{}{Just give me my money, Chico!} 
-{12040}{}{Just give me my money, Chico!} 
-{12050}{}{Just give me my money, Chico!} 
-{12060}{}{Uh-huh! Me str-ron'!!!} 
-{12070}{}{Me str-ron'! Chico pay!} 
-{12080}{}{Me str-ron'! Chico pay!} 
-{12090}{}{Me str-ron'! Chico pay!} 
-{12100}{}{Me str-ron'! Chico pay!} 
-{13000}{}{Here's your money, champion!} 
-{14000}{}{You see, I don't have this much... But I've got one thing. The last one that I took from the base. It costs much more. I think it will prove useful to you. [Gives you a power fist]} 
-{14010}{}{See you later, Chico. [Take power fist]} 
-{14020}{}{Uh-hum-m. [Take power fist]} 
-{15000}{}{Hello! Gonna buy me a drink?@@Hi! Buy me a drink!} 
-{15010}{}{How about I give you a whooping instead?! Did you forget, that you owe $200 to Hilario?} 
-{15020}{}{How about I give you a whooping instead?! Did you forget, that you owe $200 to Hilario?} 
-{15030}{}{Sure. But first you give me the money that you owe to Hilario.} 
-{15040}{}{Sure. But first you give me the money that you owe to Hilario. Or he won't be able to keep the business up. Do you want your favourite bar to be closed?} 
-{16000}{}{Go to hell! And take Hilario with you!} 
-{16010}{}{Imma whomp your ass! [Attack]} 
-{16020}{}{Okay, then I leave.} 
-{17000}{}{That's not a problem, man, I'll pay the debt!} 
-{17010}{}{Good news.} 
-{18000}{}{All right, I was just going to return the debt today. Here, take this $200.} 
-{18010}{}{Okay, I'll give it to Hilario. Bye.} 
-{100000001}{}{Looks like Chico broke your arm during the wrestling match. Well, negative experience is experience too.} 
-{100000002}{}{You suffered a crushing blow. Now you're much closer to understanding the wasteland's essence.} 
-{100000003}{}{You've lost a few bucks. Now you're much closer to understanding the wasteland's essence.} 
+Speech 4 # Ну что, готов свою силушку проверить?@@Ну что, ...
+  Answer Exit # Ну уж нет...@@Я что, похож@sex@||а| на идиот@se...
+    Demand Property Player Intellect > 3
+  Answer 7 # А почему нет? Давай!@@Уж я-то знаю толк в армре...
+    Demand Property Player Intellect > 3
+  Answer 6 # Ты о чём вообще?
+    Demand Property Player Intellect > 3
+  Answer Exit* # Неа! Моя нехатеть...@@У-у-у!..
+    Demand Property Player Intellect < 4
+  Answer 7* # Моя сильный воин!..@@Моя сейчас побеждать!..
+    Demand Property Player Intellect < 4
+  Answer 6* # А-а?.. [Открываете рот пошире]@@А-а?.. [Округля...
+    Demand Property Player Intellect < 4
 
-[ukra] 
-{100}{}{Чико} 
-{200}{}{Вы видите Чико.} 
-{210}{}{Вы видите парня средних лет, крепкого телосложения. Его зовут Чико.} 
-{220}{}{Вы видите Чико. Он в отключке.} 
-{230}{}{Вы видите парня средних лет, крепкого телосложения. Его зовут Чико. Он в отключке.} 
-{240}{}{Вы видите труп Чико.} 
-{250}{}{Вы видите труп парня средних лет, крепкого телосложения.} 
-{260}{}{Вы видите останки Чико.} 
-{270}{}{Вы видите останки парня средних лет, крепкого телосложения. Кто-то жестоко убил его.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Сила < 4} 
-{1020}{}{Сила > 3 но < 10, ещё не боролись} 
-{1030}{}{Уже боролись, игрок проиграл} 
-{1040}{}{Сила > 9} 
-{1050}{}{Уже боролись, игрок выиграл} 
-{1060}{}{Взят квест бармена на возврат долга, перс с интеллектом >3} 
-{1070}{}{Сила < 4} 
-{1080}{}{Сила > 3 но < 10, ещё не боролись} 
-{1090}{}{Уже боролись, игрок проиграл} 
-{1100}{}{Сила > 9} 
-{1110}{}{Уже боролись, игрок выиграл} 
-{2000}{}{Здоров, @sex@|хлюпик||хилая|!@@Чё хотел, @sex@|слабак||слабачка|?@@Ну, что, дохл@sex@|ый||ая|?} 
-{3000}{}{Здоров!@@Привет!@@Здорово@sex@|, мужик|||!} 
-{3010}{}{Привет!@@И тебе привет.@@Здравствуй.} 
-{3020}{}{Моя приветсвовать!@@[Машете рукой]} 
-{4000}{}{Ну что, готов свою силушку проверить?@@Ну что, думаешь справишься со мной?@@Ну как, готов победить старину Чико?@@Как на счёт армрестлинга?} 
-{4010}{}{Ну уж нет...@@Я что, похож@sex@|||а| на идиот@sex@|а||ку|?@@Не, я пош@sex@|ёл||ла|...} 
-{4020}{}{А почему нет? Давай!@@Уж я-то знаю толк в армрестлинге, поверь!} 
-{4030}{}{Ты о чём вообще?} 
-{4040}{}{Неа! Моя нехатеть...@@У-у-у!..} 
-{4050}{}{Моя сильный воин!..@@Моя сейчас побеждать!..} 
-{4060}{}{А-а?.. [Открываете рот пошире]@@А-а?.. [Округляете глаза]@@Чё?..} 
-{5000}{}{О чём? Об армрестлинге, @sex@|болван||идиотка|!} 
-{5010}{}{А-а... Понятно...} 
-{5020}{}{Пфи... Да я тебя как грелку порву!} 
-{5030}{}{Ага!... Моя бороть тебя!} 
-{5040}{}{Ага... И чо?} 
-{6000}{}{На что спор?} 
-{6010}{}{Ни на что.} 
-{6020}{}{Ставлю 20 монет.} 
-{6030}{}{Полтинник.} 
-{6040}{}{Давай на сотку!} 
-{6050}{}{Пятихат! Я в себе уверен!} 
-{6060}{}{Да у меня денег нет, зайду позже...} 
-{6070}{}{Нету деньгов...} 
-{7000}{}{[Ставите руки на стол. Один из фермеров объявляет о начале поединка. Вы начинаете борьбу]} 
-{7010}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]} 
-{7020}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]} 
-{7030}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]} 
-{7040}{}{[Сдаться. Вы боролись как могли, но Чико оказался явно сильнее]@@[Сдаться. Противник явно более силён чем вы]} 
-{7050}{}{[Умело проведённым прямым движением вы опускаете руку Чико на стол]} 
-{7060}{}{[Вы хорошо боролись. Вы опускаете руку противника на стол и побеждаете]} 
-{8000}{}{Я забираю денежки, а ты пош@sex@|ёл||ла| вон от сюда, @sex@|доходяга||хилая|!} 
-{8010}{}{Верни мои деньги, гад!@@Да пошёл ты! Отдай деньги!} 
-{8020}{}{Ладно, твоя взяла...} 
-{8030}{}{Ах ты сволочь... [Атаковать]} 
-{8040}{}{Твоя плохой! Отдавай моё!} 
-{8050}{}{Мф-ф-ф!} 
-{8060}{}{Агр-р-р! [Атаковать]} 
-{8070}{}{Какие деньги, мы же "ни на что" боролись?!} 
-{8080}{}{Агрх! Мои деньги?! "Ни на чо" боролися! Ни давать деньги!} 
-{9000}{}{Пош@sex@|ёл||ла| вон, кусок браминьей лепёшки!} 
-{10000}{}{А для меня сотня это ничто! Гони деньги!} 
-{10010}{}{Нет!} 
-{10020}{}{[Отдаёте 100 монет]} 
-{11000}{}{Здорово!@@Привет!@@Сил@sex@|ён||на| ты!@@Здоров!} 
-{12000}{}{Чёрт! Ну и сил@sex@|ён||на| ты! Немногим удавалось победить старину Чико!} 
-{12010}{}{Да, Чико! Ну, счастливо оставаться...} 
-{12020}{}{Давай-ка мои денежки, Чико!} 
-{12030}{}{Давай-ка мои денежки, Чико!} 
-{12040}{}{Давай-ка мои денежки, Чико!} 
-{12050}{}{Давай-ка мои денежки, Чико!} 
-{12060}{}{Ага! Моя силный!!!} 
-{12070}{}{Моя силный! Чико платить!} 
-{12080}{}{Моя силный! Чико платить!} 
-{12090}{}{Моя силный! Чико платить!} 
-{12100}{}{Моя силный! Чико платить!} 
-{13000}{}{Вот держи свои деньги, чемпион@sex@|||ка|!} 
-{14000}{}{Ты знаешь, у меня нет такой суммы... Но у меня есть одна вещица. Последнее что я унёс с базы. Он стоит гораздо дороже. Думаю тебе пригодится. [Протягивает вам силовой кастет]} 
-{14010}{}{До встречи, Чико. [Забираете силовой кастет]} 
-{14020}{}{Агум-м-м. [Забираете силовой кастет]} 
-{15000}{}{Здорово! Возьмешь мне выпить?@@Привет! Купи-ка мне выпить!} 
-{15010}{}{Выпить не куплю, а морду начищу! Ты не забыл, что должен Хиларио две сотни?} 
-{15020}{}{Выпить не куплю, а морду начищу! Ты не забыл, что должен Хиларио две сотни?} 
-{15030}{}{Обязательно. Только давай-ка ты денежки вернёшь, которые Хиларио задолжал.} 
-{15040}{}{Обязательно. Только давай-ка ты денежки вернёшь, которые Хиларио задолжал. Иначе он больше не сможет выпивкой торговать. Ты ж не хочешь, чтоб твой любимый бар закрылся?} 
-{16000}{}{А не пош@sex@|ёл||ла| бы ты в браминью задницу?! Вместе со своим Хиларио!!!} 
-{16010}{}{Отдавай деньги, скотина! [Атака]} 
-{16020}{}{Ну ладно, я пош@sex@|ёл||ла| [Выход]} 
-{17000}{}{Да ладно, так бы сразу и сказал, верну я ему деньги! Вечером принесу.} 
-{17010}{}{Вот так бы сразу. Вечером зайду, проверю.} 
-{18000}{}{Да ладно, я как раз собирался сегодня отдать долг. Вот держи. Ровно две сотни.} 
-{18010}{}{Хорошо, пойду отдам деньги Хиларио. До встречи.} 
-{100000001}{}{Кажется, Чико повредил вам руку во время борьбы. Ну, что ж, отрицательный опыт - тоже опыт.} 
-{100000002}{}{Вы получаете сокрушительный удар между глаз. Зато теперь вы ближе к пониманию сути пустоши.} 
-{100000003}{}{Вы потеряли несколько монет. Зато теперь вы ближе к пониманию сути пустоши.} 
+Speech 6 # О чём? Об армрестлинге, @sex@|болван|идиотка|!
+  Answer 4 # А-а... Понятно...
+    Demand Property Player Intellect > 3
+  Answer 7 # Пфи... Да я тебя как грелку порву!
+    Demand Property Player Intellect > 3
+  Answer 7* # Ага!... Моя бороть тебя!
+    Demand Property Player Intellect < 4
+  Answer 4* # Ага... И чо?
+    Demand Property Player Intellect < 4
 
+Speech 7 # На что спор?
+  Answer 9 # Ни на что.
+    Demand Item Player bottle_caps > 0
+    Result Property Player QuestNewbieChicoRate = 0
+  Answer 9* # Ставлю 20 монет.
+    Demand Item Player bottle_caps > 19
+    Result Property Player QuestNewbieChicoRate = 1
+    Result Item Player bottle_caps -= 20
+  Answer 9** # Полтинник.
+    Demand Item Player bottle_caps > 49
+    Result Property Player QuestNewbieChicoRate = 2
+    Result Item Player bottle_caps -= 50
+  Answer 9*** # Давай на сотку!
+    Demand Item Player bottle_caps > 99
+    Result Property Player QuestNewbieChicoRate = 3
+    Result Item Player bottle_caps -= 100
+  Answer 9**** # Пятихат! Я в себе уверен!
+    Demand Item Player bottle_caps > 499
+    Result Property Player QuestNewbieChicoRate = 4
+    Result Item Player bottle_caps -= 500
+  Answer Exit # Да у меня денег нет, зайду позже...
+    Demand Item Player bottle_caps < 1
+    Demand Property Player Intellect > 3
+  Answer 2 # Нету деньгов...
+    Demand Property Player Intellect < 4
+    Demand Item Player bottle_caps < 1
+
+Speech 9 # [Ставите руки на стол. Один из фермеров объявля...
+  Answer 9 # [Боретесь]@@[Боретесь из последних сил]@@[Пот к...
+    Demand Property Player Strength > 3
+    Demand Property Player Strength < 6
+    Demand Property Player QuestNewbieChicoStrength > 0
+    Demand Property Player QuestNewbieChicoCounter < 2
+    Result Property Player QuestNewbieChicoStrength -= 1
+    Result Property Player QuestNewbieChicoCounter += 1
+  Answer 9* # [Боретесь]@@[Боретесь из последних сил]@@[Пот к...
+    Demand Property Player Strength > 5
+    Demand Property Player Strength < 8
+    Demand Property Player QuestNewbieChicoStrength > 0
+    Demand Property Player QuestNewbieChicoCounter < 3
+    Result Property Player QuestNewbieChicoStrength -= 1
+    Result Property Player QuestNewbieChicoCounter += 1
+  Answer 9** # [Боретесь]@@[Боретесь из последних сил]@@[Пот к...
+    Demand Property Player Strength > 7
+    Demand Property Player Strength < 10
+    Demand Property Player QuestNewbieChicoStrength > 0
+    Demand Property Player QuestNewbieChicoCounter < 4
+    Result Property Player QuestNewbieChicoStrength -= 1
+    Result Property Player QuestNewbieChicoCounter += 1
+  Answer 10 # [Сдаться. Вы боролись как могли, но Чико оказал...
+    Demand Property Player QuestNewbieChicoStrength > 0
+    Result Property Player IsDamagedRightArm = 1
+    Result Script Dialog::r_InfoMessage 1
+    Result Property Player Experience += 150
+  Answer 14 # [Умело проведённым прямым движением вы опускает...
+    Demand Property Player Strength > 7
+    Demand Property Player SkillUnarmed > 129
+    Demand Property Player QuestNewbieChicoCounter == 0
+  Answer 14* # [Вы хорошо боролись. Вы опускаете руку противни...
+    Demand Property Player QuestNewbieChicoStrength == 0
+
+Speech 10 # Я забираю денежки, а ты пош@sex@|ёл|ла| вон от ...
+  Answer 11 # Верни мои деньги, гад!@@Да пошёл ты! Отдай деньги!
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieChicoRate > 0
+    Result Property Player CurrentHp /= 3
+    Result Script Dialog::r_InfoMessage 2
+    Result Property Player CurrentAp -= 10
+    Result Property Player QuestNewbieChicoRate = 5
+  Answer Exit # Ладно, твоя взяла...
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieChicoRate = 5
+  Answer Attack # Ах ты сволочь... [Атаковать]
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieChicoRate = 5
+  Answer 11* # Твоя плохой! Отдавай моё!
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieChicoRate > 0
+    Result Property Player CurrentHp /= 3
+    Result Script Dialog::r_InfoMessage 2
+    Result Property Player CurrentAp -= 10
+    Result Property Player QuestNewbieChicoRate = 5
+  Answer Exit* # Мф-ф-ф!
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieChicoRate = 5
+  Answer Attack* # Агр-р-р! [Атаковать]
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieChicoRate = 5
+  Answer 12 # Какие деньги, мы же "ни на что" боролись?!
+    Demand Property Player QuestNewbieChicoRate == 0
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieChicoRate = 4
+  Answer 12* # Агрх! Мои деньги?! "Ни на чо" боролися! Ни дава...
+    Demand Property Player QuestNewbieChicoRate == 0
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieChicoRate = 4
+
+Speech 11 # Пош@sex@|ёл|ла| вон, кусок браминьей лепёшки!
+
+Speech 12 # А для меня сотня это ничто! Гони деньги!
+  Answer 11 # Нет!
+    Result Script Dialog::r_InfoMessage 2
+    Result Property Player CurrentHp /= 3
+    Result Property Player CurrentAp -= 10
+    Result Item Player bottle_caps -= 100
+  Answer 11* # [Отдаёте 100 монет]
+    Result Item Player bottle_caps -= 100
+    Result Script Dialog::r_InfoMessage 3
+
+Speech 13 # Здорово!@@Привет!@@Сил@sex@|ён|на| ты!@@Здоров!
+
+Speech 14 # Чёрт! Ну и сил@sex@|ён|на| ты! Немногим удавало...
+  Answer Exit # Да, Чико! Ну, счастливо оставаться...
+    Demand Property Player QuestNewbieChicoRate == 0
+    Demand Property Player Intellect > 3
+    Result Property Player Experience += 300
+    Result Property Player QuestNewbieChicoRate = 4
+  Answer 15 # Давай-ка мои денежки, Чико!
+    Demand Property Player QuestNewbieChicoRate == 1
+    Demand Property Player Intellect > 3
+    Result Property Player Experience += 300
+    Result Item Player bottle_caps += 40
+  Answer 15* # Давай-ка мои денежки, Чико!
+    Demand Property Player QuestNewbieChicoRate == 2
+    Demand Property Player Intellect > 3
+    Result Property Player Experience += 300
+    Result Item Player bottle_caps += 100
+  Answer 15** # Давай-ка мои денежки, Чико!
+    Demand Property Player QuestNewbieChicoRate == 3
+    Demand Property Player Intellect > 3
+    Result Property Player Experience += 300
+    Result Item Player bottle_caps += 200
+  Answer 16 # Давай-ка мои денежки, Чико!
+    Demand Property Player QuestNewbieChicoRate == 4
+    Demand Property Player Intellect > 3
+    Result Property Player Experience += 300
+  Answer Exit* # Ага! Моя силный!!!
+    Demand Property Player QuestNewbieChicoRate == 0
+    Demand Property Player Intellect < 4
+    Result Property Player Experience += 300
+    Result Property Player QuestNewbieChicoRate = 4
+  Answer 15*** # Моя силный! Чико платить!
+    Demand Property Player QuestNewbieChicoRate == 1
+    Demand Property Player Intellect < 4
+    Result Property Player Experience += 300
+    Result Item Player bottle_caps += 40
+  Answer 15**** # Моя силный! Чико платить!
+    Demand Property Player QuestNewbieChicoRate == 2
+    Demand Property Player Intellect < 4
+    Result Property Player Experience += 300
+    Result Item Player bottle_caps += 100
+  Answer 15***** # Моя силный! Чико платить!
+    Demand Property Player QuestNewbieChicoRate == 3
+    Demand Property Player Intellect < 4
+    Result Property Player Experience += 300
+    Result Item Player bottle_caps += 200
+  Answer 16* # Моя силный! Чико платить!
+    Demand Property Player QuestNewbieChicoRate == 4
+    Demand Property Player Intellect < 4
+    Result Property Player Experience += 300
+
+Speech 15 # Вот держи свои деньги, чемпион@sex@||ка|!
+
+Speech 16 # Ты знаешь, у меня нет такой суммы... Но у меня ...
+  Answer Exit # До встречи, Чико. [Забираете силовой кастет]
+    Demand Property Player Intellect > 3
+    Result Item Player power_fist += 1
+    Result Item Player bottle_caps += 500
+  Answer Exit* # Агум-м-м. [Забираете силовой кастет]
+    Demand Property Player Intellect < 4
+    Result Item Player power_fist += 1
+    Result Item Player bottle_caps += 500
+
+Speech 20 # Здорово! Возьмешь мне выпить?@@Привет! Купи-ка ...
+  Answer 21 # Выпить не куплю, а морду начищу! Ты не забыл, ч...
+    Demand Property Player Strength < 8
+    Result Property Player QuestNewbieHilarioChico = 7
+  Answer 22 # Выпить не куплю, а морду начищу! Ты не забыл, ч...
+    Demand Property Player Strength > 7
+    Result Property Player QuestNewbieHilarioChico = 2
+  Answer 21* # Обязательно. Только давай-ка ты денежки вернёшь...
+    Demand Property Player QuestNewbieHilarioChico == 7
+    Demand Property Player SkillSpeech < 40
+  Answer 23 # Обязательно. Только давай-ка ты денежки вернёшь...
+    Demand Property Player SkillSpeech > 39
+    Result Property Player QuestNewbieHilarioChico = 4
+    Result Item Player bottle_caps += 200
+    Result Property Player Experience += 200
+
+Speech 21 # А не пош@sex@|ёл|ла| бы ты в браминью задницу?!...
+  Answer Attack # Отдавай деньги, скотина! [Атака]
+  Answer Exit # Ну ладно, я пош@sex@|ёл|ла| [Выход]
+
+Speech 22 # Да ладно, так бы сразу и сказал, верну я ему де...
+  Answer Exit # Вот так бы сразу. Вечером зайду, проверю.
+
+Speech 23 # Да ладно, я как раз собирался сегодня отдать до...
+  Answer Exit # Хорошо, пойду отдам деньги Хиларио. До встречи.
+
+[Text russ]
+{Name}{}{Чико}
+{DescAliveShort}{}{Вы видите Чико.}
+{DescAliveFull}{}{Вы видите парня средних лет, крепкого телосложения. Его зовут Чико.}
+{DescKnockoutShort}{}{Вы видите Чико. Он в отключке.}
+{DescKnockoutFull}{}{Вы видите парня средних лет, крепкого телосложения. Его зовут Чико. Он в отключке.}
+{DescDeadShort}{}{Вы видите труп Чико.}
+{DescDeadFull}{}{Вы видите труп парня средних лет, крепкого телосложения.}
+{DescCriticalDeadShort}{}{Вы видите останки Чико.}
+{DescCriticalDeadFull}{}{Вы видите останки парня средних лет, крепкого телосложения. Кто-то жестоко убил его.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Сила < 4}
+{Speech 1 Answer 3}{}{Сила > 3 но < 10, ещё не боролись}
+{Speech 1 Answer 2*}{}{Уже боролись, игрок проиграл}
+{Speech 1 Answer 13}{}{Сила > 9}
+{Speech 1 Answer 13*}{}{Уже боролись, игрок выиграл}
+{Speech 1 Answer 20}{}{Взят квест бармена на возврат долга, перс с интеллектом >3}
+{Speech 1 Answer 2**}{}{Сила < 4}
+{Speech 1 Answer 3*}{}{Сила > 3 но < 10, ещё не боролись}
+{Speech 1 Answer 2***}{}{Уже боролись, игрок проиграл}
+{Speech 1 Answer 13**}{}{Сила > 9}
+{Speech 1 Answer 13***}{}{Уже боролись, игрок выиграл}
+{Speech 2}{}{Здоров, @sex@|хлюпик|хилая|!@@Чё хотел, @sex@|слабак|слабачка|?@@Ну, что, дохл@sex@|ый|ая|?}
+{Speech 3}{}{Здоров!@@Привет!@@Здорово@sex@|, мужик||!}
+{Speech 3 Answer 4}{}{Привет!@@И тебе привет.@@Здравствуй.}
+{Speech 3 Answer 4*}{}{Моя приветсвовать!@@[Машете рукой]}
+{Speech 4}{}{Ну что, готов свою силушку проверить?@@Ну что, думаешь справишься со мной?@@Ну как, готов победить старину Чико?@@Как на счёт армрестлинга?}
+{Speech 4 Answer Exit}{}{Ну уж нет...@@Я что, похож@sex@||а| на идиот@sex@|а|ку|?@@Не, я пош@sex@|ёл|ла|...}
+{Speech 4 Answer 7}{}{А почему нет? Давай!@@Уж я-то знаю толк в армрестлинге, поверь!}
+{Speech 4 Answer 6}{}{Ты о чём вообще?}
+{Speech 4 Answer Exit*}{}{Неа! Моя нехатеть...@@У-у-у!..}
+{Speech 4 Answer 7*}{}{Моя сильный воин!..@@Моя сейчас побеждать!..}
+{Speech 4 Answer 6*}{}{А-а?.. [Открываете рот пошире]@@А-а?.. [Округляете глаза]@@Чё?..}
+{Speech 6}{}{О чём? Об армрестлинге, @sex@|болван|идиотка|!}
+{Speech 6 Answer 4}{}{А-а... Понятно...}
+{Speech 6 Answer 7}{}{Пфи... Да я тебя как грелку порву!}
+{Speech 6 Answer 7*}{}{Ага!... Моя бороть тебя!}
+{Speech 6 Answer 4*}{}{Ага... И чо?}
+{Speech 7}{}{На что спор?}
+{Speech 7 Answer 9}{}{Ни на что.}
+{Speech 7 Answer 9*}{}{Ставлю 20 монет.}
+{Speech 7 Answer 9**}{}{Полтинник.}
+{Speech 7 Answer 9***}{}{Давай на сотку!}
+{Speech 7 Answer 9****}{}{Пятихат! Я в себе уверен!}
+{Speech 7 Answer Exit}{}{Да у меня денег нет, зайду позже...}
+{Speech 7 Answer 2}{}{Нету деньгов...}
+{Speech 9}{}{[Ставите руки на стол. Один из фермеров объявляет о начале поединка. Вы начинаете борьбу]}
+{Speech 9 Answer 9}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]}
+{Speech 9 Answer 9*}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]}
+{Speech 9 Answer 9**}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]}
+{Speech 9 Answer 10}{}{[Сдаться. Вы боролись как могли, но Чико оказался явно сильнее]@@[Сдаться. Противник явно более силён чем вы]}
+{Speech 9 Answer 14}{}{[Умело проведённым прямым движением вы опускаете руку Чико на стол]}
+{Speech 9 Answer 14*}{}{[Вы хорошо боролись. Вы опускаете руку противника на стол и побеждаете]}
+{Speech 10}{}{Я забираю денежки, а ты пош@sex@|ёл|ла| вон от сюда, @sex@|доходяга|хилая|!}
+{Speech 10 Answer 11}{}{Верни мои деньги, гад!@@Да пошёл ты! Отдай деньги!}
+{Speech 10 Answer Exit}{}{Ладно, твоя взяла...}
+{Speech 10 Answer Attack}{}{Ах ты сволочь... [Атаковать]}
+{Speech 10 Answer 11*}{}{Твоя плохой! Отдавай моё!}
+{Speech 10 Answer Exit*}{}{Мф-ф-ф!}
+{Speech 10 Answer Attack*}{}{Агр-р-р! [Атаковать]}
+{Speech 10 Answer 12}{}{Какие деньги, мы же "ни на что" боролись?!}
+{Speech 10 Answer 12*}{}{Агрх! Мои деньги?! "Ни на чо" боролися! Ни давать деньги!}
+{Speech 11}{}{Пош@sex@|ёл|ла| вон, кусок браминьей лепёшки!}
+{Speech 12}{}{А для меня сотня это ничто! Гони деньги!}
+{Speech 12 Answer 11}{}{Нет!}
+{Speech 12 Answer 11*}{}{[Отдаёте 100 монет]}
+{Speech 13}{}{Здорово!@@Привет!@@Сил@sex@|ён|на| ты!@@Здоров!}
+{Speech 14}{}{Чёрт! Ну и сил@sex@|ён|на| ты! Немногим удавалось победить старину Чико!}
+{Speech 14 Answer Exit}{}{Да, Чико! Ну, счастливо оставаться...}
+{Speech 14 Answer 15}{}{Давай-ка мои денежки, Чико!}
+{Speech 14 Answer 15*}{}{Давай-ка мои денежки, Чико!}
+{Speech 14 Answer 15**}{}{Давай-ка мои денежки, Чико!}
+{Speech 14 Answer 16}{}{Давай-ка мои денежки, Чико!}
+{Speech 14 Answer Exit*}{}{Ага! Моя силный!!!}
+{Speech 14 Answer 15***}{}{Моя силный! Чико платить!}
+{Speech 14 Answer 15****}{}{Моя силный! Чико платить!}
+{Speech 14 Answer 15*****}{}{Моя силный! Чико платить!}
+{Speech 14 Answer 16*}{}{Моя силный! Чико платить!}
+{Speech 15}{}{Вот держи свои деньги, чемпион@sex@||ка|!}
+{Speech 16}{}{Ты знаешь, у меня нет такой суммы... Но у меня есть одна вещица. Последнее что я унёс с базы. Он стоит гораздо дороже. Думаю тебе пригодится. [Протягивает вам силовой кастет]}
+{Speech 16 Answer Exit}{}{До встречи, Чико. [Забираете силовой кастет]}
+{Speech 16 Answer Exit*}{}{Агум-м-м. [Забираете силовой кастет]}
+{Speech 20}{}{Здорово! Возьмешь мне выпить?@@Привет! Купи-ка мне выпить!}
+{Speech 20 Answer 21}{}{Выпить не куплю, а морду начищу! Ты не забыл, что должен Хиларио две сотни?}
+{Speech 20 Answer 22}{}{Выпить не куплю, а морду начищу! Ты не забыл, что должен Хиларио две сотни?}
+{Speech 20 Answer 21*}{}{Обязательно. Только давай-ка ты денежки вернёшь, которые Хиларио задолжал.}
+{Speech 20 Answer 23}{}{Обязательно. Только давай-ка ты денежки вернёшь, которые Хиларио задолжал. Иначе он больше не сможет выпивкой торговать. Ты ж не хочешь, чтоб твой любимый бар закрылся?}
+{Speech 21}{}{А не пош@sex@|ёл|ла| бы ты в браминью задницу?! Вместе со своим Хиларио!!!}
+{Speech 21 Answer Attack}{}{Отдавай деньги, скотина! [Атака]}
+{Speech 21 Answer Exit}{}{Ну ладно, я пош@sex@|ёл|ла| [Выход]}
+{Speech 22}{}{Да ладно, так бы сразу и сказал, верну я ему деньги! Вечером принесу.}
+{Speech 22 Answer Exit}{}{Вот так бы сразу. Вечером зайду, проверю.}
+{Speech 23}{}{Да ладно, я как раз собирался сегодня отдать долг. Вот держи. Ровно две сотни.}
+{Speech 23 Answer Exit}{}{Хорошо, пойду отдам деньги Хиларио. До встречи.}
+{100000001}{}{Кажется, Чико повредил вам руку во время борьбы. Ну, что ж, отрицательный опыт - тоже опыт.}
+{100000002}{}{Вы получаете сокрушительный удар между глаз. Зато теперь вы ближе к пониманию сути пустоши.}
+{100000003}{}{Вы потеряли несколько монет. Зато теперь вы ближе к пониманию сути пустоши.}
+
+[Text engl]
+{Name}{}{Chico}
+{DescAliveShort}{}{You see Chico.}
+{DescAliveFull}{}{You see a heavy-set middle aged guy. His name's Chico.}
+{DescKnockoutShort}{}{You see Chico.}
+{DescKnockoutFull}{}{You see a heavy-set middle aged guy. His name's Chico.}
+{DescDeadShort}{}{You see Chico's oorpse.}
+{DescDeadFull}{}{You see a dead heavy-set middle aged guy.}
+{DescCriticalDeadShort}{}{You see Chico's corpse.}
+{DescCriticalDeadFull}{}{You see a dead heavy-set middle aged guy.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Сила < 4}
+{Speech 1 Answer 3}{}{Сила > 3 но < 10, ещё не боролись}
+{Speech 1 Answer 2*}{}{Уже боролись, игрок проиграл}
+{Speech 1 Answer 13}{}{Сила > 9}
+{Speech 1 Answer 13*}{}{Уже боролись, игрок выиграл}
+{Speech 1 Answer 20}{}{Взят квест бармена на возврат долга, перс с интеллектом >3}
+{Speech 1 Answer 2**}{}{Сила < 4}
+{Speech 1 Answer 3*}{}{Сила > 3 но < 10, ещё не боролись}
+{Speech 1 Answer 2***}{}{Уже боролись, игрок проиграл}
+{Speech 1 Answer 13**}{}{Сила > 9}
+{Speech 1 Answer 13***}{}{Уже боролись, игрок выиграл}
+{Speech 2}{}{Hey, milksop!@@Whatcha need, wimp?@@So what, weakling?}
+{Speech 3}{}{Hello!@@Hi!@@Hi, @sex@|man|babe|!}
+{Speech 3 Answer 4}{}{Hi!@@How are you.@@Hello.}
+{Speech 3 Answer 4*}{}{Me helloh!@@[Wave your hand]}
+{Speech 4}{}{So, are you ready to see who is stronger?@@So, do you think you can beat me?@@So, are you ready to try to beat Chico?@@What about arm wrestling?}
+{Speech 4 Answer Exit}{}{Not a good idea...@@Do I look like an idiot?@@No, I'd better leave...}
+{Speech 4 Answer 7}{}{Why not, let's do it!@@Be sure, I'm an arm wrestling expert!}
+{Speech 4 Answer 6}{}{What are you talking about?}
+{Speech 4 Answer Exit*}{}{No! Me not wann...@@U-u-uh!..}
+{Speech 4 Answer 7*}{}{Me a strong worriuh!@@Me now win!}
+{Speech 4 Answer 6*}{}{A-ah?.. [Open your mouth wider]@@A-ah?.. [Round your eyes]@@Wha?..}
+{Speech 6}{}{About what? About arm wrestling, dumb!}
+{Speech 6 Answer 4}{}{A-ah... I see...}
+{Speech 6 Answer 7}{}{Pah! I'm gonna tear you into pieces!}
+{Speech 6 Answer 7*}{}{Uh-huh!... Me beat you!}
+{Speech 6 Answer 4*}{}{Uhu... Wha?}
+{Speech 7}{}{What's the stake?}
+{Speech 7 Answer 9}{}{Your dignity.}
+{Speech 7 Answer 9*}{}{I bet $20.}
+{Speech 7 Answer 9**}{}{$50.}
+{Speech 7 Answer 9***}{}{I want $100!}
+{Speech 7 Answer 9****}{}{$500! I'm very self confident!}
+{Speech 7 Answer Exit}{}{Oh, I have no money, I'll visit you later...}
+{Speech 7 Answer 2}{}{No money...}
+{Speech 9}{}{[You put your arms on the table. Bartender announces the start. You start wrestling]}
+{Speech 9 Answer 9}{}{[Wrestle]@@[Do everything in your power]@@[The sweat is dripping, but you don't surrender]@@[Wrestle with all your might]@@[The veins on your temples are pilsating as you wrestle]}
+{Speech 9 Answer 9*}{}{[Wrestle]@@[Do everything in your power]@@[The sweat is dripping, but you don't surrender]@@[Wrestle with all your might]@@[The veins on your temples are pilsating as you wrestle]}
+{Speech 9 Answer 9**}{}{[Wrestle]@@[Do everything in your power]@@[The sweat is dripping, but you don't surrender]@@[Wrestle with all your might]@@[The veins on your temples are pilsating as you wrestle]}
+{Speech 9 Answer 10}{}{[Surrender. You did your best, but Chico is obviously stronger]@@[Surrender. The opponent is obviously stronger than you]}
+{Speech 9 Answer 14}{}{[You slam Chico's arm against the table with a skillful smooth move]}
+{Speech 9 Answer 14*}{}{[You did your best in this match. You slam Chico's arm against the table with a skillful smooth move ans win]}
+{Speech 10}{}{I'm taking money, and you get out of here, wimp!}
+{Speech 10 Answer 11}{}{Return my money, bastard!@@Give me my money back!}
+{Speech 10 Answer Exit}{}{Okay, you won...}
+{Speech 10 Answer Attack}{}{Ah, you scum... [Attack]}
+{Speech 10 Answer 11*}{}{You bad! Give back my!!!}
+{Speech 10 Answer Exit*}{}{Uf-f-f!}
+{Speech 10 Answer Attack*}{}{Aghrh-h-h!!! [Attack]}
+{Speech 10 Answer 12}{}{What money? We weren't betting!}
+{Speech 10 Answer 12*}{}{Argh!!! Me money?! Me no wrestle for money! No give money!}
+{Speech 11}{}{Get out of here, piece of brahmin shit!}
+{Speech 12}{}{Hundred is nothing! Pay up!}
+{Speech 12 Answer 11}{}{No!!!}
+{Speech 12 Answer 11*}{}{[Give $100]}
+{Speech 13}{}{Hi there!@@Hi!@@You're a strong @sex@|guy|gal|!@@Hello!}
+{Speech 14}{}{Holy shit! You're fucking strong! Only few could beat Chico!}
+{Speech 14 Answer Exit}{}{Yep, Chico! Good luck...}
+{Speech 14 Answer 15}{}{Just give me my money, Chico!}
+{Speech 14 Answer 15*}{}{Just give me my money, Chico!}
+{Speech 14 Answer 15**}{}{Just give me my money, Chico!}
+{Speech 14 Answer 16}{}{Just give me my money, Chico!}
+{Speech 14 Answer Exit*}{}{Uh-huh! Me str-ron'!!!}
+{Speech 14 Answer 15***}{}{Me str-ron'! Chico pay!}
+{Speech 14 Answer 15****}{}{Me str-ron'! Chico pay!}
+{Speech 14 Answer 15*****}{}{Me str-ron'! Chico pay!}
+{Speech 14 Answer 16*}{}{Me str-ron'! Chico pay!}
+{Speech 15}{}{Here's your money, champion!}
+{Speech 16}{}{You see, I don't have this much... But I've got one thing. The last one that I took from the base. It costs much more. I think it will prove useful to you. [Gives you a power fist]}
+{Speech 16 Answer Exit}{}{See you later, Chico. [Take power fist]}
+{Speech 16 Answer Exit*}{}{Uh-hum-m. [Take power fist]}
+{Speech 20}{}{Hello! Gonna buy me a drink?@@Hi! Buy me a drink!}
+{Speech 20 Answer 21}{}{How about I give you a whooping instead?! Did you forget, that you owe $200 to Hilario?}
+{Speech 20 Answer 22}{}{How about I give you a whooping instead?! Did you forget, that you owe $200 to Hilario?}
+{Speech 20 Answer 21*}{}{Sure. But first you give me the money that you owe to Hilario.}
+{Speech 20 Answer 23}{}{Sure. But first you give me the money that you owe to Hilario. Or he won't be able to keep the business up. Do you want your favourite bar to be closed?}
+{Speech 21}{}{Go to hell! And take Hilario with you!}
+{Speech 21 Answer Attack}{}{Imma whomp your ass! [Attack]}
+{Speech 21 Answer Exit}{}{Okay, then I leave.}
+{Speech 22}{}{That's not a problem, man, I'll pay the debt!}
+{Speech 22 Answer Exit}{}{Good news.}
+{Speech 23}{}{All right, I was just going to return the debt today. Here, take this $200.}
+{Speech 23 Answer Exit}{}{Okay, I'll give it to Hilario. Bye.}
+{100000001}{}{Looks like Chico broke your arm during the wrestling match. Well, negative experience is experience too.}
+{100000002}{}{You suffered a crushing blow. Now you're much closer to understanding the wasteland's essence.}
+{100000003}{}{You've lost a few bucks. Now you're much closer to understanding the wasteland's essence.}
+
+[Text ukra]
+{Name}{}{Чико}
+{DescAliveShort}{}{Вы видите Чико.}
+{DescAliveFull}{}{Вы видите парня средних лет, крепкого телосложения. Его зовут Чико.}
+{DescKnockoutShort}{}{Вы видите Чико. Он в отключке.}
+{DescKnockoutFull}{}{Вы видите парня средних лет, крепкого телосложения. Его зовут Чико. Он в отключке.}
+{DescDeadShort}{}{Вы видите труп Чико.}
+{DescDeadFull}{}{Вы видите труп парня средних лет, крепкого телосложения.}
+{DescCriticalDeadShort}{}{Вы видите останки Чико.}
+{DescCriticalDeadFull}{}{Вы видите останки парня средних лет, крепкого телосложения. Кто-то жестоко убил его.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Сила < 4}
+{Speech 1 Answer 3}{}{Сила > 3 но < 10, ещё не боролись}
+{Speech 1 Answer 2*}{}{Уже боролись, игрок проиграл}
+{Speech 1 Answer 13}{}{Сила > 9}
+{Speech 1 Answer 13*}{}{Уже боролись, игрок выиграл}
+{Speech 1 Answer 20}{}{Взят квест бармена на возврат долга, перс с интеллектом >3}
+{Speech 1 Answer 2**}{}{Сила < 4}
+{Speech 1 Answer 3*}{}{Сила > 3 но < 10, ещё не боролись}
+{Speech 1 Answer 2***}{}{Уже боролись, игрок проиграл}
+{Speech 1 Answer 13**}{}{Сила > 9}
+{Speech 1 Answer 13***}{}{Уже боролись, игрок выиграл}
+{Speech 2}{}{Здоров, @sex@|хлюпик|хилая|!@@Чё хотел, @sex@|слабак|слабачка|?@@Ну, что, дохл@sex@|ый|ая|?}
+{Speech 3}{}{Здоров!@@Привет!@@Здорово@sex@|, мужик||!}
+{Speech 3 Answer 4}{}{Привет!@@И тебе привет.@@Здравствуй.}
+{Speech 3 Answer 4*}{}{Моя приветсвовать!@@[Машете рукой]}
+{Speech 4}{}{Ну что, готов свою силушку проверить?@@Ну что, думаешь справишься со мной?@@Ну как, готов победить старину Чико?@@Как на счёт армрестлинга?}
+{Speech 4 Answer Exit}{}{Ну уж нет...@@Я что, похож@sex@||а| на идиот@sex@|а|ку|?@@Не, я пош@sex@|ёл|ла|...}
+{Speech 4 Answer 7}{}{А почему нет? Давай!@@Уж я-то знаю толк в армрестлинге, поверь!}
+{Speech 4 Answer 6}{}{Ты о чём вообще?}
+{Speech 4 Answer Exit*}{}{Неа! Моя нехатеть...@@У-у-у!..}
+{Speech 4 Answer 7*}{}{Моя сильный воин!..@@Моя сейчас побеждать!..}
+{Speech 4 Answer 6*}{}{А-а?.. [Открываете рот пошире]@@А-а?.. [Округляете глаза]@@Чё?..}
+{Speech 6}{}{О чём? Об армрестлинге, @sex@|болван|идиотка|!}
+{Speech 6 Answer 4}{}{А-а... Понятно...}
+{Speech 6 Answer 7}{}{Пфи... Да я тебя как грелку порву!}
+{Speech 6 Answer 7*}{}{Ага!... Моя бороть тебя!}
+{Speech 6 Answer 4*}{}{Ага... И чо?}
+{Speech 7}{}{На что спор?}
+{Speech 7 Answer 9}{}{Ни на что.}
+{Speech 7 Answer 9*}{}{Ставлю 20 монет.}
+{Speech 7 Answer 9**}{}{Полтинник.}
+{Speech 7 Answer 9***}{}{Давай на сотку!}
+{Speech 7 Answer 9****}{}{Пятихат! Я в себе уверен!}
+{Speech 7 Answer Exit}{}{Да у меня денег нет, зайду позже...}
+{Speech 7 Answer 2}{}{Нету деньгов...}
+{Speech 9}{}{[Ставите руки на стол. Один из фермеров объявляет о начале поединка. Вы начинаете борьбу]}
+{Speech 9 Answer 9}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]}
+{Speech 9 Answer 9*}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]}
+{Speech 9 Answer 9**}{}{[Боретесь]@@[Боретесь из последних сил]@@[Пот катится градом, но вы не сдаётесь]@@[Боретесь изо всех сил]@@[Вены на ваших висках вздуваются. Боретесь]}
+{Speech 9 Answer 10}{}{[Сдаться. Вы боролись как могли, но Чико оказался явно сильнее]@@[Сдаться. Противник явно более силён чем вы]}
+{Speech 9 Answer 14}{}{[Умело проведённым прямым движением вы опускаете руку Чико на стол]}
+{Speech 9 Answer 14*}{}{[Вы хорошо боролись. Вы опускаете руку противника на стол и побеждаете]}
+{Speech 10}{}{Я забираю денежки, а ты пош@sex@|ёл|ла| вон от сюда, @sex@|доходяга|хилая|!}
+{Speech 10 Answer 11}{}{Верни мои деньги, гад!@@Да пошёл ты! Отдай деньги!}
+{Speech 10 Answer Exit}{}{Ладно, твоя взяла...}
+{Speech 10 Answer Attack}{}{Ах ты сволочь... [Атаковать]}
+{Speech 10 Answer 11*}{}{Твоя плохой! Отдавай моё!}
+{Speech 10 Answer Exit*}{}{Мф-ф-ф!}
+{Speech 10 Answer Attack*}{}{Агр-р-р! [Атаковать]}
+{Speech 10 Answer 12}{}{Какие деньги, мы же "ни на что" боролись?!}
+{Speech 10 Answer 12*}{}{Агрх! Мои деньги?! "Ни на чо" боролися! Ни давать деньги!}
+{Speech 11}{}{Пош@sex@|ёл|ла| вон, кусок браминьей лепёшки!}
+{Speech 12}{}{А для меня сотня это ничто! Гони деньги!}
+{Speech 12 Answer 11}{}{Нет!}
+{Speech 12 Answer 11*}{}{[Отдаёте 100 монет]}
+{Speech 13}{}{Здорово!@@Привет!@@Сил@sex@|ён|на| ты!@@Здоров!}
+{Speech 14}{}{Чёрт! Ну и сил@sex@|ён|на| ты! Немногим удавалось победить старину Чико!}
+{Speech 14 Answer Exit}{}{Да, Чико! Ну, счастливо оставаться...}
+{Speech 14 Answer 15}{}{Давай-ка мои денежки, Чико!}
+{Speech 14 Answer 15*}{}{Давай-ка мои денежки, Чико!}
+{Speech 14 Answer 15**}{}{Давай-ка мои денежки, Чико!}
+{Speech 14 Answer 16}{}{Давай-ка мои денежки, Чико!}
+{Speech 14 Answer Exit*}{}{Ага! Моя силный!!!}
+{Speech 14 Answer 15***}{}{Моя силный! Чико платить!}
+{Speech 14 Answer 15****}{}{Моя силный! Чико платить!}
+{Speech 14 Answer 15*****}{}{Моя силный! Чико платить!}
+{Speech 14 Answer 16*}{}{Моя силный! Чико платить!}
+{Speech 15}{}{Вот держи свои деньги, чемпион@sex@||ка|!}
+{Speech 16}{}{Ты знаешь, у меня нет такой суммы... Но у меня есть одна вещица. Последнее что я унёс с базы. Он стоит гораздо дороже. Думаю тебе пригодится. [Протягивает вам силовой кастет]}
+{Speech 16 Answer Exit}{}{До встречи, Чико. [Забираете силовой кастет]}
+{Speech 16 Answer Exit*}{}{Агум-м-м. [Забираете силовой кастет]}
+{Speech 20}{}{Здорово! Возьмешь мне выпить?@@Привет! Купи-ка мне выпить!}
+{Speech 20 Answer 21}{}{Выпить не куплю, а морду начищу! Ты не забыл, что должен Хиларио две сотни?}
+{Speech 20 Answer 22}{}{Выпить не куплю, а морду начищу! Ты не забыл, что должен Хиларио две сотни?}
+{Speech 20 Answer 21*}{}{Обязательно. Только давай-ка ты денежки вернёшь, которые Хиларио задолжал.}
+{Speech 20 Answer 23}{}{Обязательно. Только давай-ка ты денежки вернёшь, которые Хиларио задолжал. Иначе он больше не сможет выпивкой торговать. Ты ж не хочешь, чтоб твой любимый бар закрылся?}
+{Speech 21}{}{А не пош@sex@|ёл|ла| бы ты в браминью задницу?! Вместе со своим Хиларио!!!}
+{Speech 21 Answer Attack}{}{Отдавай деньги, скотина! [Атака]}
+{Speech 21 Answer Exit}{}{Ну ладно, я пош@sex@|ёл|ла| [Выход]}
+{Speech 22}{}{Да ладно, так бы сразу и сказал, верну я ему деньги! Вечером принесу.}
+{Speech 22 Answer Exit}{}{Вот так бы сразу. Вечером зайду, проверю.}
+{Speech 23}{}{Да ладно, я как раз собирался сегодня отдать долг. Вот держи. Ровно две сотни.}
+{Speech 23 Answer Exit}{}{Хорошо, пойду отдам деньги Хиларио. До встречи.}
+{100000001}{}{Кажется, Чико повредил вам руку во время борьбы. Ну, что ж, отрицательный опыт - тоже опыт.}
+{100000002}{}{Вы получаете сокрушительный удар между глаз. Зато теперь вы ближе к пониманию сути пустоши.}
+{100000003}{}{Вы потеряли несколько монет. Зато теперь вы ближе к пониманию сути пустоши.}

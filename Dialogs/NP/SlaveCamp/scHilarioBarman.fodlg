@@ -1,632 +1,946 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 3 # Бармен знает игрока
+    Demand Script Dialog::IsNameMemNpcPlayer
+  Answer 2 # Бармен не знает игрока
+    Demand Script Dialog::IsNotNameMemNpcPlayer
 
-[dialog] 
-& 
-1 1000 None 1 # 
-3 1010 D _script Dialog::IsNameMemNpcPlayer 0 # 
-2 1020 D _script Dialog::IsNotNameMemNpcPlayer 0 @ 
-2 2000 None 0 # 
-3 2010 D _param p Intellect > 4 R _script Dialog::SetNameMemNpcPlayer 1 1 # 
-3 2020 D _param p Intellect < 5 R _script Dialog::SetNameMemNpcPlayer 1 1 # 
-0 2030 D _param p Intellect > 4 # 
-0 2040 D _param p Intellect < 5 @ 
-3 3000 None 0 # 
-4 3010 D _param p SkillBarter < 15 D _param p Intellect > 4 # 
-5 3020 D _param p SkillBarter > 14 D _param p SkillBarter < 30 D _param p Intellect > 4 # 
-6 3030 D _param p SkillBarter > 29 D _param p Intellect > 4 # 
-4 3040 D _param p SkillBarter < 15 D _param p Intellect < 5 # 
-5 3050 D _param p SkillBarter > 14 D _param p SkillBarter < 30 D _param p Intellect < 5 # 
-6 3060 D _param p SkillBarter > 29 D _param p Intellect < 5 # 
-0 3070 D _param p Intellect > 4 # 
-0 3080 D _param p Intellect < 5 # 
-20 3090 D _param p QuestNewbieHilarioFirewood = 0 D _param p Intellect > 4 # 
-7 3100 D _item p jet < 2 D _param p Intellect > 4 D _param p Charisma > 3 # 
-7 3110 D _item p jet < 2 D _param p Intellect < 5 D _param p Charisma > 3 # 
-20 3120 D _param p Intellect < 5 D _param p QuestNewbieHilarioFirewood = 0 # 
-25 3130 D _param p QuestNewbieHilarioFirewood = 1 D _param p Intellect > 4 D _item p firewood > 4 # 
-25 3140 D _param p QuestNewbieHilarioFirewood = 1 D _param p Intellect < 5 D _item p firewood > 4 # 
-3 3150 D _param p QuestNewbieHilarioFirewood = 1 D _param p Intellect > 4 R _param p QuestNewbieHilarioFirewood = 4 # 
-3 3160 D _param p QuestNewbieHilarioFirewood = 1 D _param p Intellect < 5 R _param p QuestNewbieHilarioFirewood = 4 # 
-11 3170 D _param p Intellect > 4 D _param p QuestNewbieHilarioFirewood > 1 D _param p QuestNewbieHilarioFwCount < 5 D _item p firewood > 4 R _param p QuestNewbieHilarioFwCount + 1 R _item p bottle_caps + 50 R _item p firewood - 5 R _param p Experience + 200 # 
-12 3180 D _param p Intellect > 4 D _item p firewood > 0 D _param p QuestNewbieHilarioFirewood > 1 D _param p QuestNewbieHilarioFwCount > 4 # 
-11 3190 D _param p Intellect < 5 D _param p QuestNewbieHilarioFirewood > 1 D _param p QuestNewbieHilarioFwCount < 5 D _item p firewood > 4 R _param p QuestNewbieHilarioFwCount + 1 R _item p bottle_caps + 50 R _item p firewood - 5 R _param p Experience + 200 # 
-12 3200 D _param p Intellect < 5 D _item p firewood > 0 D _param p QuestNewbieHilarioFwCount > 4 D _param p QuestNewbieHilarioFirewood > 1 # 
-65506 3210 D _param p Intellect > 4 # 
-65506 3220 D _param p Intellect < 5 # 
-7 3230 D _param p Intellect > 3 D _param p QuestNewbieCheechChong = 1 D _item p jet < 1 D _param p SkillSpeech > 19 # 
-31 3240 D _param p Intellect > 3 D _param p QuestNewbieCheechChong = 1 D _item p jet < 1 D _param p SkillSpeech < 20 # 
-7 3250 D _param p Intellect < 4 D _param p SkillSpeech > 19 D _param p QuestNewbieCheechChong = 1 D _item p jet < 1 # 
-31 3260 D _param p Intellect < 4 D _param p SkillSpeech < 20 D _param p QuestNewbieCheechChong = 1 D _item p jet < 1 # 
-32 3270 D _param p Intellect > 3 D _param p QuestNewbieHilarioChico = 0 # 
-34 3280 D _param p Intellect > 3 D _param p QuestNewbieHilarioChico = 2 R _param p QuestNewbieHilarioChico = 3 R _param p Experience + 400 R _item p booze + 5 R _param p Karma + 10 # 
-35 3290 D _param p Intellect > 3 D _item p bottle_caps > 199 D _param p QuestNewbieHilarioChico = 4 R _param p QuestNewbieHilarioChico = 5 R _param p Karma + 10 R _param p Experience + 400 R _item p bottle_caps - 100 # 
-36 3300 D _param p QuestNewbieHilarioChico = 4 D _param p Intellect > 3 R _param p QuestNewbieHilarioChico = 6 R _param p Experience + 400 R _param p Karma - 10 # 
-8 3310 # 
-29 3320 D _param p QuestNewbieHilarioFirewood = 2 D _param p QuestNewbieHilarioFwCount > 2 R _param p QuestFixboyBooze = 100 R _param p QuestNewbieHilarioFirewood = 3 R _script Dialog::r_InfoMessage 1 1 R _param p Experience + 300 @ 
-4 4000 None 1 # 
-4 4010 D _item p bottle_caps > 14 R _item p bottle_caps - 15 R _item p booze + 1 # 
-4 4020 D _item p bottle_caps > 9 R _item p bottle_caps - 10 R _item p beer + 1 # 
-4 4030 D _item p bottle_caps > 11 R _item p mutated_fruit + 1 R _item p bottle_caps - 12 # 
-4 4040 D _item p bottle_caps > 99 R _item p bottle_caps - 100 R _item p bottle_full + 1 # 
-4 4050 D _item p bottle_caps > 119 R _item p bottle_caps - 120 R _item p cigarettes + 1 # 
-3 4060 # 
-3 4070 D _item p bottle_caps < 10 @ 
-5 5000 None 1 # 
-5 5010 D _item p bottle_caps > 9 R _item p bottle_caps - 10 R _item p booze + 1 # 
-5 5020 D _item p bottle_caps > 5 R _item p bottle_caps - 6 R _item p beer + 1 # 
-5 5030 D _item p bottle_caps > 7 R _item p mutated_fruit + 1 R _item p bottle_caps - 8 # 
-5 5040 D _item p bottle_caps > 69 R _item p bottle_caps - 70 R _item p bottle_full + 1 # 
-5 5050 D _item p bottle_caps > 94 R _item p bottle_caps - 95 R _item p cigarettes + 1 # 
-3 5060 # 
-3 5070 D _item p bottle_caps < 6 @ 
-6 6000 None 1 # 
-6 6010 D _item p bottle_caps > 7 R _item p bottle_caps - 8 R _item p booze + 1 # 
-6 6020 D _item p bottle_caps > 3 R _item p bottle_caps - 4 R _item p beer + 1 # 
-6 6030 D _item p bottle_caps > 5 R _item p mutated_fruit + 1 R _item p bottle_caps - 6 # 
-6 6040 D _item p bottle_caps > 49 R _item p bottle_caps - 50 R _item p bottle_full + 1 # 
-6 6050 D _item p bottle_caps > 69 R _item p bottle_caps - 70 R _item p cigarettes + 1 # 
-3 6060 # 
-3 6070 D _item p bottle_caps < 4 @ 
-7 7000 None 0 # 
-3 7010 D _param p Intellect > 3 D _item p bottle_caps > 49 R _item p jet + 1 R _item p bottle_caps - 50 # 
-3 7020 D _param p Intellect > 3 D _item p bottle_caps > 249 R _item p jet + 5 R _item p bottle_caps - 250 # 
-0 7030 D _param p Intellect > 3 D _item p bottle_caps < 50 # 
-3 7040 D _param p Intellect > 3 # 
-3 7050 D _param p Intellect < 4 D _item p bottle_caps > 49 R _item p bottle_caps - 50 R _item p jet + 1 # 
-3 7060 D _param p Intellect < 4 D _item p bottle_caps > 249 R _item p bottle_caps - 250 R _item p jet + 5 # 
-3 7070 D _param p Intellect < 4 @ 
-20 8000 None 0 # 
-21 8010 @ 
-21 9000 None 0 # 
-22 9010 D _param p Intellect > 4 R _param p QuestNewbieHilarioFirewood = 1 # 
-3 9020 D _param p Intellect > 4 # 
-25 9030 D _param p Intellect > 4 D _item p firewood > 4 # 
-22 9040 D _param p Intellect < 5 R _param p QuestNewbieHilarioFirewood = 1 # 
-3 9050 D _param p Intellect < 5 # 
-25 9060 D _param p Intellect < 5 D _item p firewood > 4 # 
-24 9070 D _item p firewood > 0 D _param p Intellect < 5 D _item p firewood < 5 # 
-24 9080 D _item p firewood > 0 D _param p Intellect > 4 D _item p firewood < 5 @ 
-22 10000 None 0 # 
-3 10010 D _param p Intellect > 4 # 
-0 10020 D _param p Intellect > 4 # 
-23 10030 D _param p Intellect > 4 D _param p SkillSpeech < 20 # 
-30 10040 D _param p Intellect > 4 D _param p SkillSpeech > 19 R _param p Experience + 100 R _item p axe + 1 # 
-3 10050 D _param p Intellect < 5 # 
-0 10060 D _param p Intellect < 5 # 
-23 10070 D _param p Intellect < 5 @ 
-23 11000 None 0 # 
-0 11010 D _param p Intellect > 4 # 
-0 11020 D _param p Intellect < 5 @ 
-24 12000 None 0 # 
-0 12010 # 
-0 12020 @ 
-25 13000 None 0 # 
-28 13010 D _param p Intellect > 4 D _item p firewood > 4 R _param p QuestNewbieHilarioFirewood = 2 R _param p Experience + 350 R _param p Karma + 10 R _item p bottle_caps + 50 R _item p firewood - 5 R _param p QuestNewbieHilarioFwCount + 1 # 
-26 13020 D _param p Intellect > 4 D _item p firewood > 4 D _param p SkillSpeech > 19 D _param p SkillSpeech < 30 R _param p QuestNewbieHilarioFirewood = 2 R _param p Experience + 350 R _param p Karma + 10 R _item p bottle_caps + 50 R _item p firewood - 5 R _param p QuestNewbieHilarioFwCount + 1 # 
-27 13030 D _param p Intellect > 4 D _item p firewood > 4 D _param p SkillSpeech > 29 R _param p QuestNewbieHilarioFirewood = 2 R _param p Experience + 400 R _param p Karma + 10 R _item p firewood - 5 R _item p bottle_caps + 75 R _param p QuestNewbieHilarioFwCount + 1 # 
-0 13040 D _param p Intellect > 4 # 
-29 13050 D _param p Intellect > 4 D _item p firewood > 4 D _param p SkillSpeech > 19 R _param p QuestNewbieHilarioFirewood = 3 R _param p Karma + 10 R _item p bottle_caps + 75 R _item p firewood - 5 R _param p QuestNewbieHilarioFwCount + 1 R _param p QuestFixboyBooze = 100 R _script Dialog::r_InfoMessage 1 1 R _param p Experience + 700 # 
-28 13060 D _param p Intellect < 3 D _item p firewood > 4 R _param p QuestNewbieHilarioFirewood = 2 R _param p Experience + 350 R _param p Karma + 10 R _item p bottle_caps + 50 R _item p firewood - 5 R _param p QuestNewbieHilarioFwCount + 1 # 
-0 13070 D _param p Intellect < 5 # 
-28 13080 D _param p Intellect < 5 D _item p firewood > 4 D _param p Intellect > 2 R _param p QuestNewbieHilarioFirewood = 2 R _param p Experience + 350 R _param p Karma + 10 R _item p bottle_caps + 50 R _item p firewood - 5 R _param p QuestNewbieHilarioFwCount + 1 @ 
-26 14000 None 0 # 
-3 14010 D _param p Intellect > 4 # 
-3 14020 D _param p Intellect < 5 # 
-0 14030 @ 
-27 15000 None 0 # 
-3 15010 D _param p Intellect > 4 # 
-3 15020 D _param p Intellect < 5 # 
-0 15030 @ 
-28 16000 None 0 # 
-3 16010 D _param p Intellect > 4 # 
-3 16020 D _param p Intellect < 5 # 
-0 16030 @ 
-29 17000 None 0 @ 
-11 18000 None 0 # 
-3 18010 D _param p Intellect > 4 # 
-0 18020 D _param p Intellect > 4 # 
-3 18030 D _param p Intellect < 5 # 
-0 18040 D _param p Intellect < 5 @ 
-12 19000 None 0 # 
-0 19010 D _param p Intellect > 4 # 
-0 19020 D _param p Intellect < 5 # 
-65507 19030 D _param p Intellect < 4 @ 
-30 20000 None 0 # 
-0 20010 @ 
-31 21000 None 0 @ 
-32 22000 None 0 # 
-4 22010 D _param p Intellect > 3 # 
-33 22020 D _param p Intellect > 3 @ 
-33 23000 None 0 # 
-3 23010 D _param p Intellect > 3 # 
-3 23020 D _param p Intellect > 3 R _param p QuestNewbieHilarioChico = 1 @ 
-34 24000 None 0 # 
-3 24010 D _param p Intellect > 3 @ 
-35 25000 None 0 # 
-3 25010 D _param p Intellect > 3 @ 
-36 26000 None 0 # 
-3 26010 D _param p Intellect > 3 @ 
-8 27000 None 0 # 
-4 27010 # 
-4 27020 D _item p bottle_caps > 9 R _item p bottle_caps - 10 R _item p beer + 1 & 
+Speech 2 # Приветствую! Меня зовут Хиларио.@@Добро пожалов...
+  Answer 3 # Привет, я - @pname@!@@Я - @pname@!@@Меня зовут ...
+    Demand Property Player Intellect > 4
+    Result Script Dialog::SetNameMemNpcPlayer 1
+  Answer 3* # Моя - @pname@!@@Моя называть @pname@!@@ @pname@...
+    Demand Property Player Intellect < 5
+    Result Script Dialog::SetNameMemNpcPlayer 1
+  Answer Exit # Я пойду!@@Не сейчас.
+    Demand Property Player Intellect > 4
+  Answer Exit* # Моя занятой!@@Моя спешить.
+    Demand Property Player Intellect < 5
 
-[russ] 
-{100}{}{Хиларио} 
-{200}{}{Вы видите бармена.} 
-{210}{}{Вы видите Хиларио, местного бармена.} 
-{220}{}{Вы видите бармена, он валяется без чувств.} 
-{230}{}{Вы видите Хиларио, местного бармена, лежащего на полу.} 
-{240}{}{Вы видите мёртвого бармена.} 
-{250}{}{Вы видите Хиларио, местного бармена. Он мёртв.} 
-{260}{}{Вы видите мёртвого бармена} 
-{270}{}{Вы видите Хиларио. Бармен был жестоко убит негодяями.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Бармен знает игрока} 
-{1020}{}{Бармен не знает игрока} 
-{2000}{}{Приветствую! Меня зовут Хиларио.@@Добро пожаловать, незнаком@sex@|ец||ка|. Зови меня Хиларио.@@Я - Хиларио. Чем могу помочь, незнаком@sex@|ец||ка|?@@Я - Хиларио, местный бармен! Что желаете?} 
-{2010}{}{Привет, я - @pname@!@@Я - @pname@!@@Меня зовут @pname@!} 
-{2020}{}{Моя - @pname@!@@Моя называть @pname@!@@ @pname@!!! [Бьёте себя кулаком в грудь]@@ @pname@!!! [Тычете на себя пальцем]} 
-{2030}{}{Я пойду!@@Не сейчас.} 
-{2040}{}{Моя занятой!@@Моя спешить.} 
-{3000}{}{Чем тебе может помочь старик Хиларио, @pname@?@@Чего тебе, @pname@.@@Чем могу помочь, @pname@?@@Что желаешь?} 
-{3010}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.} 
-{3020}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.} 
-{3030}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.} 
-{3040}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..} 
-{3050}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..} 
-{3060}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..} 
-{3070}{}{Я пойду!@@Не сейчас.} 
-{3080}{}{Моя занятой!@@Моя спешить.@@Фр-р-р!..} 
-{3090}{}{Я ищу подработку. Есть что на примете?@@Работёнки не найдётся? Деньги нужны...@@Деньжат бы мне. Помощь не требуется?} 
-{3100}{}{[Украдкой оглядываетесь и шепчите] Слушай, Хиларио, не найдется ли джета?..@@[Украдкой оглядываетесь и шепчите] Не найдется ли джета? Очень надо.} 
-{3110}{}{Моя надо улетать! Давай джета!@@Моей надо джета.@@Твоя иметь джет?} 
-{3120}{}{Моя хотеть работать?@@Моя помогоать. Твоя платить.@@Моя нужно деньгов!} 
-{3130}{}{Я дрова принёс.@@Принёс я тебе дров, Хиларио.@@Вот твои дрова Хиларио, выкладывай денежки.} 
-{3140}{}{Моя дрова приносить.@@Вота!!! [Протягиваете дрова бармену]@@Абубр-р-р!!! [Протягиваете дрова бармену]} 
-{3150}{}{Знаешь, Хиларио, я передумал таскать дрова тебе.@@Я не буду добывать дрова для твоего самогонного аппарата.} 
-{3160}{}{Моя совсем не хотеть добывать дрова.@@Моя ни искать дрова.} 
-{3170}{}{Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хиларио.@@Возьмешь ещё несколько поленьев?} 
-{3180}{}{Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хиларио.@@Возьмешь ещё несколько поленьев?} 
-{3190}{}{Дрова!.. [Протягиваете поленья]@@Моя ещё дров приносить! [Протягиваете поленья]} 
-{3200}{}{Дрова!.. [Протягиваете полено]@@Моя ещё дров приносить! [Протягиваете полено]} 
-{3210}{}{Покажи что у тебя есть. [Бартер]@@Я хотел@sex@|||а| бы купить кое-что. [Бартер]} 
-{3220}{}{Мая торговать. [Бартер]@@Меняться. Меняться. Угр-кх-х... [Бартер]} 
-{3230}{}{Хиларио, мне дозу нужно. Не себе. Тут двое... Плохо им, короче.} 
-{3240}{}{Хиларио, мне дозу нужно. Не себе. Тут двое... Плохо им, короче.} 
-{3250}{}{Для моя джета! Твоя иметь джет?} 
-{3260}{}{Для моя джета! Твоя иметь джет?} 
-{3270}{}{Что за буйный тип там за столиком?} 
-{3280}{}{Я успокоил Чико. И на него управа нашлась. Сейчас он принесёт деньги.} 
-{3290}{}{Я поговорил с Чико, он отдал деньги.} 
-{3300}{}{Я поговорил с Чико... Ты знаешь, у меня ничего не вышло. Он не согласился вернуть долг.} 
-{3310}{}{Старик, а что за буйный робот валяется у забора?} 
-{3320}{}{Хиларио, а может я воспользуюсь твоим аппаратом, чтобы выгнать несколько бутылочек для себя? Ты как, не против?} 
-{4000}{}{Выбирай.@@Что тебе налить?@@Лучшие напитки для лучших людей.@@Пива? Почти не разбавленное...@@Самогончику? Собственного изготовления, забористый...} 
-{4010}{}{Самогон [15 монет]} 
-{4020}{}{Пиво [10 монет]} 
-{4030}{}{Фрукт [12 монет]} 
-{4040}{}{Бутылку воды [100 монет]} 
-{4050}{}{Пачку сигарет [120 монет]} 
-{4060}{}{Пока ничего.} 
-{4070}{}{У меня нет денег.@@Денег не хватает.} 
-{5000}{}{Выбирай. Для тебя со скидкой.@@Что тебе налить? Для тебя со скидкой.@@Лучшие напитки для лучших людей. Для тебя со скидкой.@@Пива? Почти не разбавленное... Для тебя со скидкой.@@Самогончику? Собственного изготовления, забористый... Для тебя со скидкой.} 
-{5010}{}{Самогон [10 монет]} 
-{5020}{}{Пиво [6 монет]} 
-{5030}{}{Фрукт [8 монет]} 
-{5040}{}{Бутылку воды [70 монет]} 
-{5050}{}{Пачку сигарет [95 монет]} 
-{5060}{}{Пока ничего.} 
-{5070}{}{У меня нет денег.@@Денег не хватает.} 
-{6000}{}{Выбирай. Тебе по лучшей цене.@@Что тебе налить? Тебе по лучшей цене.@@Лучшие напитки для лучших людей. Тебе по лучшей цене.@@Пива? Почти не разбавленное... Тебе по лучшей цене.@@Самогончику? Собственного изготовления, забористый... Тебе по лучшей цене.} 
-{6010}{}{Самогон [8 монет]} 
-{6020}{}{Пиво [4 монет]} 
-{6030}{}{Фрукт [6 монет]} 
-{6040}{}{Бутылку воды [50 монет]} 
-{6050}{}{Пачку сигарет [70 монет]} 
-{6060}{}{Пока ничего.} 
-{6070}{}{У меня нет денег.@@Денег не хватает.} 
-{7000}{}{Есть. 50 баксов за дозу... Только не болтай об этом. Ничего такого... Просто рабовладельцы не слишком жалуют нариков. Если узнают, что я барыжу, у меня будут проблемы.} 
-{7010}{}{Отлично, дай мне дозу!} 
-{7020}{}{Давай пяток.} 
-{7030}{}{Подожди, сейчас за деньгами сбегаю.} 
-{7040}{}{Пока не нужно, спасибо.} 
-{7050}{}{Моя брать!} 
-{7060}{}{Моя брать многа сразу!} 
-{7070}{}{Умх-х... Потома!} 
-{8000}{}{Хочешь поработать? Отлично! Помощь как раз не помешает. Мне дрова нужны для моего самогонного аппарата. Рабов свободных не найдешь.} 
-{8010}{}{[Далее]} 
-{9000}{}{Рабов в лагере не хватает. А от бандюков помощи подавно не дождёшься. Они, кроме оружия, сроду в руках ничего не держали... Заплачу 50 $ за пять вязанок.} 
-{9010}{}{Хорошо, я принесу тебе дрова.@@Ладно, дрова так дрова.} 
-{9020}{}{Нет, такая работа не по мне.@@Ну, уж нет. Сам топором маши.@@Какие к чёрту дрова? Сам занимайся этой ерундой!} 
-{9030}{}{Да у меня как раз есть с собой. Хватит?} 
-{9040}{}{Угу! Угу!!!@@Моя согласнай!@@Моя быстро дрова приносить!} 
-{9050}{}{Моя не хотеть дрова носить!@@Моя не дровосек! Моя воин!} 
-{9060}{}{Моя есть дрова! Твоя платить деньга?!} 
-{9070}{}{Моя есть дрова! Твоя платить деньга?!} 
-{9080}{}{Да у меня как раз есть с собой. Хватит?} 
-{10000}{}{Да пошустрее, @sex@|парень||детка|! У меня дров почти не осталось, а самогон прекращать гнать нельзя... Меня ж бандиты с говном сьедят.} 
-{10010}{}{Ещё кое-что...} 
-{10020}{}{Уже бегу, скоро всё будет. } 
-{10030}{}{Дай топор, всё быстрее дров достану.} 
-{10040}{}{Дай топор, всё быстрее дров достану.} 
-{10050}{}{Моя ишо хотеть...} 
-{10060}{}{Угу, угу!.. Дров!.. Бечь!.. [Убегаете]} 
-{10070}{}{Твоя давать топор?} 
-{11000}{}{Ишь разогнался. Топор ему... Я тебе топор дам и ищи ветра в поле. Ну, уж нет. Инструмент сам доставай.} 
-{11010}{}{Ну, ладно, сам всё сделаю... } 
-{11020}{}{Угр-р-р!!! } 
-{12000}{}{Нет, ну это не серьёзно... Что за пара веток? Собери поболее, тогда и приходи.} 
-{12010}{}{Ну, ладно, несу уже... } 
-{12020}{}{Ы-ку! Ы-ку! Ы-ы-ы!.. } 
-{13000}{}{Молодец, @sex@|парень||девица|! Ты просто спас@sex@|||ла| мой бизнес. Вот, как договаривались, полтинник.} 
-{13010}{}{Вот твои дрова.} 
-{13020}{}{Знаешь, лес рубить - работа не из лёгких. Может накинешь несколько монет сверху?} 
-{13030}{}{Знаешь, лес рубить - работа не из лёгких. Может накинешь несколько монет сверху?} 
-{13040}{}{Лучше-ка, я пойду отсюда... } 
-{13050}{}{Хиларио, а может я воспользуюсь твоим аппаратом, чтобы выгнать несколько бутылочек для себя? Ты как, не против?} 
-{13060}{}{У-у-у... [Протягиваете дрова, глядя умными глазами - как-будто всё понимаете]} 
-{13070}{}{Агр-р-р... } 
-{13080}{}{Моя хотеть много деньгов... Вота дрова! Давай!} 
-{14000}{}{Ну, нет. Старый Хиларио честно работает. Уговор есть уговор. Вот полтинник, как договаривались.} 
-{14010}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...} 
-{14020}{}{Ага! Ишо моя хотеть...} 
-{14030}{}{[Молча уходите]} 
-{15000}{}{Ну, хорошо. Вот тебе 75 $. Ещё раз спасибо.} 
-{15010}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...} 
-{15020}{}{Ага! Ишо моя хотеть...} 
-{15030}{}{[Молча уходите]} 
-{16000}{}{Твои денежки, @sex@|парень||детка|. Старик Хиларио не обманет.} 
-{16010}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...} 
-{16020}{}{Ага! Ишо моя хотеть...} 
-{16030}{}{[Молча уходите]} 
-{17000}{}{Да без проблем, @sex@|мужик||бэйби|! Для тебя, ничего не жалко. Давай-ка я тебе покажу, как сделать прекрасного самогона.} 
-{18000}{}{Отлично. Давай сюда.@@Хорошо, вот 50 баксов. Как договаривались.} 
-{18010}{}{Ещё кое-что, Хиларио...} 
-{18020}{}{Ну, до встречи, Хиларио. } 
-{18030}{}{Ишо хочу!..} 
-{18040}{}{Моя богатый! Моя богатый!.. } 
-{19000}{}{Спасибо, но мне больше не нужны дрова.@@Больше не нужно, у меня уже есть запас.@@Да, мне-то больше и не нужно. Уборка урожая закончилась, мне теперь рабы достаточно дров рубят.} 
-{19010}{}{Э-эх... Зря я значит старался...@@Как же так?..@@Эх, Хиларио!..} 
-{19020}{}{Р-р-р-а!!!@@Ы-ы-ы. Уг!@@Мая злиться!} 
-{19030}{}{Агрххх!!! Твая плохой! [Атаковать]} 
-{20000}{}{И то правда. Вот. Держи. [Протягивает топор]} 
-{20010}{}{Жди меня и я вернусь... @@Жди, скоро буду с дровами.  } 
-{21000}{}{Какую дозу?.. Какой джет?.. Я тебя не знаю, пошёл вон!} 
-{22000}{}{А... Это чёртов Чико. Опять, скотина, платить не хочет. Он мне уже две сотни должен...} 
-{22010}{}{Понятно. Налей-ка мне выпить.} 
-{22020}{}{Да, редкостная сволочь!} 
-{23000}{}{Послушай, может поможешь мне долг вернуть? Заберёшь у него деньги - одну сотню мне, а сотня твоя.} 
-{23010}{}{Ну, нет... Я не хочу с ним связываться.} 
-{23020}{}{Да, запросто. Я с ним поговорю.} 
-{24000}{}{Честно, не ожидал, что у тебя выйдет. Спасибо! Вот, угощайся. За счёт заведения.} 
-{24010}{}{Это было не сложно. Этот задира на самом деле труслив, как кролик.} 
-{25000}{}{Честно, не ожидал, что у тебя выйдет. Вот, твоя сотня. Спасибо!} 
-{25010}{}{Это было не сложно. Просто нужно уметь говорить с людьми.} 
-{26000}{}{Если честно, я и не ожидал, что у тебя выйдет. Ладно, я попрошу Криса разобраться с ним.} 
-{26010}{}{Извини что не смог помочь.} 
-{27000}{}{О, это Бендер, он еще с войны сохранился. Похоже, он не в курсе, что война закончилась и до сих пор жаждет всех убить. Но его боевые системы давно демонтировали, так что он безопасен. Попробуй угостить его пивком, он это любит.} 
-{27010}{}{Спасибо, буду иметь в виду.} 
-{27020}{}{Ну чтож, давай сюда пиво, пойду поить старую жестянку!} 
-{100000001}{}{Хиларио рассказывает вам, что для получения самогона нужно взять пару мутафруктов, по возможности переспелых или подгнивших, чтобы лучше бродили, и воды литра три, уложить в топку поленьев, да запалить..} 
+Speech 3 # Чем тебе может помочь старик Хиларио, @pname@?@...
+  Answer 4 # Я бы выпил...@@Что у тебя есть?..@@Налей мне че...
+    Demand Property Player SkillBarter < 15
+    Demand Property Player Intellect > 4
+  Answer 5 # Я бы выпил...@@Что у тебя есть?..@@Налей мне че...
+    Demand Property Player SkillBarter > 14
+    Demand Property Player SkillBarter < 30
+    Demand Property Player Intellect > 4
+  Answer 6 # Я бы выпил...@@Что у тебя есть?..@@Налей мне че...
+    Demand Property Player SkillBarter > 29
+    Demand Property Player Intellect > 4
+  Answer 4* # Пить!..@@Моя хотеть пить!..@@Моя хотеть огненна...
+    Demand Property Player SkillBarter < 15
+    Demand Property Player Intellect < 5
+  Answer 5* # Пить!..@@Моя хотеть пить!..@@Моя хотеть огненна...
+    Demand Property Player SkillBarter > 14
+    Demand Property Player SkillBarter < 30
+    Demand Property Player Intellect < 5
+  Answer 6* # Пить!..@@Моя хотеть пить!..@@Моя хотеть огненна...
+    Demand Property Player SkillBarter > 29
+    Demand Property Player Intellect < 5
+  Answer Exit # Я пойду!@@Не сейчас.
+    Demand Property Player Intellect > 4
+  Answer Exit* # Моя занятой!@@Моя спешить.@@Фр-р-р!..
+    Demand Property Player Intellect < 5
+  Answer 20 # Я ищу подработку. Есть что на примете?@@Работён...
+    Demand Property Player QuestNewbieHilarioFirewood == 0
+    Demand Property Player Intellect > 4
+  Answer 7 # [Украдкой оглядываетесь и шепчите] Слушай, Хила...
+    Demand Item Player jet < 2
+    Demand Property Player Intellect > 4
+    Demand Property Player Charisma > 3
+  Answer 7* # Моя надо улетать! Давай джета!@@Моей надо джета...
+    Demand Item Player jet < 2
+    Demand Property Player Intellect < 5
+    Demand Property Player Charisma > 3
+  Answer 20* # Моя хотеть работать?@@Моя помогоать. Твоя плати...
+    Demand Property Player Intellect < 5
+    Demand Property Player QuestNewbieHilarioFirewood == 0
+  Answer 25 # Я дрова принёс.@@Принёс я тебе дров, Хиларио.@@...
+    Demand Property Player QuestNewbieHilarioFirewood == 1
+    Demand Property Player Intellect > 4
+    Demand Item Player firewood > 4
+  Answer 25* # Моя дрова приносить.@@Вота!!! [Протягиваете дро...
+    Demand Property Player QuestNewbieHilarioFirewood == 1
+    Demand Property Player Intellect < 5
+    Demand Item Player firewood > 4
+  Answer 3 # Знаешь, Хиларио, я передумал таскать дрова тебе...
+    Demand Property Player QuestNewbieHilarioFirewood == 1
+    Demand Property Player Intellect > 4
+    Result Property Player QuestNewbieHilarioFirewood = 4
+  Answer 3* # Моя совсем не хотеть добывать дрова.@@Моя ни ис...
+    Demand Property Player QuestNewbieHilarioFirewood == 1
+    Demand Property Player Intellect < 5
+    Result Property Player QuestNewbieHilarioFirewood = 4
+  Answer 11 # Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хи...
+    Demand Property Player Intellect > 4
+    Demand Property Player QuestNewbieHilarioFirewood > 1
+    Demand Property Player QuestNewbieHilarioFwCount < 5
+    Demand Item Player firewood > 4
+    Result Property Player QuestNewbieHilarioFwCount += 1
+    Result Item Player bottle_caps += 50
+    Result Item Player firewood -= 5
+    Result Property Player Experience += 200
+  Answer 12 # Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хи...
+    Demand Property Player Intellect > 4
+    Demand Item Player firewood > 0
+    Demand Property Player QuestNewbieHilarioFirewood > 1
+    Demand Property Player QuestNewbieHilarioFwCount > 4
+  Answer 11* # Дрова!.. [Протягиваете поленья]@@Моя ещё дров п...
+    Demand Property Player Intellect < 5
+    Demand Property Player QuestNewbieHilarioFirewood > 1
+    Demand Property Player QuestNewbieHilarioFwCount < 5
+    Demand Item Player firewood > 4
+    Result Property Player QuestNewbieHilarioFwCount += 1
+    Result Item Player bottle_caps += 50
+    Result Item Player firewood -= 5
+    Result Property Player Experience += 200
+  Answer 12* # Дрова!.. [Протягиваете полено]@@Моя ещё дров пр...
+    Demand Property Player Intellect < 5
+    Demand Item Player firewood > 0
+    Demand Property Player QuestNewbieHilarioFwCount > 4
+    Demand Property Player QuestNewbieHilarioFirewood > 1
+  Answer Barter # Покажи что у тебя есть. [Бартер]@@Я хотел@sex@|...
+    Demand Property Player Intellect > 4
+  Answer Barter* # Мая торговать. [Бартер]@@Меняться. Меняться. Уг...
+    Demand Property Player Intellect < 5
+  Answer 7** # Хиларио, мне дозу нужно. Не себе. Тут двое... П...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieCheechChong == 1
+    Demand Item Player jet < 1
+    Demand Property Player SkillSpeech > 19
+  Answer 31 # Хиларио, мне дозу нужно. Не себе. Тут двое... П...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieCheechChong == 1
+    Demand Item Player jet < 1
+    Demand Property Player SkillSpeech < 20
+  Answer 7*** # Для моя джета! Твоя иметь джет?
+    Demand Property Player Intellect < 4
+    Demand Property Player SkillSpeech > 19
+    Demand Property Player QuestNewbieCheechChong == 1
+    Demand Item Player jet < 1
+  Answer 31* # Для моя джета! Твоя иметь джет?
+    Demand Property Player Intellect < 4
+    Demand Property Player SkillSpeech < 20
+    Demand Property Player QuestNewbieCheechChong == 1
+    Demand Item Player jet < 1
+  Answer 32 # Что за буйный тип там за столиком?
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieHilarioChico == 0
+  Answer 34 # Я успокоил Чико. И на него управа нашлась. Сейч...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieHilarioChico == 2
+    Result Property Player QuestNewbieHilarioChico = 3
+    Result Property Player Experience += 400
+    Result Item Player booze += 5
+    Result Property Player Karma += 10
+  Answer 35 # Я поговорил с Чико, он отдал деньги.
+    Demand Property Player Intellect > 3
+    Demand Item Player bottle_caps > 199
+    Demand Property Player QuestNewbieHilarioChico == 4
+    Result Property Player QuestNewbieHilarioChico = 5
+    Result Property Player Karma += 10
+    Result Property Player Experience += 400
+    Result Item Player bottle_caps -= 100
+  Answer 36 # Я поговорил с Чико... Ты знаешь, у меня ничего ...
+    Demand Property Player QuestNewbieHilarioChico == 4
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieHilarioChico = 6
+    Result Property Player Experience += 400
+    Result Property Player Karma -= 10
+  Answer 8 # Старик, а что за буйный робот валяется у забора?
+  Answer 29 # Хиларио, а может я воспользуюсь твоим аппаратом...
+    Demand Property Player QuestNewbieHilarioFirewood == 2
+    Demand Property Player QuestNewbieHilarioFwCount > 2
+    Result Property Player QuestFixboyBooze = 100
+    Result Property Player QuestNewbieHilarioFirewood = 3
+    Result Script Dialog::r_InfoMessage 1
+    Result Property Player Experience += 300
 
-[engl] 
-{100}{}{Hilario} 
-{200}{}{You see a bartender.} 
-{210}{}{You see Hilario, the local bartender.} 
-{220}{}{You see a bartender.} 
-{230}{}{You see Hilario, the local bartender.} 
-{240}{}{You see a dead bartender.} 
-{250}{}{You see Hilario. He's dead.} 
-{260}{}{You see a dead bartender.} 
-{270}{}{You see Hilario. He was killed.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Бармен знает игрока} 
-{1020}{}{Бармен не знает игрока} 
-{2000}{}{Hello! My name's Hilario.@@Welcome, stranger. Call me Hilario.@@I'm Hilario. How can I serve you, stranger?@@I'm Hilario, local bartender! How may I help you?} 
-{2010}{}{Hi, I'm @pname@!@@I'm @pname@!@@My name's @pname@!} 
-{2020}{}{Me - @pname@!@@Me call @pname@!@@[Strike your fist against you chest twice] @pname@!!!@@ @pname@!!! [Point yours finger at yourself]} 
-{2030}{}{Me!@@No now.} 
-{2040}{}{Me busy!@@Me hurrieh.} 
-{3000}{}{How can an old man Hilario help you, @pname@?@@What do you need, @pname@?@@How can I help you, @pname@?@@At your service.} 
-{3010}{}{I would like a drink...@@What do you have?@@Pour me a glass...} 
-{3020}{}{I would like a drink...@@What do you have?@@Pour me a glass...} 
-{3030}{}{I would like a drink...@@What do you have?@@Pour me a glass...} 
-{3040}{}{Drin'!@@Me wann drin'!@@Me wann firewater!} 
-{3050}{}{Drin'!@@Me wann drin'!@@Me wann firewater!} 
-{3060}{}{Drin'!@@Me wann drin'!@@Me wann firewater!} 
-{3070}{}{I'm leaving!@@Not now.} 
-{3080}{}{Me busy!@@Me hurrieh.@@Hur-r-r!} 
-{3090}{}{I'm looking for some work. Do you have any?@@Have you got any work? I need some money...@@I wouldn't mind making some money. Do you need any help?} 
-{3100}{}{[You glance around furtively and whisper] Look, Hilario, got any jet?} 
-{3110}{}{Me wann fly! Give jeht!@@Me need jeht.@@Haben sie jeht?} 
-{3120}{}{Me wann work?@@Me help. You pay.@@Me need money!} 
-{3130}{}{I've got the firewood.@@Firewood is here, Hilario.@@Here's your firewood Hilario, lay out the money.} 
-{3140}{}{Me bring wood.@@Hera!!! [Offer the firewood to bartender]@@Abubr-r-r!!! [Offer the firewood to barman]} 
-{3150}{}{Hilario, I've changed my mind concerning my work.@@I won't bring you firewood.} 
-{3160}{}{Me not not wann brin' wood.@@Me not finda wood.} 
-{3170}{}{Here, some more firewood for you.@@I've got some more wood, Hilario.@@Will you take some more firewood, Hilario?} 
-{3180}{}{Here, some more firewood for you.@@I've got some more wood, Hilario.@@Will you take some more firewood, Hilario?} 
-{3190}{}{Wood!.. [Offer the firewood]@@Me more wood brin'! [Offer the firewood]} 
-{3200}{}{Wood!.. [Offer the firewood]@@Me more wood brin'! [Offer the firewood]} 
-{3210}{}{Show me what you have. [Barter]@@I'd like to buy something. [Barter]} 
-{3220}{}{Me bartah. [Barter]@@Bartah. Bartah. Uhr-kh-r... [Barter]} 
-{3230}{}{Hilario, I need a dose. Not for me. There's a couple of... sick guys.} 
-{3240}{}{Hilario, I need a dose. Not for me. There's a couple of... sick guys.} 
-{3250}{}{Jet for meh! Haben sie!?} 
-{3260}{}{Jet for meh! Haben sie!?} 
-{3270}{}{Who's that violent guy at the next table?} 
-{3280}{}{I've calmed Chico down. He's about to bring you your money.} 
-{3290}{}{I had a talk with Chico, he returned the money.} 
-{3300}{}{I had a talk with Chico... You see, I failed. He didn't return the money.} 
-{3310}{}{Hey, old man, what's that raving robot lying near the fence?} 
-{3320}{}{Hilario, may I use your still to make a couple of bottles for myself? Do you mind?} 
-{4000}{}{Make your choice.@@What'd you like to drink?@@The best drinks for the best people.@@Beer? Almost undiluted...@@Booze? Home-made, strong...} 
-{4010}{}{Booze. [$15]} 
-{4020}{}{Beer. [$10]} 
-{4030}{}{Fruit. [$12]} 
-{4040}{}{Bottle of water. [$100]} 
-{4050}{}{Cigarettes. [$120]} 
-{4060}{}{Never mind.} 
-{4070}{}{I have no money.@@No money.} 
-{5000}{}{Make your choice. A discount for ya.@@What'd you like to drink? A discount for ya.@@The best drinks for the best people. A discount for ya.@@Beer? Almost undiluted... A discount for ya.@@Booze? Home-made, strong... A discount for ya.} 
-{5010}{}{Booze. [$10]} 
-{5020}{}{Beer. [$6]} 
-{5030}{}{Fruit. [$8]} 
-{5040}{}{A bottle of water. [$70]} 
-{5050}{}{A pzck of cigarettes. [$95]} 
-{5060}{}{Never mind.} 
-{5070}{}{I have no money.@@No money.} 
-{6000}{}{Make your choice. A discount for ya.@@What'd you like to drink? A discount for ya.@@The best drinks for the best people. A discount for ya.@@Beer? Almost undiluted... A discount for ya.@@Booze? Home-made, strong... A discount for ya.} 
-{6010}{}{Booze. [$8]} 
-{6020}{}{Beer. [$4]} 
-{6030}{}{Fruit. [$6]} 
-{6040}{}{Bottle of water. [$50]} 
-{6050}{}{Cigarettes. [$70]} 
-{6060}{}{Never mind.} 
-{6070}{}{I have no money.@@No money.} 
-{7000}{}{I have some. $50 for a dose... But don't blabber about this. Not a real problem... But jet junkies are not treated very well here.} 
-{7010}{}{Cool, give me a dose!} 
-{7020}{}{I want five.} 
-{7030}{}{Wait a moment, I need to find some money.} 
-{7040}{}{Thanks, I'll come for it later.} 
-{7050}{}{Me take!} 
-{7060}{}{Me wann many take!} 
-{7070}{}{Umh-h! Lateh} 
-{8000}{}{Wanna work? Fine! I need some help. Can't find any free hands, and my still is standing idle without firewood.} 
-{8010}{}{[-more-]} 
-{9000}{}{There's a lack of slaves here. And the slavers won't do any physical work. I pay $50 for five bundles of wood.} 
-{9010}{}{Fine, I'll get firewood for you.@@Okay, firewood will be here.} 
-{9020}{}{No, such work goes against my philosophy.@@Huh, no. Wave the axe yourself.@@What fucking firewood? Do this bullshit yourself!} 
-{9030}{}{I've got some bundles with me. Is it enough?} 
-{9040}{}{Uhu! Uhu!!!@@Me agreea!@@Me fast wood get!} 
-{9050}{}{Me not wann wood brin'!@@Me not wood axe! Me worriuh!} 
-{9060}{}{Me haben wood! Du pay money?!} 
-{9070}{}{Me haben wood! Du pay money?!} 
-{9080}{}{I've got some bundles with me. Is it enough?} 
-{10000}{}{And be quick, @sex@|fellow||babe|! I have almost run out of firewood and the booze distilling mustn't halt... Bandits will eat me up!} 
-{10010}{}{And something else...} 
-{10020}{}{I'm on my way, you'll get it soon.} 
-{10030}{}{Gimme an axe, wood will come much sooner.} 
-{10040}{}{Gimme an axe, wood will come much sooner.} 
-{10050}{}{Me wann more...} 
-{10060}{}{Uh, uhu! Fiwood! Run! [Run away]} 
-{10070}{}{Your give axe?} 
-{11000}{}{Not so fast. If I give you an axe I'll never see you again. Look for the tools yourself.} 
-{11010}{}{Okay, I'll do it on my own... } 
-{11020}{}{Uhr-r-r!!! } 
-{12000}{}{You're not serious with thses couple of branches, are you? Gather some more and then come back.} 
-{12010}{}{Okay, okay, I'll get more. } 
-{12020}{}{U-u-ur! Ukhr! Uhr-hr-hur!} 
-{13000}{}{Well done, @sex@|dude||chic|! You've just saved my business. Here's $50, as we agreed.} 
-{13010}{}{Here's your firewood.} 
-{13020}{}{Look, cutting wood is not an easy job. How about a few bucks more?} 
-{13030}{}{Look, cutting wood is not an easy job. How about a few bucks more?} 
-{13040}{}{I'd better leave…} 
-{13050}{}{Hilario, may I use your still to make a couple of bottles for myself? Do you mind?} 
-{13060}{}{U-u-uh... [Offer the firewood pretending you understand everything]} 
-{13070}{}{Ahgr-r-r...} 
-{13080}{}{Me wann many more moneys... Hera wooda! Geben!} 
-{14000}{}{No, no. Old Hilario deals fairly. A bargain is a bargain. $50, as we agreed.} 
-{14010}{}{It was nice to deal with you, Hilario. And another thing...} 
-{14020}{}{Aha! Me wann more...} 
-{14030}{}{[Leave silently]} 
-{15000}{}{Fine. Here's $75. Thank you.} 
-{15010}{}{It was nice to deal with you, Hilario. And another thing...} 
-{15020}{}{Aha! Me wann more...} 
-{15030}{}{[Leave silently]} 
-{16000}{}{Here's your money, @sex@|pal||babe|... Old Hilario never lies...} 
-{16010}{}{It was nice to deal with you, Hilario. And another thing...} 
-{16020}{}{Aha! Me wann more...} 
-{16030}{}{[Leave silently]} 
-{17000}{}{No problems, @sex@|pal||babe|! There's nothing I wouldn't part with to please you... Let me show you how to make a finest booze!} 
-{18000}{}{Fine. Give it to me.@@Fine, here's $50. As we agreed.} 
-{18010}{}{One more hing, Hilario...} 
-{18020}{}{See ya soon, Hilario. } 
-{18030}{}{Wann more!} 
-{18040}{}{Me many moneys! Many moneys! } 
-{19000}{}{Thanks, but I don't need more firewood.@@I don't need more, I have enough in stock.@@Oh, I don't need any more. harvesting is over and now slaves supply me regularly.} 
-{19010}{}{E-eh... It was no use trying...@@How is that?@@Eh, Hilario!} 
-{19020}{}{R-rod-dah!!!@@U-u-uh. Uhuh!@@Me angrier!} 
-{19030}{}{Argh!!! You bad! [Attack]} 
-{20000}{}{That's true. Here, take. [Offers you an axe]} 
-{20010}{}{Wait for me and I'll come... @@Wait for me, I'll come soon with the firewood.} 
-{21000}{}{What dose? What jet? I don't know you, get out!} 
-{22000}{}{Ah... That's Chico. That brute doesn't want to pay again. He owes me $200 already...} 
-{22010}{}{I see. Pour me a drink.} 
-{22020}{}{What a bastard!} 
-{23000}{}{Look, could you help me to return the debt? If you get the money from him, half is yours.} 
-{23010}{}{Oh no... I don't want to get involved with him.} 
-{23020}{}{With no trouble at all. I'll have a talk with him.} 
-{24000}{}{Frankly speaking, I didn't expect your success. Thanks! Please, help yourself, it's on the house.} 
-{24010}{}{It wasn't hard. That bully is cowardly as a rabbit.} 
-{25000}{}{Frankly speaking, I didn't expect your success. Here's $100. Thanks!} 
-{25010}{}{That wasn't hard. You just need to know how to speak to people.} 
-{26000}{}{Frankly speaking, I expected you to fail. Well, I'll ask Chris to settle this.} 
-{26010}{}{I'm sorry I couldn't help you.} 
-{27000}{}{Oh, that's Bender, he has survived the war. It seems he doesn't know that the war is over and is still in for killing. But his combat systems are disassembled, so he is harmless. Try giving him some beer, he likes drinking.} 
-{27010}{}{Thanks, I'll bear it in mind.} 
-{27020}{}{Okay, give me some beer, I'll treat this piece of iron!} 
-{100000001}{}{Hillario tells you that if you want to make a booze you should take a couple of mutated fruits, better overriped and slightly rotten ones for the best fermentation and three litres of water, put firewood into the fire chamber and light it up.} 
+Speech 4 # Выбирай.@@Что тебе налить?@@Лучшие напитки для ...
+  Answer 4 # Самогон [15 монет]
+    Demand Item Player bottle_caps > 14
+    Result Item Player bottle_caps -= 15
+    Result Item Player booze += 1
+  Answer 4* # Пиво [10 монет]
+    Demand Item Player bottle_caps > 9
+    Result Item Player bottle_caps -= 10
+    Result Item Player beer += 1
+  Answer 4** # Фрукт [12 монет]
+    Demand Item Player bottle_caps > 11
+    Result Item Player mutated_fruit += 1
+    Result Item Player bottle_caps -= 12
+  Answer 4*** # Бутылку воды [100 монет]
+    Demand Item Player bottle_caps > 99
+    Result Item Player bottle_caps -= 100
+    Result Item Player bottle_full += 1
+  Answer 4**** # Пачку сигарет [120 монет]
+    Demand Item Player bottle_caps > 119
+    Result Item Player bottle_caps -= 120
+    Result Item Player cigarettes += 1
+  Answer 3 # Пока ничего.
+  Answer 3* # У меня нет денег.@@Денег не хватает.
+    Demand Item Player bottle_caps < 10
 
-[ukra] 
-{100}{}{Хиларио} 
-{200}{}{Вы видите бармена.} 
-{210}{}{Вы видите Хиларио, местного бармена.} 
-{220}{}{Вы видите бармена, он валяется без чувств.} 
-{230}{}{Вы видите Хиларио, местного бармена, лежащего на полу.} 
-{240}{}{Вы видите мёртвого бармена.} 
-{250}{}{Вы видите Хиларио, местного бармена. Он мёртв.} 
-{260}{}{Вы видите мёртвого бармена} 
-{270}{}{Вы видите Хиларио. Бармен был жестоко убит негодяями.} 
-{1000}{}{Преддиалоговые установки} 
-{1010}{}{Бармен знает игрока} 
-{1020}{}{Бармен не знает игрока} 
-{2000}{}{Приветствую! Меня зовут Хиларио.@@Добро пожаловать, незнаком@sex@|ец||ка|. Зови меня Хиларио.@@Я - Хиларио. Чем могу помочь, незнаком@sex@|ец||ка|?@@Я - Хиларио, местный бармен! Что желаете?} 
-{2010}{}{Привет, я - @pname@!@@Я - @pname@!@@Меня зовут @pname@!} 
-{2020}{}{Моя - @pname@!@@Моя называть @pname@!@@ @pname@!!! [Бьёте себя кулаком в грудь]@@ @pname@!!! [Тычете на себя пальцем]} 
-{2030}{}{Я пойду!@@Не сейчас.} 
-{2040}{}{Моя занятой!@@Моя спешить.} 
-{3000}{}{Чем тебе может помочь старик Хиларио, @pname@?@@Чего тебе, @pname@.@@Чем могу помочь, @pname@?@@Что желаешь?} 
-{3010}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.} 
-{3020}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.} 
-{3030}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.} 
-{3040}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..} 
-{3050}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..} 
-{3060}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..} 
-{3070}{}{Я пойду!@@Не сейчас.} 
-{3080}{}{Моя занятой!@@Моя спешить.@@Фр-р-р!..} 
-{3090}{}{Я ищу подработку. Есть что на примете?@@Работёнки не найдётся? Деньги нужны...@@Деньжат бы мне. Помощь не требуется?} 
-{3100}{}{[Украдкой оглядываетесь и шепчите] Слушай, Хиларио, не найдется ли джета?..@@[Украдкой оглядываетесь и шепчите] Не найдется ли джета? Очень надо.} 
-{3110}{}{Моя надо улетать! Давай джета!@@Моей надо джета.@@Твоя иметь джет?} 
-{3120}{}{Моя хотеть работать?@@Моя помогоать. Твоя платить.@@Моя нужно деньгов!} 
-{3130}{}{Я дрова принёс.@@Принёс я тебе дров, Хиларио.@@Вот твои дрова Хиларио, выкладывай денежки.} 
-{3140}{}{Моя дрова приносить.@@Вота!!! [Протягиваете дрова бармену]@@Абубр-р-р!!! [Протягиваете дрова бармену]} 
-{3150}{}{Знаешь, Хиларио, я передумал таскать дрова тебе.@@Я не буду добывать дрова для твоего самогонного аппарата.} 
-{3160}{}{Моя совсем не хотеть добывать дрова.@@Моя ни искать дрова.} 
-{3170}{}{Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хиларио.@@Возьмешь ещё несколько поленьев?} 
-{3180}{}{Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хиларио.@@Возьмешь ещё несколько поленьев?} 
-{3190}{}{Дрова!.. [Протягиваете полено]@@Моя ещё дров приносить! [Протягиваете полено]} 
-{3200}{}{Дрова!.. [Протягиваете полено]@@Моя ещё дров приносить! [Протягиваете полено]} 
-{3210}{}{Покажи что у тебя есть. [Бартер]@@Я хотел@sex@|||а| бы купить кое-что. [Бартер]} 
-{3220}{}{Мая торговать. [Бартер]@@Меняться. Меняться. Угр-кх-х... [Бартер]} 
-{3230}{}{Хиларио, мне дозу нужно. Не себе. Тут двое... Плохо им, короче.} 
-{3240}{}{Хиларио, мне дозу нужно. Не себе. Тут двое... Плохо им, короче.} 
-{3250}{}{Для моя джета! Твоя иметь джет?} 
-{3260}{}{Для моя джета! Твоя иметь джет?} 
-{3270}{}{Что за буйный тип там за столиком?} 
-{3280}{}{Я успокоил Чико. И на него управа нашлась. Сейчас он принесёт деньги.} 
-{3290}{}{Я поговорил с Чико, он отдал деньги.} 
-{3300}{}{Я поговорил с Чико... Ты знаешь, у меня ничего не вышло. Он не согласился вернуть долг.} 
-{3310}{}{Старик, а что за буйный робот валяется у забора?} 
-{3320}{}{Answer text} 
-{4000}{}{Выбирай.@@Что тебе налить?@@Лучшие напитки для лучших людей.@@Пива? Почти не разбавленное...@@Самогончику? Собственного изготовления, забористый...} 
-{4010}{}{Самогон [15 монет]} 
-{4020}{}{Пиво [10 монет]} 
-{4030}{}{Фрукт [12 монет]} 
-{4040}{}{Бутылку воды [100 монет]} 
-{4050}{}{Пачку сигарет [20 монет]} 
-{4060}{}{Пока ничего.} 
-{4070}{}{У меня нет денег.@@Денег не хватает.} 
-{5000}{}{Выбирай. Для тебя со скидкой.@@Что тебе налить? Для тебя со скидкой.@@Лучшие напитки для лучших людей. Для тебя со скидкой.@@Пива? Почти не разбавленное... Для тебя со скидкой.@@Самогончику? Собственного изготовления, забористый... Для тебя со скидкой.} 
-{5010}{}{Самогон [10 монет]} 
-{5020}{}{Пиво [6 монет]} 
-{5030}{}{Фрукт [8 монет]} 
-{5040}{}{Бутылку воды [70 монет]} 
-{5050}{}{Пачку сигарет [15 монет]} 
-{5060}{}{Пока ничего.} 
-{5070}{}{У меня нет денег.@@Денег не хватает.} 
-{6000}{}{Выбирай. Тебе по лучшей цене.@@Что тебе налить? Тебе по лучшей цене.@@Лучшие напитки для лучших людей. Тебе по лучшей цене.@@Пива? Почти не разбавленное... Тебе по лучшей цене.@@Самогончику? Собственного изготовления, забористый... Тебе по лучшей цене.} 
-{6010}{}{Самогон [8 монет]} 
-{6020}{}{Пиво [4 монет]} 
-{6030}{}{Фрукт [6 монет]} 
-{6040}{}{Бутылку воды [50 монет]} 
-{6050}{}{Пачку сигарет [10 монет]} 
-{6060}{}{Пока ничего.} 
-{6070}{}{У меня нет денег.@@Денег не хватает.} 
-{7000}{}{Есть. 25 монет за дозу... Только не болтай об этом. Ничего такого... Просто рабовладельцы не слишком жалуют нариков. Если узнают, что я барыжу, у меня будут проблемы.} 
-{7010}{}{Отлично, дай мне дозу! [25 монет]} 
-{7020}{}{Давай пяток. [100 монет]} 
-{7030}{}{Подожди, сейчас за деньгами сбегаю.} 
-{7040}{}{Пока не нужно, спасибо.} 
-{7050}{}{Моя брать! [25 монет]} 
-{7060}{}{Моя брать многа сразу! [100 монет]} 
-{7070}{}{Умх-х... Потома!} 
-{8000}{}{Хочешь поработать? Отлично! Помощь как раз не помешает. Мне дрова нужны для моего самогонного аппарата. Рабов свободных не найдешь.} 
-{8010}{}{[Далее]} 
-{9000}{}{Рабов в лагере не хватает. А от бандюков помощи подавно не дождёшься. Они, кроме оружия, сроду в руках ничего не держали... Заплачу 50 $ за пять вязанок.} 
-{9010}{}{Хорошо, я принесу тебе дрова.@@Ладно, дрова так дрова.} 
-{9020}{}{Нет, такая работа не по мне.@@Ну, уж нет. Сам топором маши.@@Какие к чёрту дрова? Сам занимайся этой ерундой!} 
-{9030}{}{Да у меня как раз есть с собой. Хватит?} 
-{9040}{}{Угу! Угу!!!@@Моя согласнай!@@Моя быстро дрова приносить!} 
-{9050}{}{Моя не хотеть дрова носить!@@Моя не дровосек! Моя воин!} 
-{9060}{}{Моя есть дрова! Твоя платить деньга?!} 
-{9070}{}{Моя есть дрова! Твоя платить деньга?!} 
-{9080}{}{Да у меня как раз есть с собой. Хватит?} 
-{10000}{}{Да пошустрее, @sex@|парень||детка|! У меня дров почти не осталось, а самогон прекращать гнать нельзя... Меня ж бандиты с говном сьедят.} 
-{10010}{}{Ещё кое-что...} 
-{10020}{}{Уже бегу, скоро всё будет. } 
-{10030}{}{Дай топор, всё быстрее дров достану.} 
-{10040}{}{Дай топор, всё быстрее дров достану.} 
-{10050}{}{Моя ишо хотеть...} 
-{10060}{}{Угу, угу!.. Дров!.. Бечь!.. [Убегаете]} 
-{10070}{}{Твоя давать топор?} 
-{11000}{}{Ишь разогнался. Топор ему... Я тебе топор дам и ищи ветра в поле. Ну, уж нет. Инструмент сам доставай.} 
-{11010}{}{Ну, ладно, сам всё сделаю... } 
-{11020}{}{Угр-р-р!!! } 
-{12000}{}{Нет, ну это не серьёзно... Что за пара веток? Собери поболее, тогда и приходи.} 
-{12010}{}{Ну, ладно, несу уже... } 
-{12020}{}{Ы-ку! Ы-ку! Ы-ы-ы!.. } 
-{13000}{}{Молодец, @sex@|парень||девица|! Ты просто спас@sex@|||ла| мой бизнес. Вот, как договаривались, полтинник.} 
-{13010}{}{Вот твои дрова.} 
-{13020}{}{Знаешь, лес рубить - работа не из лёгких. Может накинешь несколько монет сверху?} 
-{13030}{}{Знаешь, лес рубить - работа не из лёгких. Может накинешь несколько монет сверху?} 
-{13040}{}{Лучше-ка, я пойду отсюда... } 
-{13050}{}{Хиларио, а может я воспользуюсь твоим аппаратом, чтобы выгнать несколько бутылочек для себя? Ты как, не против?} 
-{13060}{}{У-у-у... [Протягиваете дрова, глядя умными глазами - как-будто всё понимаете]} 
-{13070}{}{Агр-р-р... } 
-{13080}{}{Моя хотеть много деньгов... Вота дрова! Давай!} 
-{14000}{}{Ну, нет. Старый Хиларио честно работает. Уговор есть уговор. Вот полтинник, как договаривались.} 
-{14010}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...} 
-{14020}{}{Ага! Ишо моя хотеть...} 
-{14030}{}{[Молча уходите]} 
-{15000}{}{Ну, хорошо. Вот тебе 75 $. Ещё раз спасибо.} 
-{15010}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...} 
-{15020}{}{Ага! Ишо моя хотеть...} 
-{15030}{}{[Молча уходите]} 
-{16000}{}{Твои денежки, @sex@|парень||детка|. Старик Хиларио не обманет.} 
-{16010}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...} 
-{16020}{}{Ага! Ишо моя хотеть...} 
-{16030}{}{[Молча уходите]} 
-{17000}{}{Да без проблем, @sex@|мужик||бэйби|! Для тебя, ничего не жалко.} 
-{18000}{}{Отлично. Давай сюда.@@Хорошо, вот 10 монет. Как договаривались.} 
-{18010}{}{Ещё кое-что, Хиларио...} 
-{18020}{}{Ну, до встречи, Хиларио. } 
-{18030}{}{Ишо хочу!..} 
-{18040}{}{Моя богатый! Моя богатый!.. } 
-{19000}{}{Спасибо, но мне больше не нужны дрова.@@Больше не нужно, у меня уже есть запас.@@Да, мне-то больше и не нужно. Уборка урожая закончилась, мне теперь рабы достаточно дров рубят.} 
-{19010}{}{Э-эх... Зря я значит старался...@@Как же так?..@@Эх, Хиларио!..} 
-{19020}{}{Р-р-р-а!!!@@Ы-ы-ы. Уг!@@Мая злиться!} 
-{19030}{}{Агрххх!!! Твая плохой! [Атаковать]} 
-{20000}{}{И то правда. Вот. Держи. [Протягивает топор]} 
-{20010}{}{Жди меня и я вернусь... @@Жди, скоро буду с дровами.  } 
-{21000}{}{Какую дозу?.. Какой джет?.. Пошёл вон!} 
-{22000}{}{А... Это чёртов Чико. Опять, скотина, платить не хочет. Он мне уже две сотни должен...} 
-{22010}{}{Понятно. Налей-ка мне выпить.} 
-{22020}{}{Да, редкостная сволочь!} 
-{23000}{}{Послушай, может поможешь мне долг вернуть? Заберёшь у него деньги - одну сотню мне, а сотня твоя.} 
-{23010}{}{Ну, нет... Я не хочу с ним связываться.} 
-{23020}{}{Да, запросто. Я с ним поговорю.} 
-{24000}{}{Честно, не ожидал, что у тебя выйдет. Спасибо! Вот, угощайся. За счёт заведения.} 
-{24010}{}{Это было не сложно. Этот задира на самом деле труслив, как кролик.} 
-{25000}{}{Честно, не ожидал, что у тебя выйдет. Вот, твоя сотня. Спасибо!} 
-{25010}{}{Это было не сложно. Просто нужно уметь говорить с людьми.} 
-{26000}{}{Если честно, я и не ожидал, что у тебя выйдет. Ладно, я попрошу Криса разобраться с ним.} 
-{26010}{}{Извини что не смог помочь.} 
-{27000}{}{О, это Бендер, он еще с войны сохранился. Похоже, он не в курсе, что война закончилась и до сих пор жаждет всех убить. Но его боевые системы давно демонтировали, так что он безопасен. Попробуй угостить его пивком, он это любит.} 
-{27010}{}{Спасибо, буду иметь в виду.} 
-{27020}{}{Ну чтож, давай сюда пиво, пойду поить старую жестянку!} 
-{100000001}{}{Хиларио рассказывает вам, что для получения самогона нужно взять пару мутафруктов, по возможности переспелых или подгнивших, чтобы лучше бродили, и воды литра три, уложить в топку поленьев, да запалить..} 
+Speech 5 # Выбирай. Для тебя со скидкой.@@Что тебе налить?...
+  Answer 5 # Самогон [10 монет]
+    Demand Item Player bottle_caps > 9
+    Result Item Player bottle_caps -= 10
+    Result Item Player booze += 1
+  Answer 5* # Пиво [6 монет]
+    Demand Item Player bottle_caps > 5
+    Result Item Player bottle_caps -= 6
+    Result Item Player beer += 1
+  Answer 5** # Фрукт [8 монет]
+    Demand Item Player bottle_caps > 7
+    Result Item Player mutated_fruit += 1
+    Result Item Player bottle_caps -= 8
+  Answer 5*** # Бутылку воды [70 монет]
+    Demand Item Player bottle_caps > 69
+    Result Item Player bottle_caps -= 70
+    Result Item Player bottle_full += 1
+  Answer 5**** # Пачку сигарет [95 монет]
+    Demand Item Player bottle_caps > 94
+    Result Item Player bottle_caps -= 95
+    Result Item Player cigarettes += 1
+  Answer 3 # Пока ничего.
+  Answer 3* # У меня нет денег.@@Денег не хватает.
+    Demand Item Player bottle_caps < 6
+
+Speech 6 # Выбирай. Тебе по лучшей цене.@@Что тебе налить?...
+  Answer 6 # Самогон [8 монет]
+    Demand Item Player bottle_caps > 7
+    Result Item Player bottle_caps -= 8
+    Result Item Player booze += 1
+  Answer 6* # Пиво [4 монет]
+    Demand Item Player bottle_caps > 3
+    Result Item Player bottle_caps -= 4
+    Result Item Player beer += 1
+  Answer 6** # Фрукт [6 монет]
+    Demand Item Player bottle_caps > 5
+    Result Item Player mutated_fruit += 1
+    Result Item Player bottle_caps -= 6
+  Answer 6*** # Бутылку воды [50 монет]
+    Demand Item Player bottle_caps > 49
+    Result Item Player bottle_caps -= 50
+    Result Item Player bottle_full += 1
+  Answer 6**** # Пачку сигарет [70 монет]
+    Demand Item Player bottle_caps > 69
+    Result Item Player bottle_caps -= 70
+    Result Item Player cigarettes += 1
+  Answer 3 # Пока ничего.
+  Answer 3* # У меня нет денег.@@Денег не хватает.
+    Demand Item Player bottle_caps < 4
+
+Speech 7 # Есть. 50 баксов за дозу... Только не болтай об ...
+  Answer 3 # Отлично, дай мне дозу!
+    Demand Property Player Intellect > 3
+    Demand Item Player bottle_caps > 49
+    Result Item Player jet += 1
+    Result Item Player bottle_caps -= 50
+  Answer 3* # Давай пяток.
+    Demand Property Player Intellect > 3
+    Demand Item Player bottle_caps > 249
+    Result Item Player jet += 5
+    Result Item Player bottle_caps -= 250
+  Answer Exit # Подожди, сейчас за деньгами сбегаю.
+    Demand Property Player Intellect > 3
+    Demand Item Player bottle_caps < 50
+  Answer 3** # Пока не нужно, спасибо.
+    Demand Property Player Intellect > 3
+  Answer 3*** # Моя брать!
+    Demand Property Player Intellect < 4
+    Demand Item Player bottle_caps > 49
+    Result Item Player bottle_caps -= 50
+    Result Item Player jet += 1
+  Answer 3**** # Моя брать многа сразу!
+    Demand Property Player Intellect < 4
+    Demand Item Player bottle_caps > 249
+    Result Item Player bottle_caps -= 250
+    Result Item Player jet += 5
+  Answer 3***** # Умх-х... Потома!
+    Demand Property Player Intellect < 4
+
+Speech 20 # Хочешь поработать? Отлично! Помощь как раз не п...
+  Answer 21 # [Далее]
+
+Speech 21 # Рабов в лагере не хватает. А от бандюков помощи...
+  Answer 22 # Хорошо, я принесу тебе дрова.@@Ладно, дрова так...
+    Demand Property Player Intellect > 4
+    Result Property Player QuestNewbieHilarioFirewood = 1
+  Answer 3 # Нет, такая работа не по мне.@@Ну, уж нет. Сам т...
+    Demand Property Player Intellect > 4
+  Answer 25 # Да у меня как раз есть с собой. Хватит?
+    Demand Property Player Intellect > 4
+    Demand Item Player firewood > 4
+  Answer 22* # Угу! Угу!!!@@Моя согласнай!@@Моя быстро дрова п...
+    Demand Property Player Intellect < 5
+    Result Property Player QuestNewbieHilarioFirewood = 1
+  Answer 3* # Моя не хотеть дрова носить!@@Моя не дровосек! М...
+    Demand Property Player Intellect < 5
+  Answer 25* # Моя есть дрова! Твоя платить деньга?!
+    Demand Property Player Intellect < 5
+    Demand Item Player firewood > 4
+  Answer 24 # Моя есть дрова! Твоя платить деньга?!
+    Demand Item Player firewood > 0
+    Demand Property Player Intellect < 5
+    Demand Item Player firewood < 5
+  Answer 24* # Да у меня как раз есть с собой. Хватит?
+    Demand Item Player firewood > 0
+    Demand Property Player Intellect > 4
+    Demand Item Player firewood < 5
+
+Speech 22 # Да пошустрее, @sex@|парень|детка|! У меня дров ...
+  Answer 3 # Ещё кое-что...
+    Demand Property Player Intellect > 4
+  Answer Exit # Уже бегу, скоро всё будет.
+    Demand Property Player Intellect > 4
+  Answer 23 # Дай топор, всё быстрее дров достану.
+    Demand Property Player Intellect > 4
+    Demand Property Player SkillSpeech < 20
+  Answer 30 # Дай топор, всё быстрее дров достану.
+    Demand Property Player Intellect > 4
+    Demand Property Player SkillSpeech > 19
+    Result Property Player Experience += 100
+    Result Item Player axe += 1
+  Answer 3* # Моя ишо хотеть...
+    Demand Property Player Intellect < 5
+  Answer Exit* # Угу, угу!.. Дров!.. Бечь!.. [Убегаете]
+    Demand Property Player Intellect < 5
+  Answer 23* # Твоя давать топор?
+    Demand Property Player Intellect < 5
+
+Speech 23 # Ишь разогнался. Топор ему... Я тебе топор дам и...
+  Answer Exit # Ну, ладно, сам всё сделаю...
+    Demand Property Player Intellect > 4
+  Answer Exit* # Угр-р-р!!!
+    Demand Property Player Intellect < 5
+
+Speech 24 # Нет, ну это не серьёзно... Что за пара веток? С...
+  Answer Exit # Ну, ладно, несу уже...
+  Answer Exit* # Ы-ку! Ы-ку! Ы-ы-ы!..
+
+Speech 25 # Молодец, @sex@|парень|девица|! Ты просто спас@s...
+  Answer 28 # Вот твои дрова.
+    Demand Property Player Intellect > 4
+    Demand Item Player firewood > 4
+    Result Property Player QuestNewbieHilarioFirewood = 2
+    Result Property Player Experience += 350
+    Result Property Player Karma += 10
+    Result Item Player bottle_caps += 50
+    Result Item Player firewood -= 5
+    Result Property Player QuestNewbieHilarioFwCount += 1
+  Answer 26 # Знаешь, лес рубить - работа не из лёгких. Может...
+    Demand Property Player Intellect > 4
+    Demand Item Player firewood > 4
+    Demand Property Player SkillSpeech > 19
+    Demand Property Player SkillSpeech < 30
+    Result Property Player QuestNewbieHilarioFirewood = 2
+    Result Property Player Experience += 350
+    Result Property Player Karma += 10
+    Result Item Player bottle_caps += 50
+    Result Item Player firewood -= 5
+    Result Property Player QuestNewbieHilarioFwCount += 1
+  Answer 27 # Знаешь, лес рубить - работа не из лёгких. Может...
+    Demand Property Player Intellect > 4
+    Demand Item Player firewood > 4
+    Demand Property Player SkillSpeech > 29
+    Result Property Player QuestNewbieHilarioFirewood = 2
+    Result Property Player Experience += 400
+    Result Property Player Karma += 10
+    Result Item Player firewood -= 5
+    Result Item Player bottle_caps += 75
+    Result Property Player QuestNewbieHilarioFwCount += 1
+  Answer Exit # Лучше-ка, я пойду отсюда...
+    Demand Property Player Intellect > 4
+  Answer 29 # Хиларио, а может я воспользуюсь твоим аппаратом...
+    Demand Property Player Intellect > 4
+    Demand Item Player firewood > 4
+    Demand Property Player SkillSpeech > 19
+    Result Property Player QuestNewbieHilarioFirewood = 3
+    Result Property Player Karma += 10
+    Result Item Player bottle_caps += 75
+    Result Item Player firewood -= 5
+    Result Property Player QuestNewbieHilarioFwCount += 1
+    Result Property Player QuestFixboyBooze = 100
+    Result Script Dialog::r_InfoMessage 1
+    Result Property Player Experience += 700
+  Answer 28* # У-у-у... [Протягиваете дрова, глядя умными глаз...
+    Demand Property Player Intellect < 3
+    Demand Item Player firewood > 4
+    Result Property Player QuestNewbieHilarioFirewood = 2
+    Result Property Player Experience += 350
+    Result Property Player Karma += 10
+    Result Item Player bottle_caps += 50
+    Result Item Player firewood -= 5
+    Result Property Player QuestNewbieHilarioFwCount += 1
+  Answer Exit* # Агр-р-р...
+    Demand Property Player Intellect < 5
+  Answer 28** # Моя хотеть много деньгов... Вота дрова! Давай!
+    Demand Property Player Intellect < 5
+    Demand Item Player firewood > 4
+    Demand Property Player Intellect > 2
+    Result Property Player QuestNewbieHilarioFirewood = 2
+    Result Property Player Experience += 350
+    Result Property Player Karma += 10
+    Result Item Player bottle_caps += 50
+    Result Item Player firewood -= 5
+    Result Property Player QuestNewbieHilarioFwCount += 1
+
+Speech 26 # Ну, нет. Старый Хиларио честно работает. Уговор...
+  Answer 3 # Приятно было с тобой работать, Хиларио. Ещё кое...
+    Demand Property Player Intellect > 4
+  Answer 3* # Ага! Ишо моя хотеть...
+    Demand Property Player Intellect < 5
+  Answer Exit # [Молча уходите]
+
+Speech 27 # Ну, хорошо. Вот тебе 75 $. Ещё раз спасибо.
+  Answer 3 # Приятно было с тобой работать, Хиларио. Ещё кое...
+    Demand Property Player Intellect > 4
+  Answer 3* # Ага! Ишо моя хотеть...
+    Demand Property Player Intellect < 5
+  Answer Exit # [Молча уходите]
+
+Speech 28 # Твои денежки, @sex@|парень|детка|. Старик Хилар...
+  Answer 3 # Приятно было с тобой работать, Хиларио. Ещё кое...
+    Demand Property Player Intellect > 4
+  Answer 3* # Ага! Ишо моя хотеть...
+    Demand Property Player Intellect < 5
+  Answer Exit # [Молча уходите]
+
+Speech 29 # Да без проблем, @sex@|мужик|бэйби|! Для тебя, н...
+
+Speech 11 # Отлично. Давай сюда.@@Хорошо, вот 50 баксов. Ка...
+  Answer 3 # Ещё кое-что, Хиларио...
+    Demand Property Player Intellect > 4
+  Answer Exit # Ну, до встречи, Хиларио.
+    Demand Property Player Intellect > 4
+  Answer 3* # Ишо хочу!..
+    Demand Property Player Intellect < 5
+  Answer Exit* # Моя богатый! Моя богатый!..
+    Demand Property Player Intellect < 5
+
+Speech 12 # Спасибо, но мне больше не нужны дрова.@@Больше ...
+  Answer Exit # Э-эх... Зря я значит старался...@@Как же так?.....
+    Demand Property Player Intellect > 4
+  Answer Exit* # Р-р-р-а!!!@@Ы-ы-ы. Уг!@@Мая злиться!
+    Demand Property Player Intellect < 5
+  Answer Attack # Агрххх!!! Твая плохой! [Атаковать]
+    Demand Property Player Intellect < 4
+
+Speech 30 # И то правда. Вот. Держи. [Протягивает топор]
+  Answer Exit # Жди меня и я вернусь... @@Жди, скоро буду с дро...
+
+Speech 31 # Какую дозу?.. Какой джет?.. Я тебя не знаю, пош...
+
+Speech 32 # А... Это чёртов Чико. Опять, скотина, платить н...
+  Answer 4 # Понятно. Налей-ка мне выпить.
+    Demand Property Player Intellect > 3
+  Answer 33 # Да, редкостная сволочь!
+    Demand Property Player Intellect > 3
+
+Speech 33 # Послушай, может поможешь мне долг вернуть? Забе...
+  Answer 3 # Ну, нет... Я не хочу с ним связываться.
+    Demand Property Player Intellect > 3
+  Answer 3* # Да, запросто. Я с ним поговорю.
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieHilarioChico = 1
+
+Speech 34 # Честно, не ожидал, что у тебя выйдет. Спасибо! ...
+  Answer 3 # Это было не сложно. Этот задира на самом деле т...
+    Demand Property Player Intellect > 3
+
+Speech 35 # Честно, не ожидал, что у тебя выйдет. Вот, твоя...
+  Answer 3 # Это было не сложно. Просто нужно уметь говорить...
+    Demand Property Player Intellect > 3
+
+Speech 36 # Если честно, я и не ожидал, что у тебя выйдет. ...
+  Answer 3 # Извини что не смог помочь.
+    Demand Property Player Intellect > 3
+
+Speech 8 # О, это Бендер, он еще с войны сохранился. Похож...
+  Answer 4 # Спасибо, буду иметь в виду.
+  Answer 4* # Ну чтож, давай сюда пиво, пойду поить старую же...
+    Demand Item Player bottle_caps > 9
+    Result Item Player bottle_caps -= 10
+    Result Item Player beer += 1
+
+[Text russ]
+{Name}{}{Хиларио}
+{DescAliveShort}{}{Вы видите бармена.}
+{DescAliveFull}{}{Вы видите Хиларио, местного бармена.}
+{DescKnockoutShort}{}{Вы видите бармена, он валяется без чувств.}
+{DescKnockoutFull}{}{Вы видите Хиларио, местного бармена, лежащего на полу.}
+{DescDeadShort}{}{Вы видите мёртвого бармена.}
+{DescDeadFull}{}{Вы видите Хиларио, местного бармена. Он мёртв.}
+{DescCriticalDeadShort}{}{Вы видите мёртвого бармена}
+{DescCriticalDeadFull}{}{Вы видите Хиларио. Бармен был жестоко убит негодяями.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 3}{}{Бармен знает игрока}
+{Speech 1 Answer 2}{}{Бармен не знает игрока}
+{Speech 2}{}{Приветствую! Меня зовут Хиларио.@@Добро пожаловать, незнаком@sex@|ец|ка|. Зови меня Хиларио.@@Я - Хиларио. Чем могу помочь, незнаком@sex@|ец|ка|?@@Я - Хиларио, местный бармен! Что желаете?}
+{Speech 2 Answer 3}{}{Привет, я - @pname@!@@Я - @pname@!@@Меня зовут @pname@!}
+{Speech 2 Answer 3*}{}{Моя - @pname@!@@Моя называть @pname@!@@ @pname@!!! [Бьёте себя кулаком в грудь]@@ @pname@!!! [Тычете на себя пальцем]}
+{Speech 2 Answer Exit}{}{Я пойду!@@Не сейчас.}
+{Speech 2 Answer Exit*}{}{Моя занятой!@@Моя спешить.}
+{Speech 3}{}{Чем тебе может помочь старик Хиларио, @pname@?@@Чего тебе, @pname@.@@Чем могу помочь, @pname@?@@Что желаешь?}
+{Speech 3 Answer 4}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.}
+{Speech 3 Answer 5}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.}
+{Speech 3 Answer 6}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.}
+{Speech 3 Answer 4*}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..}
+{Speech 3 Answer 5*}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..}
+{Speech 3 Answer 6*}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..}
+{Speech 3 Answer Exit}{}{Я пойду!@@Не сейчас.}
+{Speech 3 Answer Exit*}{}{Моя занятой!@@Моя спешить.@@Фр-р-р!..}
+{Speech 3 Answer 20}{}{Я ищу подработку. Есть что на примете?@@Работёнки не найдётся? Деньги нужны...@@Деньжат бы мне. Помощь не требуется?}
+{Speech 3 Answer 7}{}{[Украдкой оглядываетесь и шепчите] Слушай, Хиларио, не найдется ли джета?..@@[Украдкой оглядываетесь и шепчите] Не найдется ли джета? Очень надо.}
+{Speech 3 Answer 7*}{}{Моя надо улетать! Давай джета!@@Моей надо джета.@@Твоя иметь джет?}
+{Speech 3 Answer 20*}{}{Моя хотеть работать?@@Моя помогоать. Твоя платить.@@Моя нужно деньгов!}
+{Speech 3 Answer 25}{}{Я дрова принёс.@@Принёс я тебе дров, Хиларио.@@Вот твои дрова Хиларио, выкладывай денежки.}
+{Speech 3 Answer 25*}{}{Моя дрова приносить.@@Вота!!! [Протягиваете дрова бармену]@@Абубр-р-р!!! [Протягиваете дрова бармену]}
+{Speech 3 Answer 3}{}{Знаешь, Хиларио, я передумал таскать дрова тебе.@@Я не буду добывать дрова для твоего самогонного аппарата.}
+{Speech 3 Answer 3*}{}{Моя совсем не хотеть добывать дрова.@@Моя ни искать дрова.}
+{Speech 3 Answer 11}{}{Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хиларио.@@Возьмешь ещё несколько поленьев?}
+{Speech 3 Answer 12}{}{Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хиларио.@@Возьмешь ещё несколько поленьев?}
+{Speech 3 Answer 11*}{}{Дрова!.. [Протягиваете поленья]@@Моя ещё дров приносить! [Протягиваете поленья]}
+{Speech 3 Answer 12*}{}{Дрова!.. [Протягиваете полено]@@Моя ещё дров приносить! [Протягиваете полено]}
+{Speech 3 Answer Barter}{}{Покажи что у тебя есть. [Бартер]@@Я хотел@sex@||а| бы купить кое-что. [Бартер]}
+{Speech 3 Answer Barter*}{}{Мая торговать. [Бартер]@@Меняться. Меняться. Угр-кх-х... [Бартер]}
+{Speech 3 Answer 7**}{}{Хиларио, мне дозу нужно. Не себе. Тут двое... Плохо им, короче.}
+{Speech 3 Answer 31}{}{Хиларио, мне дозу нужно. Не себе. Тут двое... Плохо им, короче.}
+{Speech 3 Answer 7***}{}{Для моя джета! Твоя иметь джет?}
+{Speech 3 Answer 31*}{}{Для моя джета! Твоя иметь джет?}
+{Speech 3 Answer 32}{}{Что за буйный тип там за столиком?}
+{Speech 3 Answer 34}{}{Я успокоил Чико. И на него управа нашлась. Сейчас он принесёт деньги.}
+{Speech 3 Answer 35}{}{Я поговорил с Чико, он отдал деньги.}
+{Speech 3 Answer 36}{}{Я поговорил с Чико... Ты знаешь, у меня ничего не вышло. Он не согласился вернуть долг.}
+{Speech 3 Answer 8}{}{Старик, а что за буйный робот валяется у забора?}
+{Speech 3 Answer 29}{}{Хиларио, а может я воспользуюсь твоим аппаратом, чтобы выгнать несколько бутылочек для себя? Ты как, не против?}
+{Speech 4}{}{Выбирай.@@Что тебе налить?@@Лучшие напитки для лучших людей.@@Пива? Почти не разбавленное...@@Самогончику? Собственного изготовления, забористый...}
+{Speech 4 Answer 4}{}{Самогон [15 монет]}
+{Speech 4 Answer 4*}{}{Пиво [10 монет]}
+{Speech 4 Answer 4**}{}{Фрукт [12 монет]}
+{Speech 4 Answer 4***}{}{Бутылку воды [100 монет]}
+{Speech 4 Answer 4****}{}{Пачку сигарет [120 монет]}
+{Speech 4 Answer 3}{}{Пока ничего.}
+{Speech 4 Answer 3*}{}{У меня нет денег.@@Денег не хватает.}
+{Speech 5}{}{Выбирай. Для тебя со скидкой.@@Что тебе налить? Для тебя со скидкой.@@Лучшие напитки для лучших людей. Для тебя со скидкой.@@Пива? Почти не разбавленное... Для тебя со скидкой.@@Самогончику? Собственного изготовления, забористый... Для тебя со скидкой.}
+{Speech 5 Answer 5}{}{Самогон [10 монет]}
+{Speech 5 Answer 5*}{}{Пиво [6 монет]}
+{Speech 5 Answer 5**}{}{Фрукт [8 монет]}
+{Speech 5 Answer 5***}{}{Бутылку воды [70 монет]}
+{Speech 5 Answer 5****}{}{Пачку сигарет [95 монет]}
+{Speech 5 Answer 3}{}{Пока ничего.}
+{Speech 5 Answer 3*}{}{У меня нет денег.@@Денег не хватает.}
+{Speech 6}{}{Выбирай. Тебе по лучшей цене.@@Что тебе налить? Тебе по лучшей цене.@@Лучшие напитки для лучших людей. Тебе по лучшей цене.@@Пива? Почти не разбавленное... Тебе по лучшей цене.@@Самогончику? Собственного изготовления, забористый... Тебе по лучшей цене.}
+{Speech 6 Answer 6}{}{Самогон [8 монет]}
+{Speech 6 Answer 6*}{}{Пиво [4 монет]}
+{Speech 6 Answer 6**}{}{Фрукт [6 монет]}
+{Speech 6 Answer 6***}{}{Бутылку воды [50 монет]}
+{Speech 6 Answer 6****}{}{Пачку сигарет [70 монет]}
+{Speech 6 Answer 3}{}{Пока ничего.}
+{Speech 6 Answer 3*}{}{У меня нет денег.@@Денег не хватает.}
+{Speech 7}{}{Есть. 50 баксов за дозу... Только не болтай об этом. Ничего такого... Просто рабовладельцы не слишком жалуют нариков. Если узнают, что я барыжу, у меня будут проблемы.}
+{Speech 7 Answer 3}{}{Отлично, дай мне дозу!}
+{Speech 7 Answer 3*}{}{Давай пяток.}
+{Speech 7 Answer Exit}{}{Подожди, сейчас за деньгами сбегаю.}
+{Speech 7 Answer 3**}{}{Пока не нужно, спасибо.}
+{Speech 7 Answer 3***}{}{Моя брать!}
+{Speech 7 Answer 3****}{}{Моя брать многа сразу!}
+{Speech 7 Answer 3*****}{}{Умх-х... Потома!}
+{Speech 20}{}{Хочешь поработать? Отлично! Помощь как раз не помешает. Мне дрова нужны для моего самогонного аппарата. Рабов свободных не найдешь.}
+{Speech 20 Answer 21}{}{[Далее]}
+{Speech 21}{}{Рабов в лагере не хватает. А от бандюков помощи подавно не дождёшься. Они, кроме оружия, сроду в руках ничего не держали... Заплачу 50 $ за пять вязанок.}
+{Speech 21 Answer 22}{}{Хорошо, я принесу тебе дрова.@@Ладно, дрова так дрова.}
+{Speech 21 Answer 3}{}{Нет, такая работа не по мне.@@Ну, уж нет. Сам топором маши.@@Какие к чёрту дрова? Сам занимайся этой ерундой!}
+{Speech 21 Answer 25}{}{Да у меня как раз есть с собой. Хватит?}
+{Speech 21 Answer 22*}{}{Угу! Угу!!!@@Моя согласнай!@@Моя быстро дрова приносить!}
+{Speech 21 Answer 3*}{}{Моя не хотеть дрова носить!@@Моя не дровосек! Моя воин!}
+{Speech 21 Answer 25*}{}{Моя есть дрова! Твоя платить деньга?!}
+{Speech 21 Answer 24}{}{Моя есть дрова! Твоя платить деньга?!}
+{Speech 21 Answer 24*}{}{Да у меня как раз есть с собой. Хватит?}
+{Speech 22}{}{Да пошустрее, @sex@|парень|детка|! У меня дров почти не осталось, а самогон прекращать гнать нельзя... Меня ж бандиты с говном сьедят.}
+{Speech 22 Answer 3}{}{Ещё кое-что...}
+{Speech 22 Answer Exit}{}{Уже бегу, скоро всё будет. }
+{Speech 22 Answer 23}{}{Дай топор, всё быстрее дров достану.}
+{Speech 22 Answer 30}{}{Дай топор, всё быстрее дров достану.}
+{Speech 22 Answer 3*}{}{Моя ишо хотеть...}
+{Speech 22 Answer Exit*}{}{Угу, угу!.. Дров!.. Бечь!.. [Убегаете]}
+{Speech 22 Answer 23*}{}{Твоя давать топор?}
+{Speech 23}{}{Ишь разогнался. Топор ему... Я тебе топор дам и ищи ветра в поле. Ну, уж нет. Инструмент сам доставай.}
+{Speech 23 Answer Exit}{}{Ну, ладно, сам всё сделаю... }
+{Speech 23 Answer Exit*}{}{Угр-р-р!!! }
+{Speech 24}{}{Нет, ну это не серьёзно... Что за пара веток? Собери поболее, тогда и приходи.}
+{Speech 24 Answer Exit}{}{Ну, ладно, несу уже... }
+{Speech 24 Answer Exit*}{}{Ы-ку! Ы-ку! Ы-ы-ы!.. }
+{Speech 25}{}{Молодец, @sex@|парень|девица|! Ты просто спас@sex@||ла| мой бизнес. Вот, как договаривались, полтинник.}
+{Speech 25 Answer 28}{}{Вот твои дрова.}
+{Speech 25 Answer 26}{}{Знаешь, лес рубить - работа не из лёгких. Может накинешь несколько монет сверху?}
+{Speech 25 Answer 27}{}{Знаешь, лес рубить - работа не из лёгких. Может накинешь несколько монет сверху?}
+{Speech 25 Answer Exit}{}{Лучше-ка, я пойду отсюда... }
+{Speech 25 Answer 29}{}{Хиларио, а может я воспользуюсь твоим аппаратом, чтобы выгнать несколько бутылочек для себя? Ты как, не против?}
+{Speech 25 Answer 28*}{}{У-у-у... [Протягиваете дрова, глядя умными глазами - как-будто всё понимаете]}
+{Speech 25 Answer Exit*}{}{Агр-р-р... }
+{Speech 25 Answer 28**}{}{Моя хотеть много деньгов... Вота дрова! Давай!}
+{Speech 26}{}{Ну, нет. Старый Хиларио честно работает. Уговор есть уговор. Вот полтинник, как договаривались.}
+{Speech 26 Answer 3}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...}
+{Speech 26 Answer 3*}{}{Ага! Ишо моя хотеть...}
+{Speech 26 Answer Exit}{}{[Молча уходите]}
+{Speech 27}{}{Ну, хорошо. Вот тебе 75 $. Ещё раз спасибо.}
+{Speech 27 Answer 3}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...}
+{Speech 27 Answer 3*}{}{Ага! Ишо моя хотеть...}
+{Speech 27 Answer Exit}{}{[Молча уходите]}
+{Speech 28}{}{Твои денежки, @sex@|парень|детка|. Старик Хиларио не обманет.}
+{Speech 28 Answer 3}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...}
+{Speech 28 Answer 3*}{}{Ага! Ишо моя хотеть...}
+{Speech 28 Answer Exit}{}{[Молча уходите]}
+{Speech 29}{}{Да без проблем, @sex@|мужик|бэйби|! Для тебя, ничего не жалко. Давай-ка я тебе покажу, как сделать прекрасного самогона.}
+{Speech 11}{}{Отлично. Давай сюда.@@Хорошо, вот 50 баксов. Как договаривались.}
+{Speech 11 Answer 3}{}{Ещё кое-что, Хиларио...}
+{Speech 11 Answer Exit}{}{Ну, до встречи, Хиларио. }
+{Speech 11 Answer 3*}{}{Ишо хочу!..}
+{Speech 11 Answer Exit*}{}{Моя богатый! Моя богатый!.. }
+{Speech 12}{}{Спасибо, но мне больше не нужны дрова.@@Больше не нужно, у меня уже есть запас.@@Да, мне-то больше и не нужно. Уборка урожая закончилась, мне теперь рабы достаточно дров рубят.}
+{Speech 12 Answer Exit}{}{Э-эх... Зря я значит старался...@@Как же так?..@@Эх, Хиларио!..}
+{Speech 12 Answer Exit*}{}{Р-р-р-а!!!@@Ы-ы-ы. Уг!@@Мая злиться!}
+{Speech 12 Answer Attack}{}{Агрххх!!! Твая плохой! [Атаковать]}
+{Speech 30}{}{И то правда. Вот. Держи. [Протягивает топор]}
+{Speech 30 Answer Exit}{}{Жди меня и я вернусь... @@Жди, скоро буду с дровами.  }
+{Speech 31}{}{Какую дозу?.. Какой джет?.. Я тебя не знаю, пошёл вон!}
+{Speech 32}{}{А... Это чёртов Чико. Опять, скотина, платить не хочет. Он мне уже две сотни должен...}
+{Speech 32 Answer 4}{}{Понятно. Налей-ка мне выпить.}
+{Speech 32 Answer 33}{}{Да, редкостная сволочь!}
+{Speech 33}{}{Послушай, может поможешь мне долг вернуть? Заберёшь у него деньги - одну сотню мне, а сотня твоя.}
+{Speech 33 Answer 3}{}{Ну, нет... Я не хочу с ним связываться.}
+{Speech 33 Answer 3*}{}{Да, запросто. Я с ним поговорю.}
+{Speech 34}{}{Честно, не ожидал, что у тебя выйдет. Спасибо! Вот, угощайся. За счёт заведения.}
+{Speech 34 Answer 3}{}{Это было не сложно. Этот задира на самом деле труслив, как кролик.}
+{Speech 35}{}{Честно, не ожидал, что у тебя выйдет. Вот, твоя сотня. Спасибо!}
+{Speech 35 Answer 3}{}{Это было не сложно. Просто нужно уметь говорить с людьми.}
+{Speech 36}{}{Если честно, я и не ожидал, что у тебя выйдет. Ладно, я попрошу Криса разобраться с ним.}
+{Speech 36 Answer 3}{}{Извини что не смог помочь.}
+{Speech 8}{}{О, это Бендер, он еще с войны сохранился. Похоже, он не в курсе, что война закончилась и до сих пор жаждет всех убить. Но его боевые системы давно демонтировали, так что он безопасен. Попробуй угостить его пивком, он это любит.}
+{Speech 8 Answer 4}{}{Спасибо, буду иметь в виду.}
+{Speech 8 Answer 4*}{}{Ну чтож, давай сюда пиво, пойду поить старую жестянку!}
+{100000001}{}{Хиларио рассказывает вам, что для получения самогона нужно взять пару мутафруктов, по возможности переспелых или подгнивших, чтобы лучше бродили, и воды литра три, уложить в топку поленьев, да запалить..}
+
+[Text engl]
+{Name}{}{Hilario}
+{DescAliveShort}{}{You see a bartender.}
+{DescAliveFull}{}{You see Hilario, the local bartender.}
+{DescKnockoutShort}{}{You see a bartender.}
+{DescKnockoutFull}{}{You see Hilario, the local bartender.}
+{DescDeadShort}{}{You see a dead bartender.}
+{DescDeadFull}{}{You see Hilario. He's dead.}
+{DescCriticalDeadShort}{}{You see a dead bartender.}
+{DescCriticalDeadFull}{}{You see Hilario. He was killed.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 3}{}{Бармен знает игрока}
+{Speech 1 Answer 2}{}{Бармен не знает игрока}
+{Speech 2}{}{Hello! My name's Hilario.@@Welcome, stranger. Call me Hilario.@@I'm Hilario. How can I serve you, stranger?@@I'm Hilario, local bartender! How may I help you?}
+{Speech 2 Answer 3}{}{Hi, I'm @pname@!@@I'm @pname@!@@My name's @pname@!}
+{Speech 2 Answer 3*}{}{Me - @pname@!@@Me call @pname@!@@[Strike your fist against you chest twice] @pname@!!!@@ @pname@!!! [Point yours finger at yourself]}
+{Speech 2 Answer Exit}{}{Me!@@No now.}
+{Speech 2 Answer Exit*}{}{Me busy!@@Me hurrieh.}
+{Speech 3}{}{How can an old man Hilario help you, @pname@?@@What do you need, @pname@?@@How can I help you, @pname@?@@At your service.}
+{Speech 3 Answer 4}{}{I would like a drink...@@What do you have?@@Pour me a glass...}
+{Speech 3 Answer 5}{}{I would like a drink...@@What do you have?@@Pour me a glass...}
+{Speech 3 Answer 6}{}{I would like a drink...@@What do you have?@@Pour me a glass...}
+{Speech 3 Answer 4*}{}{Drin'!@@Me wann drin'!@@Me wann firewater!}
+{Speech 3 Answer 5*}{}{Drin'!@@Me wann drin'!@@Me wann firewater!}
+{Speech 3 Answer 6*}{}{Drin'!@@Me wann drin'!@@Me wann firewater!}
+{Speech 3 Answer Exit}{}{I'm leaving!@@Not now.}
+{Speech 3 Answer Exit*}{}{Me busy!@@Me hurrieh.@@Hur-r-r!}
+{Speech 3 Answer 20}{}{I'm looking for some work. Do you have any?@@Have you got any work? I need some money...@@I wouldn't mind making some money. Do you need any help?}
+{Speech 3 Answer 7}{}{[You glance around furtively and whisper] Look, Hilario, got any jet?}
+{Speech 3 Answer 7*}{}{Me wann fly! Give jeht!@@Me need jeht.@@Haben sie jeht?}
+{Speech 3 Answer 20*}{}{Me wann work?@@Me help. You pay.@@Me need money!}
+{Speech 3 Answer 25}{}{I've got the firewood.@@Firewood is here, Hilario.@@Here's your firewood Hilario, lay out the money.}
+{Speech 3 Answer 25*}{}{Me bring wood.@@Hera!!! [Offer the firewood to bartender]@@Abubr-r-r!!! [Offer the firewood to barman]}
+{Speech 3 Answer 3}{}{Hilario, I've changed my mind concerning my work.@@I won't bring you firewood.}
+{Speech 3 Answer 3*}{}{Me not not wann brin' wood.@@Me not finda wood.}
+{Speech 3 Answer 11}{}{Here, some more firewood for you.@@I've got some more wood, Hilario.@@Will you take some more firewood, Hilario?}
+{Speech 3 Answer 12}{}{Here, some more firewood for you.@@I've got some more wood, Hilario.@@Will you take some more firewood, Hilario?}
+{Speech 3 Answer 11*}{}{Wood!.. [Offer the firewood]@@Me more wood brin'! [Offer the firewood]}
+{Speech 3 Answer 12*}{}{Wood!.. [Offer the firewood]@@Me more wood brin'! [Offer the firewood]}
+{Speech 3 Answer Barter}{}{Show me what you have. [Barter]@@I'd like to buy something. [Barter]}
+{Speech 3 Answer Barter*}{}{Me bartah. [Barter]@@Bartah. Bartah. Uhr-kh-r... [Barter]}
+{Speech 3 Answer 7**}{}{Hilario, I need a dose. Not for me. There's a couple of... sick guys.}
+{Speech 3 Answer 31}{}{Hilario, I need a dose. Not for me. There's a couple of... sick guys.}
+{Speech 3 Answer 7***}{}{Jet for meh! Haben sie!?}
+{Speech 3 Answer 31*}{}{Jet for meh! Haben sie!?}
+{Speech 3 Answer 32}{}{Who's that violent guy at the next table?}
+{Speech 3 Answer 34}{}{I've calmed Chico down. He's about to bring you your money.}
+{Speech 3 Answer 35}{}{I had a talk with Chico, he returned the money.}
+{Speech 3 Answer 36}{}{I had a talk with Chico... You see, I failed. He didn't return the money.}
+{Speech 3 Answer 8}{}{Hey, old man, what's that raving robot lying near the fence?}
+{Speech 3 Answer 29}{}{Hilario, may I use your still to make a couple of bottles for myself? Do you mind?}
+{Speech 4}{}{Make your choice.@@What'd you like to drink?@@The best drinks for the best people.@@Beer? Almost undiluted...@@Booze? Home-made, strong...}
+{Speech 4 Answer 4}{}{Booze. [$15]}
+{Speech 4 Answer 4*}{}{Beer. [$10]}
+{Speech 4 Answer 4**}{}{Fruit. [$12]}
+{Speech 4 Answer 4***}{}{Bottle of water. [$100]}
+{Speech 4 Answer 4****}{}{Cigarettes. [$120]}
+{Speech 4 Answer 3}{}{Never mind.}
+{Speech 4 Answer 3*}{}{I have no money.@@No money.}
+{Speech 5}{}{Make your choice. A discount for ya.@@What'd you like to drink? A discount for ya.@@The best drinks for the best people. A discount for ya.@@Beer? Almost undiluted... A discount for ya.@@Booze? Home-made, strong... A discount for ya.}
+{Speech 5 Answer 5}{}{Booze. [$10]}
+{Speech 5 Answer 5*}{}{Beer. [$6]}
+{Speech 5 Answer 5**}{}{Fruit. [$8]}
+{Speech 5 Answer 5***}{}{A bottle of water. [$70]}
+{Speech 5 Answer 5****}{}{A pzck of cigarettes. [$95]}
+{Speech 5 Answer 3}{}{Never mind.}
+{Speech 5 Answer 3*}{}{I have no money.@@No money.}
+{Speech 6}{}{Make your choice. A discount for ya.@@What'd you like to drink? A discount for ya.@@The best drinks for the best people. A discount for ya.@@Beer? Almost undiluted... A discount for ya.@@Booze? Home-made, strong... A discount for ya.}
+{Speech 6 Answer 6}{}{Booze. [$8]}
+{Speech 6 Answer 6*}{}{Beer. [$4]}
+{Speech 6 Answer 6**}{}{Fruit. [$6]}
+{Speech 6 Answer 6***}{}{Bottle of water. [$50]}
+{Speech 6 Answer 6****}{}{Cigarettes. [$70]}
+{Speech 6 Answer 3}{}{Never mind.}
+{Speech 6 Answer 3*}{}{I have no money.@@No money.}
+{Speech 7}{}{I have some. $50 for a dose... But don't blabber about this. Not a real problem... But jet junkies are not treated very well here.}
+{Speech 7 Answer 3}{}{Cool, give me a dose!}
+{Speech 7 Answer 3*}{}{I want five.}
+{Speech 7 Answer Exit}{}{Wait a moment, I need to find some money.}
+{Speech 7 Answer 3**}{}{Thanks, I'll come for it later.}
+{Speech 7 Answer 3***}{}{Me take!}
+{Speech 7 Answer 3****}{}{Me wann many take!}
+{Speech 7 Answer 3*****}{}{Umh-h! Lateh}
+{Speech 20}{}{Wanna work? Fine! I need some help. Can't find any free hands, and my still is standing idle without firewood.}
+{Speech 20 Answer 21}{}{[-more-]}
+{Speech 21}{}{There's a lack of slaves here. And the slavers won't do any physical work. I pay $50 for five bundles of wood.}
+{Speech 21 Answer 22}{}{Fine, I'll get firewood for you.@@Okay, firewood will be here.}
+{Speech 21 Answer 3}{}{No, such work goes against my philosophy.@@Huh, no. Wave the axe yourself.@@What fucking firewood? Do this bullshit yourself!}
+{Speech 21 Answer 25}{}{I've got some bundles with me. Is it enough?}
+{Speech 21 Answer 22*}{}{Uhu! Uhu!!!@@Me agreea!@@Me fast wood get!}
+{Speech 21 Answer 3*}{}{Me not wann wood brin'!@@Me not wood axe! Me worriuh!}
+{Speech 21 Answer 25*}{}{Me haben wood! Du pay money?!}
+{Speech 21 Answer 24}{}{Me haben wood! Du pay money?!}
+{Speech 21 Answer 24*}{}{I've got some bundles with me. Is it enough?}
+{Speech 22}{}{And be quick, @sex@|fellow|babe|! I have almost run out of firewood and the booze distilling mustn't halt... Bandits will eat me up!}
+{Speech 22 Answer 3}{}{And something else...}
+{Speech 22 Answer Exit}{}{I'm on my way, you'll get it soon.}
+{Speech 22 Answer 23}{}{Gimme an axe, wood will come much sooner.}
+{Speech 22 Answer 30}{}{Gimme an axe, wood will come much sooner.}
+{Speech 22 Answer 3*}{}{Me wann more...}
+{Speech 22 Answer Exit*}{}{Uh, uhu! Fiwood! Run! [Run away]}
+{Speech 22 Answer 23*}{}{Your give axe?}
+{Speech 23}{}{Not so fast. If I give you an axe I'll never see you again. Look for the tools yourself.}
+{Speech 23 Answer Exit}{}{Okay, I'll do it on my own... }
+{Speech 23 Answer Exit*}{}{Uhr-r-r!!! }
+{Speech 24}{}{You're not serious with thses couple of branches, are you? Gather some more and then come back.}
+{Speech 24 Answer Exit}{}{Okay, okay, I'll get more. }
+{Speech 24 Answer Exit*}{}{U-u-ur! Ukhr! Uhr-hr-hur!}
+{Speech 25}{}{Well done, @sex@|dude|chic|! You've just saved my business. Here's $50, as we agreed.}
+{Speech 25 Answer 28}{}{Here's your firewood.}
+{Speech 25 Answer 26}{}{Look, cutting wood is not an easy job. How about a few bucks more?}
+{Speech 25 Answer 27}{}{Look, cutting wood is not an easy job. How about a few bucks more?}
+{Speech 25 Answer Exit}{}{I'd better leave…}
+{Speech 25 Answer 29}{}{Hilario, may I use your still to make a couple of bottles for myself? Do you mind?}
+{Speech 25 Answer 28*}{}{U-u-uh... [Offer the firewood pretending you understand everything]}
+{Speech 25 Answer Exit*}{}{Ahgr-r-r...}
+{Speech 25 Answer 28**}{}{Me wann many more moneys... Hera wooda! Geben!}
+{Speech 26}{}{No, no. Old Hilario deals fairly. A bargain is a bargain. $50, as we agreed.}
+{Speech 26 Answer 3}{}{It was nice to deal with you, Hilario. And another thing...}
+{Speech 26 Answer 3*}{}{Aha! Me wann more...}
+{Speech 26 Answer Exit}{}{[Leave silently]}
+{Speech 27}{}{Fine. Here's $75. Thank you.}
+{Speech 27 Answer 3}{}{It was nice to deal with you, Hilario. And another thing...}
+{Speech 27 Answer 3*}{}{Aha! Me wann more...}
+{Speech 27 Answer Exit}{}{[Leave silently]}
+{Speech 28}{}{Here's your money, @sex@|pal|babe|... Old Hilario never lies...}
+{Speech 28 Answer 3}{}{It was nice to deal with you, Hilario. And another thing...}
+{Speech 28 Answer 3*}{}{Aha! Me wann more...}
+{Speech 28 Answer Exit}{}{[Leave silently]}
+{Speech 29}{}{No problems, @sex@|pal|babe|! There's nothing I wouldn't part with to please you... Let me show you how to make a finest booze!}
+{Speech 11}{}{Fine. Give it to me.@@Fine, here's $50. As we agreed.}
+{Speech 11 Answer 3}{}{One more hing, Hilario...}
+{Speech 11 Answer Exit}{}{See ya soon, Hilario. }
+{Speech 11 Answer 3*}{}{Wann more!}
+{Speech 11 Answer Exit*}{}{Me many moneys! Many moneys! }
+{Speech 12}{}{Thanks, but I don't need more firewood.@@I don't need more, I have enough in stock.@@Oh, I don't need any more. harvesting is over and now slaves supply me regularly.}
+{Speech 12 Answer Exit}{}{E-eh... It was no use trying...@@How is that?@@Eh, Hilario!}
+{Speech 12 Answer Exit*}{}{R-rod-dah!!!@@U-u-uh. Uhuh!@@Me angrier!}
+{Speech 12 Answer Attack}{}{Argh!!! You bad! [Attack]}
+{Speech 30}{}{That's true. Here, take. [Offers you an axe]}
+{Speech 30 Answer Exit}{}{Wait for me and I'll come... @@Wait for me, I'll come soon with the firewood.}
+{Speech 31}{}{What dose? What jet? I don't know you, get out!}
+{Speech 32}{}{Ah... That's Chico. That brute doesn't want to pay again. He owes me $200 already...}
+{Speech 32 Answer 4}{}{I see. Pour me a drink.}
+{Speech 32 Answer 33}{}{What a bastard!}
+{Speech 33}{}{Look, could you help me to return the debt? If you get the money from him, half is yours.}
+{Speech 33 Answer 3}{}{Oh no... I don't want to get involved with him.}
+{Speech 33 Answer 3*}{}{With no trouble at all. I'll have a talk with him.}
+{Speech 34}{}{Frankly speaking, I didn't expect your success. Thanks! Please, help yourself, it's on the house.}
+{Speech 34 Answer 3}{}{It wasn't hard. That bully is cowardly as a rabbit.}
+{Speech 35}{}{Frankly speaking, I didn't expect your success. Here's $100. Thanks!}
+{Speech 35 Answer 3}{}{That wasn't hard. You just need to know how to speak to people.}
+{Speech 36}{}{Frankly speaking, I expected you to fail. Well, I'll ask Chris to settle this.}
+{Speech 36 Answer 3}{}{I'm sorry I couldn't help you.}
+{Speech 8}{}{Oh, that's Bender, he has survived the war. It seems he doesn't know that the war is over and is still in for killing. But his combat systems are disassembled, so he is harmless. Try giving him some beer, he likes drinking.}
+{Speech 8 Answer 4}{}{Thanks, I'll bear it in mind.}
+{Speech 8 Answer 4*}{}{Okay, give me some beer, I'll treat this piece of iron!}
+{100000001}{}{Hillario tells you that if you want to make a booze you should take a couple of mutated fruits, better overriped and slightly rotten ones for the best fermentation and three litres of water, put firewood into the fire chamber and light it up.}
+
+[Text ukra]
+{Name}{}{Хиларио}
+{DescAliveShort}{}{Вы видите бармена.}
+{DescAliveFull}{}{Вы видите Хиларио, местного бармена.}
+{DescKnockoutShort}{}{Вы видите бармена, он валяется без чувств.}
+{DescKnockoutFull}{}{Вы видите Хиларио, местного бармена, лежащего на полу.}
+{DescDeadShort}{}{Вы видите мёртвого бармена.}
+{DescDeadFull}{}{Вы видите Хиларио, местного бармена. Он мёртв.}
+{DescCriticalDeadShort}{}{Вы видите мёртвого бармена}
+{DescCriticalDeadFull}{}{Вы видите Хиларио. Бармен был жестоко убит негодяями.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 3}{}{Бармен знает игрока}
+{Speech 1 Answer 2}{}{Бармен не знает игрока}
+{Speech 2}{}{Приветствую! Меня зовут Хиларио.@@Добро пожаловать, незнаком@sex@|ец|ка|. Зови меня Хиларио.@@Я - Хиларио. Чем могу помочь, незнаком@sex@|ец|ка|?@@Я - Хиларио, местный бармен! Что желаете?}
+{Speech 2 Answer 3}{}{Привет, я - @pname@!@@Я - @pname@!@@Меня зовут @pname@!}
+{Speech 2 Answer 3*}{}{Моя - @pname@!@@Моя называть @pname@!@@ @pname@!!! [Бьёте себя кулаком в грудь]@@ @pname@!!! [Тычете на себя пальцем]}
+{Speech 2 Answer Exit}{}{Я пойду!@@Не сейчас.}
+{Speech 2 Answer Exit*}{}{Моя занятой!@@Моя спешить.}
+{Speech 3}{}{Чем тебе может помочь старик Хиларио, @pname@?@@Чего тебе, @pname@.@@Чем могу помочь, @pname@?@@Что желаешь?}
+{Speech 3 Answer 4}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.}
+{Speech 3 Answer 5}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.}
+{Speech 3 Answer 6}{}{Я бы выпил...@@Что у тебя есть?..@@Налей мне чего-нибудь.}
+{Speech 3 Answer 4*}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..}
+{Speech 3 Answer 5*}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..}
+{Speech 3 Answer 6*}{}{Пить!..@@Моя хотеть пить!..@@Моя хотеть огненная вода!..}
+{Speech 3 Answer Exit}{}{Я пойду!@@Не сейчас.}
+{Speech 3 Answer Exit*}{}{Моя занятой!@@Моя спешить.@@Фр-р-р!..}
+{Speech 3 Answer 20}{}{Я ищу подработку. Есть что на примете?@@Работёнки не найдётся? Деньги нужны...@@Деньжат бы мне. Помощь не требуется?}
+{Speech 3 Answer 7}{}{[Украдкой оглядываетесь и шепчите] Слушай, Хиларио, не найдется ли джета?..@@[Украдкой оглядываетесь и шепчите] Не найдется ли джета? Очень надо.}
+{Speech 3 Answer 7*}{}{Моя надо улетать! Давай джета!@@Моей надо джета.@@Твоя иметь джет?}
+{Speech 3 Answer 20*}{}{Моя хотеть работать?@@Моя помогоать. Твоя платить.@@Моя нужно деньгов!}
+{Speech 3 Answer 25}{}{Я дрова принёс.@@Принёс я тебе дров, Хиларио.@@Вот твои дрова Хиларио, выкладывай денежки.}
+{Speech 3 Answer 25*}{}{Моя дрова приносить.@@Вота!!! [Протягиваете дрова бармену]@@Абубр-р-р!!! [Протягиваете дрова бармену]}
+{Speech 3 Answer 3}{}{Знаешь, Хиларио, я передумал таскать дрова тебе.@@Я не буду добывать дрова для твоего самогонного аппарата.}
+{Speech 3 Answer 3*}{}{Моя совсем не хотеть добывать дрова.@@Моя ни искать дрова.}
+{Speech 3 Answer 11}{}{Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хиларио.@@Возьмешь ещё несколько поленьев?}
+{Speech 3 Answer 12}{}{Вот, ещё дрова для тебя.@@Я принёс ещё дров, Хиларио.@@Возьмешь ещё несколько поленьев?}
+{Speech 3 Answer 11*}{}{Дрова!.. [Протягиваете полено]@@Моя ещё дров приносить! [Протягиваете полено]}
+{Speech 3 Answer 12*}{}{Дрова!.. [Протягиваете полено]@@Моя ещё дров приносить! [Протягиваете полено]}
+{Speech 3 Answer Barter}{}{Покажи что у тебя есть. [Бартер]@@Я хотел@sex@||а| бы купить кое-что. [Бартер]}
+{Speech 3 Answer Barter*}{}{Мая торговать. [Бартер]@@Меняться. Меняться. Угр-кх-х... [Бартер]}
+{Speech 3 Answer 7**}{}{Хиларио, мне дозу нужно. Не себе. Тут двое... Плохо им, короче.}
+{Speech 3 Answer 31}{}{Хиларио, мне дозу нужно. Не себе. Тут двое... Плохо им, короче.}
+{Speech 3 Answer 7***}{}{Для моя джета! Твоя иметь джет?}
+{Speech 3 Answer 31*}{}{Для моя джета! Твоя иметь джет?}
+{Speech 3 Answer 32}{}{Что за буйный тип там за столиком?}
+{Speech 3 Answer 34}{}{Я успокоил Чико. И на него управа нашлась. Сейчас он принесёт деньги.}
+{Speech 3 Answer 35}{}{Я поговорил с Чико, он отдал деньги.}
+{Speech 3 Answer 36}{}{Я поговорил с Чико... Ты знаешь, у меня ничего не вышло. Он не согласился вернуть долг.}
+{Speech 3 Answer 8}{}{Старик, а что за буйный робот валяется у забора?}
+{Speech 3 Answer 29}{}{Answer text}
+{Speech 4}{}{Выбирай.@@Что тебе налить?@@Лучшие напитки для лучших людей.@@Пива? Почти не разбавленное...@@Самогончику? Собственного изготовления, забористый...}
+{Speech 4 Answer 4}{}{Самогон [15 монет]}
+{Speech 4 Answer 4*}{}{Пиво [10 монет]}
+{Speech 4 Answer 4**}{}{Фрукт [12 монет]}
+{Speech 4 Answer 4***}{}{Бутылку воды [100 монет]}
+{Speech 4 Answer 4****}{}{Пачку сигарет [20 монет]}
+{Speech 4 Answer 3}{}{Пока ничего.}
+{Speech 4 Answer 3*}{}{У меня нет денег.@@Денег не хватает.}
+{Speech 5}{}{Выбирай. Для тебя со скидкой.@@Что тебе налить? Для тебя со скидкой.@@Лучшие напитки для лучших людей. Для тебя со скидкой.@@Пива? Почти не разбавленное... Для тебя со скидкой.@@Самогончику? Собственного изготовления, забористый... Для тебя со скидкой.}
+{Speech 5 Answer 5}{}{Самогон [10 монет]}
+{Speech 5 Answer 5*}{}{Пиво [6 монет]}
+{Speech 5 Answer 5**}{}{Фрукт [8 монет]}
+{Speech 5 Answer 5***}{}{Бутылку воды [70 монет]}
+{Speech 5 Answer 5****}{}{Пачку сигарет [15 монет]}
+{Speech 5 Answer 3}{}{Пока ничего.}
+{Speech 5 Answer 3*}{}{У меня нет денег.@@Денег не хватает.}
+{Speech 6}{}{Выбирай. Тебе по лучшей цене.@@Что тебе налить? Тебе по лучшей цене.@@Лучшие напитки для лучших людей. Тебе по лучшей цене.@@Пива? Почти не разбавленное... Тебе по лучшей цене.@@Самогончику? Собственного изготовления, забористый... Тебе по лучшей цене.}
+{Speech 6 Answer 6}{}{Самогон [8 монет]}
+{Speech 6 Answer 6*}{}{Пиво [4 монет]}
+{Speech 6 Answer 6**}{}{Фрукт [6 монет]}
+{Speech 6 Answer 6***}{}{Бутылку воды [50 монет]}
+{Speech 6 Answer 6****}{}{Пачку сигарет [10 монет]}
+{Speech 6 Answer 3}{}{Пока ничего.}
+{Speech 6 Answer 3*}{}{У меня нет денег.@@Денег не хватает.}
+{Speech 7}{}{Есть. 25 монет за дозу... Только не болтай об этом. Ничего такого... Просто рабовладельцы не слишком жалуют нариков. Если узнают, что я барыжу, у меня будут проблемы.}
+{Speech 7 Answer 3}{}{Отлично, дай мне дозу! [25 монет]}
+{Speech 7 Answer 3*}{}{Давай пяток. [100 монет]}
+{Speech 7 Answer Exit}{}{Подожди, сейчас за деньгами сбегаю.}
+{Speech 7 Answer 3**}{}{Пока не нужно, спасибо.}
+{Speech 7 Answer 3***}{}{Моя брать! [25 монет]}
+{Speech 7 Answer 3****}{}{Моя брать многа сразу! [100 монет]}
+{Speech 7 Answer 3*****}{}{Умх-х... Потома!}
+{Speech 20}{}{Хочешь поработать? Отлично! Помощь как раз не помешает. Мне дрова нужны для моего самогонного аппарата. Рабов свободных не найдешь.}
+{Speech 20 Answer 21}{}{[Далее]}
+{Speech 21}{}{Рабов в лагере не хватает. А от бандюков помощи подавно не дождёшься. Они, кроме оружия, сроду в руках ничего не держали... Заплачу 50 $ за пять вязанок.}
+{Speech 21 Answer 22}{}{Хорошо, я принесу тебе дрова.@@Ладно, дрова так дрова.}
+{Speech 21 Answer 3}{}{Нет, такая работа не по мне.@@Ну, уж нет. Сам топором маши.@@Какие к чёрту дрова? Сам занимайся этой ерундой!}
+{Speech 21 Answer 25}{}{Да у меня как раз есть с собой. Хватит?}
+{Speech 21 Answer 22*}{}{Угу! Угу!!!@@Моя согласнай!@@Моя быстро дрова приносить!}
+{Speech 21 Answer 3*}{}{Моя не хотеть дрова носить!@@Моя не дровосек! Моя воин!}
+{Speech 21 Answer 25*}{}{Моя есть дрова! Твоя платить деньга?!}
+{Speech 21 Answer 24}{}{Моя есть дрова! Твоя платить деньга?!}
+{Speech 21 Answer 24*}{}{Да у меня как раз есть с собой. Хватит?}
+{Speech 22}{}{Да пошустрее, @sex@|парень|детка|! У меня дров почти не осталось, а самогон прекращать гнать нельзя... Меня ж бандиты с говном сьедят.}
+{Speech 22 Answer 3}{}{Ещё кое-что...}
+{Speech 22 Answer Exit}{}{Уже бегу, скоро всё будет. }
+{Speech 22 Answer 23}{}{Дай топор, всё быстрее дров достану.}
+{Speech 22 Answer 30}{}{Дай топор, всё быстрее дров достану.}
+{Speech 22 Answer 3*}{}{Моя ишо хотеть...}
+{Speech 22 Answer Exit*}{}{Угу, угу!.. Дров!.. Бечь!.. [Убегаете]}
+{Speech 22 Answer 23*}{}{Твоя давать топор?}
+{Speech 23}{}{Ишь разогнался. Топор ему... Я тебе топор дам и ищи ветра в поле. Ну, уж нет. Инструмент сам доставай.}
+{Speech 23 Answer Exit}{}{Ну, ладно, сам всё сделаю... }
+{Speech 23 Answer Exit*}{}{Угр-р-р!!! }
+{Speech 24}{}{Нет, ну это не серьёзно... Что за пара веток? Собери поболее, тогда и приходи.}
+{Speech 24 Answer Exit}{}{Ну, ладно, несу уже... }
+{Speech 24 Answer Exit*}{}{Ы-ку! Ы-ку! Ы-ы-ы!.. }
+{Speech 25}{}{Молодец, @sex@|парень|девица|! Ты просто спас@sex@||ла| мой бизнес. Вот, как договаривались, полтинник.}
+{Speech 25 Answer 28}{}{Вот твои дрова.}
+{Speech 25 Answer 26}{}{Знаешь, лес рубить - работа не из лёгких. Может накинешь несколько монет сверху?}
+{Speech 25 Answer 27}{}{Знаешь, лес рубить - работа не из лёгких. Может накинешь несколько монет сверху?}
+{Speech 25 Answer Exit}{}{Лучше-ка, я пойду отсюда... }
+{Speech 25 Answer 29}{}{Хиларио, а может я воспользуюсь твоим аппаратом, чтобы выгнать несколько бутылочек для себя? Ты как, не против?}
+{Speech 25 Answer 28*}{}{У-у-у... [Протягиваете дрова, глядя умными глазами - как-будто всё понимаете]}
+{Speech 25 Answer Exit*}{}{Агр-р-р... }
+{Speech 25 Answer 28**}{}{Моя хотеть много деньгов... Вота дрова! Давай!}
+{Speech 26}{}{Ну, нет. Старый Хиларио честно работает. Уговор есть уговор. Вот полтинник, как договаривались.}
+{Speech 26 Answer 3}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...}
+{Speech 26 Answer 3*}{}{Ага! Ишо моя хотеть...}
+{Speech 26 Answer Exit}{}{[Молча уходите]}
+{Speech 27}{}{Ну, хорошо. Вот тебе 75 $. Ещё раз спасибо.}
+{Speech 27 Answer 3}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...}
+{Speech 27 Answer 3*}{}{Ага! Ишо моя хотеть...}
+{Speech 27 Answer Exit}{}{[Молча уходите]}
+{Speech 28}{}{Твои денежки, @sex@|парень|детка|. Старик Хиларио не обманет.}
+{Speech 28 Answer 3}{}{Приятно было с тобой работать, Хиларио. Ещё кое что...}
+{Speech 28 Answer 3*}{}{Ага! Ишо моя хотеть...}
+{Speech 28 Answer Exit}{}{[Молча уходите]}
+{Speech 29}{}{Да без проблем, @sex@|мужик|бэйби|! Для тебя, ничего не жалко.}
+{Speech 11}{}{Отлично. Давай сюда.@@Хорошо, вот 10 монет. Как договаривались.}
+{Speech 11 Answer 3}{}{Ещё кое-что, Хиларио...}
+{Speech 11 Answer Exit}{}{Ну, до встречи, Хиларио. }
+{Speech 11 Answer 3*}{}{Ишо хочу!..}
+{Speech 11 Answer Exit*}{}{Моя богатый! Моя богатый!.. }
+{Speech 12}{}{Спасибо, но мне больше не нужны дрова.@@Больше не нужно, у меня уже есть запас.@@Да, мне-то больше и не нужно. Уборка урожая закончилась, мне теперь рабы достаточно дров рубят.}
+{Speech 12 Answer Exit}{}{Э-эх... Зря я значит старался...@@Как же так?..@@Эх, Хиларио!..}
+{Speech 12 Answer Exit*}{}{Р-р-р-а!!!@@Ы-ы-ы. Уг!@@Мая злиться!}
+{Speech 12 Answer Attack}{}{Агрххх!!! Твая плохой! [Атаковать]}
+{Speech 30}{}{И то правда. Вот. Держи. [Протягивает топор]}
+{Speech 30 Answer Exit}{}{Жди меня и я вернусь... @@Жди, скоро буду с дровами.  }
+{Speech 31}{}{Какую дозу?.. Какой джет?.. Пошёл вон!}
+{Speech 32}{}{А... Это чёртов Чико. Опять, скотина, платить не хочет. Он мне уже две сотни должен...}
+{Speech 32 Answer 4}{}{Понятно. Налей-ка мне выпить.}
+{Speech 32 Answer 33}{}{Да, редкостная сволочь!}
+{Speech 33}{}{Послушай, может поможешь мне долг вернуть? Заберёшь у него деньги - одну сотню мне, а сотня твоя.}
+{Speech 33 Answer 3}{}{Ну, нет... Я не хочу с ним связываться.}
+{Speech 33 Answer 3*}{}{Да, запросто. Я с ним поговорю.}
+{Speech 34}{}{Честно, не ожидал, что у тебя выйдет. Спасибо! Вот, угощайся. За счёт заведения.}
+{Speech 34 Answer 3}{}{Это было не сложно. Этот задира на самом деле труслив, как кролик.}
+{Speech 35}{}{Честно, не ожидал, что у тебя выйдет. Вот, твоя сотня. Спасибо!}
+{Speech 35 Answer 3}{}{Это было не сложно. Просто нужно уметь говорить с людьми.}
+{Speech 36}{}{Если честно, я и не ожидал, что у тебя выйдет. Ладно, я попрошу Криса разобраться с ним.}
+{Speech 36 Answer 3}{}{Извини что не смог помочь.}
+{Speech 8}{}{О, это Бендер, он еще с войны сохранился. Похоже, он не в курсе, что война закончилась и до сих пор жаждет всех убить. Но его боевые системы давно демонтировали, так что он безопасен. Попробуй угостить его пивком, он это любит.}
+{Speech 8 Answer 4}{}{Спасибо, буду иметь в виду.}
+{Speech 8 Answer 4*}{}{Ну чтож, давай сюда пиво, пойду поить старую жестянку!}
+{100000001}{}{Хиларио рассказывает вам, что для получения самогона нужно взять пару мутафруктов, по возможности переспелых или подгнивших, чтобы лучше бродили, и воды литра три, уложить в топку поленьев, да запалить..}

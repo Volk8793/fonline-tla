@@ -1,35 +1,32 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # Answer text
 
-[dialog] 
-& 
-1 1000 None 1 # 
-2 1010 @ 
-2 2000 None 0 & 
+Speech 2 # Отвали.@@Работать негры, негры! Солнце еще высо...
 
-[russ] 
-{100}{}{Охранник} 
-{200}{}{Охранник.} 
-{210}{}{Вооруженный охранник в броне.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{Answer text} 
-{2000}{}{Отвали.@@Работать негры, негры! Солнце еще высоко!@@[Плюет вам в лицо]@@Проходи, не задерживайся.@@Ты чё тут трешься?@@Чё ты тут трешься? Вали давай.@@Чё пялишься? Глаза выдавлю.@@Хочешь ощутить холод стали во рту?@@Я тебе мозги вышибу, попробуешь фокусничать.} 
+[Text russ]
+{Name}{}{Охранник}
+{DescAliveShort}{}{Охранник.}
+{DescAliveFull}{}{Вооруженный охранник в броне.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Отвали.@@Работать негры, негры! Солнце еще высоко!@@[Плюет вам в лицо]@@Проходи, не задерживайся.@@Ты чё тут трешься?@@Чё ты тут трешься? Вали давай.@@Чё пялишься? Глаза выдавлю.@@Хочешь ощутить холод стали во рту?@@Я тебе мозги вышибу, попробуешь фокусничать.}
 
-[engl] 
-{100}{}{Guard} 
-{200}{}{Guard} 
-{210}{}{An armed guard in armor.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{Answer text} 
-{2000}{}{Fuck off.@@Work while the sun is high, shitheads!@@[Spits in your face]@@Move along.@@What's your problem, skunk?@@What the fuck are you looking at?@@Look at me again and I'll play baseball with your eyeballs.@@Want to taste some cold steel?@@I'll blow your brains out if you try anything.} 
+[Text engl]
+{Name}{}{Guard}
+{DescAliveShort}{}{Guard}
+{DescAliveFull}{}{An armed guard in armor.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Fuck off.@@Work while the sun is high, shitheads!@@[Spits in your face]@@Move along.@@What's your problem, skunk?@@What the fuck are you looking at?@@Look at me again and I'll play baseball with your eyeballs.@@Want to taste some cold steel?@@I'll blow your brains out if you try anything.}
 
-[ukra] 
-{100}{}{Охранник} 
-{200}{}{Охранник.} 
-{210}{}{Вооруженный охранник в броне.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{Answer text} 
-{2000}{}{Отвали.@@Работать негры, негры! Солнце еще высоко!@@[Плюет вам в лицо]@@Проходи, не задерживайся.@@Ты чё тут трешься?@@Чё ты тут трешься? Вали давай.@@Чё пялишься? Глаза выдавлю.@@Хочешь ощутить холод стали во рту?@@Я тебе мозги вышибу, попробуешь фокусничать.} 
+[Text ukra]
+{Name}{}{Охранник}
+{DescAliveShort}{}{Охранник.}
+{DescAliveFull}{}{Вооруженный охранник в броне.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Отвали.@@Работать негры, негры! Солнце еще высоко!@@[Плюет вам в лицо]@@Проходи, не задерживайся.@@Ты чё тут трешься?@@Чё ты тут трешься? Вали давай.@@Чё пялишься? Глаза выдавлю.@@Хочешь ощутить холод стали во рту?@@Я тебе мозги вышибу, попробуешь фокусничать.}

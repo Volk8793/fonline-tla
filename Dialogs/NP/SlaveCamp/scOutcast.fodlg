@@ -1,130 +1,171 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl 
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # Answer text
+    Demand Property Player QuestNewbieOutcastWater < 2
+  Answer 13 # Answer text
+    Demand Property Player QuestNewbieOutcastWater == 2
 
-[dialog] 
-& 
-1 1000 None 1 # 
-2 1010 D _param p QuestNewbieOutcastWater < 2 # 
-13 1020 D _param p QuestNewbieOutcastWater = 2 @ 
-2 2000 None 0 # 
-3 2010 D _param p Intellect < 4 D _param p QuestNewbieOutcastWater = 0 # 
-0 2020 D _param p Intellect > 3 # 
-12 2030 D _param p Intellect > 3 D _param p QuestNewbieOutcastWater = 1 D _item p bottle_full > 1 R _param p QuestNewbieOutcastWater = 2 R _param p Experience + 600 R _item p v15_computer_part + 2 R _item p bottle_full - 2 # 
-12 2040 D _param p Intellect < 4 D _item p bottle_full > 1 D _param p QuestNewbieOutcastWater = 1 R _param p QuestNewbieOutcastWater = 2 R _param p Experience + 600 R _item p v15_computer_part + 2 R _item p bottle_full - 2 # 
-0 2050 D _param p Intellect < 4 # 
-4 2060 D _param p Intellect > 3 D _param p QuestNewbieOutcastWater = 0 @ 
-3 3000 None 0 # 
-0 3010 D _item p bottle_empty = 0 D _param p QuestNewbieOutcastWater = 0 R _item p bottle_empty + 2 R _param p QuestNewbieOutcastWater = 1 # 
-0 3020 # 
-0 3030 D _item p bottle_empty > 1 R _param p QuestNewbieOutcastWater = 1 # 
-0 3040 D _param p QuestNewbieOutcastWater = 0 D _item p bottle_empty = 1 R _param p QuestNewbieOutcastWater = 1 R _item p bottle_empty + 1 @ 
-4 4000 None 0 # 
-0 4010 # 
-5 4020 @ 
-5 5000 None 0 # 
-6 5010 # 
-0 5020 @ 
-6 6000 None 0 # 
-7 6010 R _param p QuestNewbieOutcastWater = 1 # 
-0 6020 @ 
-7 7000 None 0 # 
-8 7010 # 
-9 7020 @ 
-8 8000 None 0 @ 
-9 9000 None 0 # 
-0 9010 # 
-10 9020 @ 
-10 10000 None 0 # 
-11 10010 @ 
-11 11000 None 0 @ 
-12 12000 None 0 # 
-0 12010 D _param p Intellect > 3 # 
-0 12020 D _param p Intellect < 4 @ 
-13 13000 None 0 & 
+Speech 2 # [Отшельник ковыряет у себя в носу пальцем. Он о...
+  Answer 3 # Ы-ыы, гы-ыы. [Ваше лицо расплывается в приветли...
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieOutcastWater == 0
+  Answer Exit # Эге, ну и вонища же у тебя тут. [Выход]
+    Demand Property Player Intellect > 3
+  Answer 12 # Эй, а вот и водичка…
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieOutcastWater == 1
+    Demand Item Player bottle_full > 1
+    Result Property Player QuestNewbieOutcastWater = 2
+    Result Property Player Experience += 600
+    Result Item Player v15_computer_part += 2
+    Result Item Player bottle_full -= 2
+  Answer 12* # Прынес…[Демонстрируете бутыль с водой]
+    Demand Property Player Intellect < 4
+    Demand Item Player bottle_full > 1
+    Demand Property Player QuestNewbieOutcastWater == 1
+    Result Property Player QuestNewbieOutcastWater = 2
+    Result Property Player Experience += 600
+    Result Item Player v15_computer_part += 2
+    Result Item Player bottle_full -= 2
+  Answer Exit* # Ыыы. Забыль…
+    Demand Property Player Intellect < 4
+  Answer 4 # Эй, дед. Палец не сломай.
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieOutcastWater == 0
 
-[russ] 
-{100}{}{Отшельник} 
-{1000}{}{Predialogue installations} 
-{1010}{}{Answer text} 
-{1020}{}{Answer text} 
-{2000}{}{[Отшельник ковыряет у себя в носу пальцем. Он очень увлечен этим занятием и совершенно не обращает на вас внимание. Немного подождав, вы решаетесть привлечь его внимание]} 
-{2010}{}{Ы-ыы, гы-ыы. [Ваше лицо расплывается в приветливой улыбке]} 
-{2020}{}{Эге, ну и вонища же у тебя тут. [Выход]} 
-{2030}{}{Эй, а вот и водичка…} 
-{2040}{}{Прынес…[Демонстрируете бутыль с водой]} 
-{2050}{}{Ыыы. Забыль…} 
-{2060}{}{Эй, дед. Палец не сломай.} 
-{3000}{}{Ой, ну вот, принесла нелегкая жертву пьяной акушерки. Эй, детина, ходи сюда…. Да-да…сначала одна нога, потом другая, задница сама подтянется -ходьба называется…вот молодец. Так, я по глазам вижу что ты сейчас совсем ничем не занят. Поэтому сходи, принеси дедушке водички. Иди к колодцу [показывает направление]. Да-да, туда. Принеси воды….да, которая мокрая. Пару бутыльков. Принеси. Два бутыля, да. Иди.} 
-{3010}{}{Угы. [ Почесать задницу, взять пустую бутыль и пойти за водой]} 
-{3020}{}{Агрхх. [Почесать затылок, развернуться и уйти]} 
-{3030}{}{Угы. [Уйти]} 
-{3040}{}{Угы. [ Почесать задницу, взять пустую бутыль и пойти за водой]} 
-{4000}{}{[Отшельник вытаскивает из носа засохшую соплю, пару секунд рассматривает ее, а затем съедает.] Не боись, не сломаю, у меня большой опыт в таких делах.} 
-{4010}{}{Вот, черт. Меня сейчас вырвет. [Выход]} 
-{4020}{}{Да, охотно верю. Но я как бы не на сопли твои смотреть пришел. Работенка есть?} 
-{5000}{}{Да, есть пара дел, в которых ты мог бы принести пользу. Если есть время, то можешь заняться этим.} 
-{5010}{}{Давай, выкладывай, у меня полно времени.} 
-{5020}{}{Нету у меня времени ерундой заниматься, надо выбираться отсюда скорее. [Выход]} 
-{6000}{}{Начнем с малого, посмотрим на что ты годишься. Принеси старику пару бутылей воды, а я тебе побрякушек дам, что из рухляди у моей палатки наковырял.} 
-{6010}{}{Не вопрос, старикан, давай бутылки и мигом я.} 
-{6020}{}{Пень трухлявый, сам себе пойло носи.} 
-{7000}{}{Эт, сопляк, забота твоя. Я надеюсь, что ты не полный кретин, и тебе не надо объяснять, как ковырять монтировкой в мусорных кучах? Там всегда можно что нибудь полезное найти…} 
-{7010}{}{Не надо мне ничего объяснять.} 
-{7020}{}{Эээ….монтировка? Мусор?} 
-{8000}{}{Не заставляй страждущего ждать слишком долго!} 
-{9000}{}{Да, берешь монтировку в руку, смотришь по сторонам, находишь подходящую кучу мусорную, используешь монтировку на кучу. Авось повезет, что-нибудь отроешь.} 
-{9010}{}{Все, сообразил. } 
-{9020}{}{Эээ... А монтировку где взять?} 
-{10000}{}{Может тебе еще экскурсию по местным мусорным кучам и туалетам провести. Мозги тебе для чего? Что бы по пустоши их разбрызгивать? Можешь в цеху поспрашивать.} 
-{10010}{}{Ладно, пойду пораскину мозгами.} 
-{11000}{}{Смотри, кабы мне потом твои мозги не пришлось на суп собирать.} 
-{12000}{}{Кхе, вот порадовал старика. [Начинает сморкаться в бутылку с водой] Повар Рори мне потом хорошенько приплатит за особую добавку к его бульону.. 
-Держи свои побрякушки, попробуй ими консервную банку Бендера соблазнить.} 
-{12010}{}{[Судорожно вспоминая, что последние дни если на обед, выбегаете из хибары]} 
-{12020}{}{Ух-ух, вкуснямка!} 
-{13000}{}{Работы больше нет, приходи позже, когда Сайдл допишет диалог!} 
+Speech 3 # Ой, ну вот, принесла нелегкая жертву пьяной аку...
+  Answer Exit # Угы. [ Почесать задницу, взять пустую бутыль и ...
+    Demand Item Player bottle_empty == 0
+    Demand Property Player QuestNewbieOutcastWater == 0
+    Result Item Player bottle_empty += 2
+    Result Property Player QuestNewbieOutcastWater = 1
+  Answer Exit* # Агрхх. [Почесать затылок, развернуться и уйти]
+  Answer Exit** # Угы. [Уйти]
+    Demand Item Player bottle_empty > 1
+    Result Property Player QuestNewbieOutcastWater = 1
+  Answer Exit*** # Угы. [ Почесать задницу, взять пустую бутыль и ...
+    Demand Property Player QuestNewbieOutcastWater == 0
+    Demand Item Player bottle_empty == 1
+    Result Property Player QuestNewbieOutcastWater = 1
+    Result Item Player bottle_empty += 1
 
-[engl] 
-{100}{}{Hermit} 
-{1000}{}{Predialogue installations} 
-{1010}{}{Answer text} 
-{1020}{}{Answer text} 
-{2000}{}{[The hermit is picking his nose. He's absorbed into the activity and is oblivious to your presence. After just standing there for a while you decide to draw his attention]} 
-{2010}{}{Eeeeeh-heeeeeh. [You smile at him as wide as you can]} 
-{2020}{}{My goodness, you stink so bad. [Leave]} 
-{2030}{}{Here's water…} 
-{2040}{}{Brought… [You present the bottle of water]} 
-{2050}{}{Eeeh. Forgot…} 
-{2060}{}{Hey, old man. Don't break a finger.} 
-{3000}{}{Oh, boy, how many times do I need to deal with the victim of a drunk obstetrician. Hey, blockhead, over here… Yes, yes… One foot, than the other, your butt will follow on its own. It's called walking. Well done, I'm proud of you. I can see you're not busy with anything now, or ever, for that matter. So make use of that free time and go get an old man some water. Go to the well [points]. Yes, right there. Bring water… you know, the wet thing. Coupla bottles. Bring. Two bottles. Go.} 
-{3010}{}{Ugh. [Scratch your butt, grab a bottle and go towards the well]} 
-{3020}{}{Aargh. [Scratch the back of your head, turn around and leave]} 
-{3030}{}{Aargh. [Leave]} 
-{3040}{}{Ugh. [Scratch your butt, grab a bottle and go towards the well]} 
-{4000}{}{[Hermit takes out a snivel, examines ut for a couple of seconds, then directs it into his mouth] Not to worry, I got a lot of experience in this.} 
-{4010}{}{Oh boy, I'm about to throw up. [Leave]} 
-{4020}{}{I can see that. But I didn't go all this way to admire snot. Got any work?} 
-{5000}{}{I think I could have some use for you. If you got some time, you could help me.} 
-{5010}{}{Spill it, time is the one thing I'm not short on.} 
-{5020}{}{I got no time for old men's bullshit, I better think of how to get out of here. [Leave]} 
-{6000}{}{Let's see what you're good for first. Get me a couple of bottles of water, and I'll give you some trinkets I dug up in that pile.} 
-{6010}{}{No probs, pops. Gimme those bottles.} 
-{6020}{}{Get your drinks yourself, old fart.} 
-{7000}{}{I hope there is at least something beneath that bone of your skull and you can figure out how to rummage through junk piles with a crowbar. You can always dig up something interesting…} 
-{7010}{}{No need to explain anything.} 
-{7020}{}{Err... crowbar? Junk?} 
-{8000}{}{Don't make me wait for too long!} 
-{9000}{}{Yeah, you take a crowbar, look around, find a garbage pile and poke it with that crowbar. If you're lucky you might find something.} 
-{9010}{}{Got it.} 
-{9020}{}{So where do I get the crowbar?} 
-{10000}{}{Do you want a tour around the local garbage piles too? Use your head for fuck's sake. Ask around in the workshop, they should have those.} 
-{10010}{}{All right, I'll figure it out.} 
-{11000}{}{Maybe I'll use YOUR head, to play football.} 
-{12000}{}{Ahem, you make an old man happy. [Blows his nose into the bottle] Rory will pay extra for a good addition for his gravy. 
-Here's your trinkets, go tease that tin can Bender with them.} 
-{12010}{}{[Recalling what have you had for dinner the last week run away]} 
-{12020}{}{Mm, tasty!} 
-{13000}{}{No more work, come later when Sidle finishes the dialogue!} 
+Speech 4 # [Отшельник вытаскивает из носа засохшую соплю, ...
+  Answer Exit # Вот, черт. Меня сейчас вырвет. [Выход]
+  Answer 5 # Да, охотно верю. Но я как бы не на сопли твои с...
+
+Speech 5 # Да, есть пара дел, в которых ты мог бы принести...
+  Answer 6 # Давай, выкладывай, у меня полно времени.
+  Answer Exit # Нету у меня времени ерундой заниматься, надо вы...
+
+Speech 6 # Начнем с малого, посмотрим на что ты годишься. ...
+  Answer 7 # Не вопрос, старикан, давай бутылки и мигом я.
+    Result Property Player QuestNewbieOutcastWater = 1
+  Answer Exit # Пень трухлявый, сам себе пойло носи.
+
+Speech 7 # Эт, сопляк, забота твоя. Я надеюсь, что ты не п...
+  Answer 8 # Не надо мне ничего объяснять.
+  Answer 9 # Эээ….монтировка? Мусор?
+
+Speech 8 # Не заставляй страждущего ждать слишком долго!
+
+Speech 9 # Да, берешь монтировку в руку, смотришь по сторо...
+  Answer Exit # Все, сообразил.
+  Answer 10 # Эээ... А монтировку где взять?
+
+Speech 10 # Может тебе еще экскурсию по местным мусорным ку...
+  Answer 11 # Ладно, пойду пораскину мозгами.
+
+Speech 11 # Смотри, кабы мне потом твои мозги не пришлось н...
+
+Speech 12 # Кхе, вот порадовал старика. [Начинает сморкатьс...
+  Answer Exit # [Судорожно вспоминая, что последние дни если на...
+    Demand Property Player Intellect > 3
+  Answer Exit* # Ух-ух, вкуснямка!
+    Demand Property Player Intellect < 4
+
+Speech 13 # Работы больше нет, приходи позже, когда Сайдл д...
+
+[Text russ]
+{Name}{}{Отшельник}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 1 Answer 13}{}{Answer text}
+{Speech 2}{}{[Отшельник ковыряет у себя в носу пальцем. Он очень увлечен этим занятием и совершенно не обращает на вас внимание. Немного подождав, вы решаетесть привлечь его внимание]}
+{Speech 2 Answer 3}{}{Ы-ыы, гы-ыы. [Ваше лицо расплывается в приветливой улыбке]}
+{Speech 2 Answer Exit}{}{Эге, ну и вонища же у тебя тут. [Выход]}
+{Speech 2 Answer 12}{}{Эй, а вот и водичка…}
+{Speech 2 Answer 12*}{}{Прынес…[Демонстрируете бутыль с водой]}
+{Speech 2 Answer Exit*}{}{Ыыы. Забыль…}
+{Speech 2 Answer 4}{}{Эй, дед. Палец не сломай.}
+{Speech 3}{}{Ой, ну вот, принесла нелегкая жертву пьяной акушерки. Эй, детина, ходи сюда…. Да-да…сначала одна нога, потом другая, задница сама подтянется -ходьба называется…вот молодец. Так, я по глазам вижу что ты сейчас совсем ничем не занят. Поэтому сходи, принеси дедушке водички. Иди к колодцу [показывает направление]. Да-да, туда. Принеси воды….да, которая мокрая. Пару бутыльков. Принеси. Два бутыля, да. Иди.}
+{Speech 3 Answer Exit}{}{Угы. [ Почесать задницу, взять пустую бутыль и пойти за водой]}
+{Speech 3 Answer Exit*}{}{Агрхх. [Почесать затылок, развернуться и уйти]}
+{Speech 3 Answer Exit**}{}{Угы. [Уйти]}
+{Speech 3 Answer Exit***}{}{Угы. [ Почесать задницу, взять пустую бутыль и пойти за водой]}
+{Speech 4}{}{[Отшельник вытаскивает из носа засохшую соплю, пару секунд рассматривает ее, а затем съедает.] Не боись, не сломаю, у меня большой опыт в таких делах.}
+{Speech 4 Answer Exit}{}{Вот, черт. Меня сейчас вырвет. [Выход]}
+{Speech 4 Answer 5}{}{Да, охотно верю. Но я как бы не на сопли твои смотреть пришел. Работенка есть?}
+{Speech 5}{}{Да, есть пара дел, в которых ты мог бы принести пользу. Если есть время, то можешь заняться этим.}
+{Speech 5 Answer 6}{}{Давай, выкладывай, у меня полно времени.}
+{Speech 5 Answer Exit}{}{Нету у меня времени ерундой заниматься, надо выбираться отсюда скорее. [Выход]}
+{Speech 6}{}{Начнем с малого, посмотрим на что ты годишься. Принеси старику пару бутылей воды, а я тебе побрякушек дам, что из рухляди у моей палатки наковырял.}
+{Speech 6 Answer 7}{}{Не вопрос, старикан, давай бутылки и мигом я.}
+{Speech 6 Answer Exit}{}{Пень трухлявый, сам себе пойло носи.}
+{Speech 7}{}{Эт, сопляк, забота твоя. Я надеюсь, что ты не полный кретин, и тебе не надо объяснять, как ковырять монтировкой в мусорных кучах? Там всегда можно что нибудь полезное найти…}
+{Speech 7 Answer 8}{}{Не надо мне ничего объяснять.}
+{Speech 7 Answer 9}{}{Эээ….монтировка? Мусор?}
+{Speech 8}{}{Не заставляй страждущего ждать слишком долго!}
+{Speech 9}{}{Да, берешь монтировку в руку, смотришь по сторонам, находишь подходящую кучу мусорную, используешь монтировку на кучу. Авось повезет, что-нибудь отроешь.}
+{Speech 9 Answer Exit}{}{Все, сообразил. }
+{Speech 9 Answer 10}{}{Эээ... А монтировку где взять?}
+{Speech 10}{}{Может тебе еще экскурсию по местным мусорным кучам и туалетам провести. Мозги тебе для чего? Что бы по пустоши их разбрызгивать? Можешь в цеху поспрашивать.}
+{Speech 10 Answer 11}{}{Ладно, пойду пораскину мозгами.}
+{Speech 11}{}{Смотри, кабы мне потом твои мозги не пришлось на суп собирать.}
+{Speech 12}{}{Кхе, вот порадовал старика. [Начинает сморкаться в бутылку с водой] Повар Рори мне потом хорошенько приплатит за особую добавку к его бульону.. \nДержи свои побрякушки, попробуй ими консервную банку Бендера соблазнить.}
+{Speech 12 Answer Exit}{}{[Судорожно вспоминая, что последние дни если на обед, выбегаете из хибары]}
+{Speech 12 Answer Exit*}{}{Ух-ух, вкуснямка!}
+{Speech 13}{}{Работы больше нет, приходи позже, когда Сайдл допишет диалог!}
+
+[Text engl]
+{Name}{}{Hermit}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 1 Answer 13}{}{Answer text}
+{Speech 2}{}{[The hermit is picking his nose. He's absorbed into the activity and is oblivious to your presence. After just standing there for a while you decide to draw his attention]}
+{Speech 2 Answer 3}{}{Eeeeeh-heeeeeh. [You smile at him as wide as you can]}
+{Speech 2 Answer Exit}{}{My goodness, you stink so bad. [Leave]}
+{Speech 2 Answer 12}{}{Here's water…}
+{Speech 2 Answer 12*}{}{Brought… [You present the bottle of water]}
+{Speech 2 Answer Exit*}{}{Eeeh. Forgot…}
+{Speech 2 Answer 4}{}{Hey, old man. Don't break a finger.}
+{Speech 3}{}{Oh, boy, how many times do I need to deal with the victim of a drunk obstetrician. Hey, blockhead, over here… Yes, yes… One foot, than the other, your butt will follow on its own. It's called walking. Well done, I'm proud of you. I can see you're not busy with anything now, or ever, for that matter. So make use of that free time and go get an old man some water. Go to the well [points]. Yes, right there. Bring water… you know, the wet thing. Coupla bottles. Bring. Two bottles. Go.}
+{Speech 3 Answer Exit}{}{Ugh. [Scratch your butt, grab a bottle and go towards the well]}
+{Speech 3 Answer Exit*}{}{Aargh. [Scratch the back of your head, turn around and leave]}
+{Speech 3 Answer Exit**}{}{Aargh. [Leave]}
+{Speech 3 Answer Exit***}{}{Ugh. [Scratch your butt, grab a bottle and go towards the well]}
+{Speech 4}{}{[Hermit takes out a snivel, examines ut for a couple of seconds, then directs it into his mouth] Not to worry, I got a lot of experience in this.}
+{Speech 4 Answer Exit}{}{Oh boy, I'm about to throw up. [Leave]}
+{Speech 4 Answer 5}{}{I can see that. But I didn't go all this way to admire snot. Got any work?}
+{Speech 5}{}{I think I could have some use for you. If you got some time, you could help me.}
+{Speech 5 Answer 6}{}{Spill it, time is the one thing I'm not short on.}
+{Speech 5 Answer Exit}{}{I got no time for old men's bullshit, I better think of how to get out of here. [Leave]}
+{Speech 6}{}{Let's see what you're good for first. Get me a couple of bottles of water, and I'll give you some trinkets I dug up in that pile.}
+{Speech 6 Answer 7}{}{No probs, pops. Gimme those bottles.}
+{Speech 6 Answer Exit}{}{Get your drinks yourself, old fart.}
+{Speech 7}{}{I hope there is at least something beneath that bone of your skull and you can figure out how to rummage through junk piles with a crowbar. You can always dig up something interesting…}
+{Speech 7 Answer 8}{}{No need to explain anything.}
+{Speech 7 Answer 9}{}{Err... crowbar? Junk?}
+{Speech 8}{}{Don't make me wait for too long!}
+{Speech 9}{}{Yeah, you take a crowbar, look around, find a garbage pile and poke it with that crowbar. If you're lucky you might find something.}
+{Speech 9 Answer Exit}{}{Got it.}
+{Speech 9 Answer 10}{}{So where do I get the crowbar?}
+{Speech 10}{}{Do you want a tour around the local garbage piles too? Use your head for fuck's sake. Ask around in the workshop, they should have those.}
+{Speech 10 Answer 11}{}{All right, I'll figure it out.}
+{Speech 11}{}{Maybe I'll use YOUR head, to play football.}
+{Speech 12}{}{Ahem, you make an old man happy. [Blows his nose into the bottle] Rory will pay extra for a good addition for his gravy. \nHere's your trinkets, go tease that tin can Bender with them.}
+{Speech 12 Answer Exit}{}{[Recalling what have you had for dinner the last week run away]}
+{Speech 12 Answer Exit*}{}{Mm, tasty!}
+{Speech 13}{}{No more work, come later when Sidle finishes the dialogue!}

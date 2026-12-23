@@ -1,71 +1,86 @@
-[comment] 
+[Comment]
 
 
-[data] 
-lang=russ engl ukra 
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 4 # ветка таймаута
+    Demand Script scPoorSlave::d_QTimeout
+  Answer 6 # провален квест
+    Demand Property Player QuestNewbiePoorSlave == 2
+  Answer 3 # ветка начала квеста
 
-[dialog] 
-& 
-1 1000 None 1 # 
-4 1010 D _script scPoorSlave::d_QTimeout 0  # 
-6 1020 D _param p QuestNewbiePoorSlave = 2 # 
-3 1030 @ 
-3 2000 None 0 # 
-4 2010 D _item p box_of_doughnuts > 0 D or D _item p box_of_noodles > 0 R _item p box_of_doughnuts = 0 R _item p box_of_noodles = 0 R _script scPoorSlave::r_QSetTimeout 0  R _param p Experience + 560 # 
-5 2020 D _param p QuestNewbiePoorSlave = 0 R _script scPoorSlave::r_SpawnFood 0  R _param p QuestNewbiePoorSlave = 1 # 
-5 2030 D _param p QuestNewbiePoorSlave = 1 # 
-0 2040 R _param p QuestNewbiePoorSlave = 2 R _param p Karma - 5 @ 
-4 3000 None 0 @ 
-5 4000 None 0 @ 
-6 5000 None 0 & 
+Speech 3 # Еда... у тебя есть еда?..@@*бредит* Еда... мм я...
+  Answer 4 # Да, вот, держи.@@Ух.. Бедолага. Вот немного еды.
+    Demand Item Player box_of_doughnuts > 0
+    Demand Or
+    Demand Item Player box_of_noodles > 0
+    Result Item Player box_of_doughnuts = 0
+    Result Item Player box_of_noodles = 0
+    Result Script scPoorSlave::r_QSetTimeout
+    Result Property Player Experience += 560
+  Answer 5 # Нет, но я могу поискать.@@Принесу, если найду.
+    Demand Property Player QuestNewbiePoorSlave == 0
+    Result Script scPoorSlave::r_SpawnFood
+    Result Property Player QuestNewbiePoorSlave = 1
+  Answer 5* # Я еще не нашел еду.@@Пока нет.
+    Demand Property Player QuestNewbiePoorSlave == 1
+  Answer Exit # Отвали.@@Нам тут всем несладко.@@Подыхай голодн...
+    Result Property Player QuestNewbiePoorSlave = 2
+    Result Property Player Karma -= 5
 
-[russ] 
-{100}{}{Рабыня} 
-{200}{}{Вы видите молодую девушку. Она еле стоит на ногах.} 
-{210}{}{Эта рабыня судя по виду уже несколько дней сидит в клетке без еды.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{ветка таймаута} 
-{1020}{}{провален квест} 
-{1030}{}{ветка начала квеста} 
-{2000}{}{Еда... у тебя есть еда?..@@*бредит* Еда... мм я ... мм..едаа...} 
-{2010}{}{Да, вот, держи.@@Ух.. Бедолага. Вот немного еды.} 
-{2020}{}{Нет, но я могу поискать.@@Принесу, если найду.} 
-{2030}{}{Я еще не нашел еду.@@Пока нет.} 
-{2040}{}{Отвали.@@Нам тут всем несладко.@@Подыхай голодный, я то тут при чем?} 
-{3000}{}{Ух.. моя наелся!!@@Моя хочет спать..@@Моя доволен..} 
-{4000}{}{Моя видел как охранники складывали еду в коробки.@@Твоя смотреть в коробках, там еда...} 
-{5000}{}{Твоя злой! Уходи!!@@Твоя лепешка брамина!!} 
+Speech 4 # Ух.. моя наелся!!@@Моя хочет спать..@@Моя довол...
 
-[engl] 
-{100}{}{Female slave} 
-{200}{}{You see a young girl. She can hardly stand.} 
-{210}{}{Judging by her looks, this slave has been sitting here with no food for quite a while.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{ветка таймаута} 
-{1020}{}{провален квест} 
-{1030}{}{ветка начала квеста} 
-{2000}{}{Food... Do you have any food?..@@*delirious* Food... mmm I... mm...eat...} 
-{2010}{}{Yeah, here you go.@@You poor thing, here's some food.} 
-{2020}{}{No, but I can try to find some.@@I'll get you food if I find some.} 
-{2030}{}{Haven't found it yet.@@Not yet.} 
-{2040}{}{Screw off.@@We're all hungry here.@@I don't care if you starve.} 
-{3000}{}{Uh... me full!!@@Me want sleep.@@Me satisfied.} 
-{4000}{}{Me notice guards put food in boxes.@@Look in boxes, food there...} 
-{5000}{}{You evil, go way!!@@You brahmin turd!!} 
+Speech 5 # Моя видел как охранники складывали еду в коробк...
 
-[ukra] 
-{100}{}{Рабыня} 
-{200}{}{Вы видите молодую девушку. Она еле стоит на ногах.} 
-{210}{}{Эта рабыня судя по виду уже несколько дней сидит в клетке без еды.} 
-{1000}{}{Predialogue installations} 
-{1010}{}{ветка таймаута} 
-{1020}{}{провален квест} 
-{1030}{}{ветка начала квеста} 
-{2000}{}{Еда... у тебя есть еда?..@@*бредит* Еда... мм я ... мм..едаа...} 
-{2010}{}{Да, вот, держи.@@Ух.. Бедолага. Вот немного еды.} 
-{2020}{}{Нет, но я могу поискать.@@Принесу, если найду.} 
-{2030}{}{Я еще не нашел еду.@@Пока нет.} 
-{2040}{}{Отвали.@@Нам тут всем несладко.@@Подыхай голодный, я то тут при чем?} 
-{3000}{}{Ух.. моя наелся!!@@Моя хочет спать..@@Моя доволен..} 
-{4000}{}{Моя видел как охранники складывали еду в коробки.@@Твоя смотреть в коробках, там еда...} 
-{5000}{}{Твоя злой! Уходи!!@@Твоя лепешка брамина!!} 
+Speech 6 # Твоя злой! Уходи!!@@Твоя лепешка брамина!!
+
+[Text russ]
+{Name}{}{Рабыня}
+{DescAliveShort}{}{Вы видите молодую девушку. Она еле стоит на ногах.}
+{DescAliveFull}{}{Эта рабыня судя по виду уже несколько дней сидит в клетке без еды.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 4}{}{ветка таймаута}
+{Speech 1 Answer 6}{}{провален квест}
+{Speech 1 Answer 3}{}{ветка начала квеста}
+{Speech 3}{}{Еда... у тебя есть еда?..@@*бредит* Еда... мм я ... мм..едаа...}
+{Speech 3 Answer 4}{}{Да, вот, держи.@@Ух.. Бедолага. Вот немного еды.}
+{Speech 3 Answer 5}{}{Нет, но я могу поискать.@@Принесу, если найду.}
+{Speech 3 Answer 5*}{}{Я еще не нашел еду.@@Пока нет.}
+{Speech 3 Answer Exit}{}{Отвали.@@Нам тут всем несладко.@@Подыхай голодный, я то тут при чем?}
+{Speech 4}{}{Ух.. моя наелся!!@@Моя хочет спать..@@Моя доволен..}
+{Speech 5}{}{Моя видел как охранники складывали еду в коробки.@@Твоя смотреть в коробках, там еда...}
+{Speech 6}{}{Твоя злой! Уходи!!@@Твоя лепешка брамина!!}
+
+[Text engl]
+{Name}{}{Female slave}
+{DescAliveShort}{}{You see a young girl. She can hardly stand.}
+{DescAliveFull}{}{Judging by her looks, this slave has been sitting here with no food for quite a while.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 4}{}{ветка таймаута}
+{Speech 1 Answer 6}{}{провален квест}
+{Speech 1 Answer 3}{}{ветка начала квеста}
+{Speech 3}{}{Food... Do you have any food?..@@*delirious* Food... mmm I... mm...eat...}
+{Speech 3 Answer 4}{}{Yeah, here you go.@@You poor thing, here's some food.}
+{Speech 3 Answer 5}{}{No, but I can try to find some.@@I'll get you food if I find some.}
+{Speech 3 Answer 5*}{}{Haven't found it yet.@@Not yet.}
+{Speech 3 Answer Exit}{}{Screw off.@@We're all hungry here.@@I don't care if you starve.}
+{Speech 4}{}{Uh... me full!!@@Me want sleep.@@Me satisfied.}
+{Speech 5}{}{Me notice guards put food in boxes.@@Look in boxes, food there...}
+{Speech 6}{}{You evil, go way!!@@You brahmin turd!!}
+
+[Text ukra]
+{Name}{}{Рабыня}
+{DescAliveShort}{}{Вы видите молодую девушку. Она еле стоит на ногах.}
+{DescAliveFull}{}{Эта рабыня судя по виду уже несколько дней сидит в клетке без еды.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 4}{}{ветка таймаута}
+{Speech 1 Answer 6}{}{провален квест}
+{Speech 1 Answer 3}{}{ветка начала квеста}
+{Speech 3}{}{Еда... у тебя есть еда?..@@*бредит* Еда... мм я ... мм..едаа...}
+{Speech 3 Answer 4}{}{Да, вот, держи.@@Ух.. Бедолага. Вот немного еды.}
+{Speech 3 Answer 5}{}{Нет, но я могу поискать.@@Принесу, если найду.}
+{Speech 3 Answer 5*}{}{Я еще не нашел еду.@@Пока нет.}
+{Speech 3 Answer Exit}{}{Отвали.@@Нам тут всем несладко.@@Подыхай голодный, я то тут при чем?}
+{Speech 4}{}{Ух.. моя наелся!!@@Моя хочет спать..@@Моя доволен..}
+{Speech 5}{}{Моя видел как охранники складывали еду в коробки.@@Твоя смотреть в коробках, там еда...}
+{Speech 6}{}{Твоя злой! Уходи!!@@Твоя лепешка брамина!!}
