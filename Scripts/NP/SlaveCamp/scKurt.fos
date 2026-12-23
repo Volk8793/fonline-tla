@@ -1,0 +1,10 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbieMultiTool Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieCollar Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieAmmoFinish Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieCollarFinish Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieTrashFinish Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieAmmo Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieGatherTrash Group = Quests

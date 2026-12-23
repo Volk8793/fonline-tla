@@ -1,0 +1,77 @@
+// FOS Server
+// Author: atk
+// Carts quest scripts
+
+///@ Property Critter PrivateServer int QuestNewbieSex              Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieBrahmin          Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieHarvest          Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieShit             Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieCartMeat         Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieShitShoveling    Group = Quests
+
+///@ Property Critter Protected uint TimeoutNewbieHarvest
+
+#define Q_TIMEOUT        ( Time::RealSecond( 12 * 60 ) )
+#define Q_EXPERIENCE     ( 125 )
+#define Q_COUNT_MONEY    ( 100 )
+
+void SetFirewoodQuestState( Critter player, int Status ) {
+    player.QuestNewbieHarvest = Status;
+}
+
+void r_InitFirewoodQuest( Critter player, Critter npc, int val ) {
+    player.QuestNewbieHarvest = 1;
+}
+
+bool r_CheckFirewoodQuestPossibility( Critter player, Critter npc, int val ) {
+    if( IS_TIMEOUT(player.TimeoutNewbieHarvest) )
+        return false;
+
+    if( player.QuestNewbieHarvest != 0 )
+        return false;
+
+    return true;
+}
+
+void r_FirewoodQuestResult( Critter player, Critter npc, int val ) {
+    player.QuestNewbieHarvest = 0;
+
+    //if( !IS_TIMEOUT(player.TimeoutNewbieHarvest) )
+    //    return;
+    player.TimeoutNewbieHarvest = Game.GetFullSecond() + Q_TIMEOUT;
+
+    if( val == 0 )
+    {
+        NpcPlanes::AddAttackPlane( npc, 0, player, -1 );
+        return;
+    }
+
+    player.Experience += Q_EXPERIENCE;
+    player.AddItem( Content::Item::bottle_caps, Q_COUNT_MONEY );
+}
+
+// FIXM2 r_BrahminQuestAddBrahmin
+void r_BrahminQuestAddBrahmin(Critter master, Critter slave) {
+
+}
+
+// FIXM2 d_BrahminQuestCheckBrahminInv
+bool d_BrahminQuestCheckBrahminInv(Critter player, Critter npc) {
+    return false;
+}
+
+// FIXM2 d_CheckBrahmin
+bool d_BrahminQuestCheckBrahmin(Critter player, Critter npc) {
+    return false;
+}
+
+// FIXM2 r_DelBrahmin
+void r_BrahminQuestDelBrahmin(Critter player, Critter npc) {
+
+}
+
+void r_KnockDown( Critter player, Critter npc )
+{
+    NpcPlanes::AddAttackPlane( npc, 0, player, -1 );
+    return;
+}

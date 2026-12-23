@@ -548,13 +548,13 @@ ServerNetwork.ChannelSecretKey = $TARGET_FILE{/var/tla/TLA_CHANNEL_SECRET_KEY}
 
 [ResourcePack]
 Name = Metadata
-InputDirs = Scripts Scripts/Core Scripts/Generated Scripts/Json Scripts/Tests
+InputDirs = Scripts Scripts/Core Scripts/Generated Scripts/Json Scripts/Tests Scripts/NP/SlaveCamp
 IncludePatterns = *
 Bakers = Metadata Config ClientConfig
 
 [ResourcePack]
 Name = Scripts
-InputDirs = Scripts Scripts/Core Scripts/Generated Scripts/Json Scripts/Tests
+InputDirs = Scripts Scripts/Core Scripts/Generated Scripts/Json Scripts/Tests Scripts/NP/SlaveCamp
 IncludePatterns = *
 Bakers = AngelScript
 

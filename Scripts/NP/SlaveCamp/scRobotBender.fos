@@ -1,0 +1,7 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbieBenderDetails Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieBenderActive Group = Quests
+///@ Property Critter PrivateServer int QuestNameMemPlayerNpc Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieBenderFlint Group = Quests

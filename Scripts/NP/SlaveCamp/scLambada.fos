@@ -1,0 +1,6 @@
+// FOS Server
+// Author: atk
+// Lambada quest script
+
+///@ Property Critter PrivateServer int=>int    LambadaQuestStats       Group = Quests
+///@ Property Critter PrivateServer int         QuestNewbieInjured      Group = Quests

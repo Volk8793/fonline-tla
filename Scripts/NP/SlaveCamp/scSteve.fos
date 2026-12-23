@@ -1,0 +1,5 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbieLubricantDeliver Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieGenRepair Group = Quests

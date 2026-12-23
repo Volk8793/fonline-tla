@@ -1,0 +1,9 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbieBernardoPCount Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieBernardoFlint Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieBernardoFlStolen Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieBernardoLjCount Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieBernardoPelt Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieBernardoKnifeSharpen Group = Quests

@@ -1,0 +1,35 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbieSunLubricant1 Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieSunLubricant Group = Quests
+///@ Property Critter PrivateServer int QuestNewbiePlants Group = Quests
+
+/** FIXME Comments
+  * 13: Attack was changed on None
+*/
+
+// FIXME r_PlantStart 
+void r_PlantStart( Critter player, Critter npc )
+{
+    /*
+    GameVar@ count = GetLocalVar( LVAR_q_newbie_plants, player.Id );
+    if( not valid( count ) )
+        return;
+    count = 2 + player.Param[ KILL_PLANT ];
+    */
+}
+
+// FIXME d_PlantCheck 
+bool d_PlantCheck( Critter player, Critter npc )
+{
+    return false;
+    /*
+    GameVar@ count = GetLocalVar( LVAR_q_newbie_plants, player.Id );
+    if( not valid( count ) )
+        return false;
+    if( ( player.Param[ KILL_PLANT ] - count.GetValue() ) + 2 >= 5 )
+        return true;
+    return false;
+    */
+}

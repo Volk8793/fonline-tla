@@ -1,0 +1,6 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbieChicoRate Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieChicoCounter Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieChicoStrength Group = Quests

@@ -1,0 +1,96 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbiePoorSlave Group = Quests
+
+#define SC_POOR_SLAVE_GROANS_MESSAGE_TEXT_ID (83000)
+
+void _PoorSlaveInit(Critter cr, bool firstTime) {
+    //TODO what is that. It did not work
+    // SendMessage::Init(cr, PoorSlaveMessageDispatcher(cr));
+}
+/*
+class PoorSlaveMessageDispatcher : SendMessage::MessageDispatcher {
+    PoorSlaveMessageDispatcher(Critter cr) {
+        super(cr);
+    }
+
+    void OnMessage(const SendMessage::Message msg) {
+        const auto cr = GetCritter();
+        if(!valid(cr)) return;
+        if(cr.IsDead() || cr.IsKnockout()) return;
+        
+        const auto sbc = cast<const SendMessage::SeenByCritter_Message>(msg);
+        if(valid(sbc)) {
+            if(!valid(sbc.critter) || !sbc.critter.IsControlledByPlayer) return;
+            
+            if( IS_TIMEOUT(cr.TimeoutSkScience) ) return;
+
+            cr.SayMsg(SAY_EMOTE_ON_HEAD, TextPackName::Text, SC_POOR_SLAVE_GROANS_MESSAGE_TEXT_ID);
+
+            return;
+        }
+        
+        const auto sdwp = cast<const SendMessage::StartDlgWithPlayer_Message>(msg);
+        if(valid(sdwp)) {
+            if(!valid(sdwp.player)) return;
+
+            if( IS_TIMEOUT(cr.TimeoutSkScience) ) return;
+
+            Game.RunDialog(sdwp.player, cr, true);
+
+            return;
+        }
+    } 
+}
+*/
+
+/** Dialogs: */
+// npc.TimeoutSkRepair - timeout for adding food in the boxes
+// npc.TimeoutSkScience - timeout after eating
+
+bool d_QTimeout( Critter player, Critter npc )
+{
+    if(!valid(npc)) return false;
+    return IS_TIMEOUT(npc.TimeoutSkScience);
+}
+
+void r_SpawnFood( Critter player, Critter npc )
+{
+    if(!valid(npc)) return;
+
+    if( IS_TIMEOUT(npc.TimeoutSkRepair) )
+        return;
+
+    __AddRandomCountItemInContainer( Content::Item::box_of_noodles, 1, 2, 8 );
+    __AddRandomCountItemInContainer( Content::Item::frozen_dinner, 1, 3, 5 );
+    __AddRandomCountItemInContainer( Content::Item::gamma_gulp_beer, 1, 2, 2 );
+
+    npc.TimeoutSkRepair = Game.GetFullSecond() + Time::RealMinute(10);
+}
+
+void r_QSetTimeout( Critter player, Critter npc )
+{
+    if(!valid(npc)) return;
+    npc.TimeoutSkScience = Game.GetFullSecond() + Time::RealMinute(30);
+}
+
+void __AddRandomCountItemInContainer( hstring pid, uint minCount, uint maxCount, uint chance )
+{
+    const auto loc = Game.GetLocation(Content::Location::slave_camp);
+    if(!valid(loc)) return;
+
+    const auto mainMap = loc.GetMap(Content::Map::slave_camp_main);
+    if(!valid(mainMap)) return;
+
+    Item[] conts;
+    const auto containers = mainMap.GetItems( ItemProperty::Type, ItemType::Container );
+    for( uint i = 0; i < containers.length(); i++ )
+    {
+        if(!valid(containers[i]) || containers[i].IsHidden || containers[i].IsHiddenInStatic) continue;
+
+        if( uint(Game.Random( 1, 100 )) < chance ) {
+            containers[i].AddItem(pid, Game.Random( minCount, maxCount ), ContainerItemStack::Root);
+        }
+    }
+}

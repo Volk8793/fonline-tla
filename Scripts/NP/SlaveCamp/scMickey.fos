@@ -1,0 +1,137 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbieRats Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieMickeyLoot Group = Quests
+
+/*
+class QuestKillFuckingRats : Quest
+{
+    QuestKillFuckingRats( Critter & cr, bool init )
+    {
+        super( 2, "KillFuckingRats", cr, init );
+    }
+
+    QuestKillFuckingRats( uint crId, bool init )
+    {
+        super( 2, "KillFuckingRats", crId, init );
+    }
+
+    void CallbackAddCritter( Critter& cr ) override
+    {
+        GameVar@ var = GetLocalVar( 13025, cr.Id );
+        if( valid( var ) )
+        {
+            var = 2;
+            cr.AddItem( PID_SPIKED_KNUCKLES, 1 );
+            cr.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, 100027 );
+        }
+    }
+
+    void CallbackFinishCritter( Critter& cr ) override
+    {
+        GameVar@ quest = GetLocalVar( 13025, cr.Id );
+        if( quest.GetValue() > 3 )
+        {
+            if( quest.GetValue() == 4 )
+            {
+                cr.StatBase[ PE_BONUS_HTH_DAMAGE ] += 1;
+                cr.StatBase[ ST_EXPERIENCE ] += 1500;
+            }
+            else
+                cr.StatBase[ ST_EXPERIENCE ] += 1000;
+            quest = 5;
+        }
+        else
+            cr.Say( SAY_NETMSG, "�� ���� � ������ -_-" );
+    }
+
+    void CallbackChangeStat( uint indexStat, int& value ) override
+    {
+        GameVar@ questvar = null;
+        Critter@ player = null;
+        for( uint i = 0, iEnd = CountPlayers; i < iEnd; i++ )
+        {
+            // Log( " CountPlayers " + CountPlayers + " i " + i + " Data.length() " + Data.length() );
+            @ player = Player[ i ];
+            if( valid( player ) )
+            {
+                @ questvar = GetLocalVar( 13025, player.Id );
+                if( Stat[ 0 ] > 29 )
+                {
+                    if( Stat[ 1 ] == 1 && questvar != 4 )
+                    {
+                        questvar = 4;
+                    }
+                    else if( questvar != 3 && questvar != 4 )
+                        questvar = 3;
+                }
+                if( indexStat == 1 )
+                    player.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, 100030 );
+                else if( questvar.GetValue() < 3 )
+                    player.SayMsg( SAY_NETMSG, TEXTMSG_TEXT, 100029, "$count" + value + "$countrest" + ( 30 - value ) );
+            }
+        }
+    }
+
+}
+*/
+
+// FIXME bool d_EnoughPeople( Critter player, Critter npc )
+bool d_EnoughPeople( Critter player, Critter npc )
+{
+    return true; //( player.GetFollowGroup( FIND_LIFE | FIND_ONLY_PLAYERS, null ) > 1 );
+}
+
+// FIXME bool d_NotEnoughPeople( Critter player, Critter npc ) 
+bool d_NotEnoughPeople( Critter player, Critter npc )
+{
+    return true; //( master.GetFollowGroup( FIND_LIFE | FIND_ONLY_PLAYERS, null ) < 2 );
+}
+
+void r_FinishQuest( Critter player, Critter npc ) // ����� ������
+{
+    // FIXME -QuestKillFuckingRats( player.Id, false );
+    // uint[] stats;
+    /*if(GetAnyData("KillFuckingRats_"+master.Id, stats))
+       {
+            for(uint n=2, nMax=stats.length(); n<nMax; n++)
+            {
+                    Critter@ cr=GetCritter(stats[n]);
+                    if(valid(cr))
+                    {
+                            GameVar@ quest=GetLocalVar(13025, cr.Id);
+                            if(quest.GetValue()==4)
+                            {
+                                    cr.StatBase[PE_BONUS_HTH_DAMAGE]+=1;
+                                     cr.StatBase[ST_EXPERIENCE]+=1500;
+                            }
+                            else cr.StatBase[ST_EXPERIENCE]+=1000;
+                            quest=5;
+                            EraseAnyData("KillFuckingRats_"+master.Id);
+                    }
+            }
+       }*/
+}
+
+void dlg_LetsKillSomeRats( Critter player, Critter npc, string& text )
+{
+    /*
+    if( not IS_DIALOG_GENERATED( text ) )
+        return;
+
+    Critter@[] crits;
+    player.GetFollowGroup( FIND_LIFE | FIND_ONLY_PLAYERS, crits );
+    crits.insertLast( @player );
+    QuestKillFuckingRats( player.Id, true ) + crits;
+    for(uint n=0, nMax=crits.length(); n<nMax; n++)
+       {
+            GameVar@ var=GetLocalVar(13025, crits[n].Id);
+            if( valid( var ) )
+            {
+                    var=2;
+                    crits[n].AddItem(PID_SPIKED_KNUCKLES,1);
+                    crits[n].SayMsg(SAY_NETMSG, TEXTMSG_TEXT, 100027);
+            }
+       }	*/
+}

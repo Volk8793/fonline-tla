@@ -1,0 +1,14 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter PrivateServer int QuestNewbieEscape Group = Quests
+///@ Property Critter PrivateServer int QuestNewbieRedemption Group = Quests
+
+// FIXME Fast exit from newbie location
+
+// FIXME void r_ChangeCritterType(Critter player, Critter npc, int type)
+void r_ChangeCritterType(Critter player, Critter npc, int type) {
+
+}
+
+

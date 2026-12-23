@@ -1,0 +1,17 @@
+// FOS Server
+// Author: atk
+// Scripts for slave collar that cant be unsuite  
+
+#define PLAYER_SLAVE_COLLAR_PID (Content::Item::scSlaveCollar)
+
+void _SlaveCollarInit(Item item, bool firstTime) {
+    item.IsGag = true; /** Delates after replication */
+    item.IsImmovableFromArmorSlot = true;
+}
+
+void SetCollarForCritter(Critter cr) {
+    const auto collar = cr.AddItem(PLAYER_SLAVE_COLLAR_PID, 1);
+    if(valid(collar)) {
+        cr.ChangeItemSlot(collar.Id, CritterItemSlot::Armor);
+    }
+}
