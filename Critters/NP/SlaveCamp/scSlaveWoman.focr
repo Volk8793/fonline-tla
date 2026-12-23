@@ -1,6 +1,6 @@
 [ProtoCritter]
 $Parent = hfprim
-InitScript = scBase::_SlaveInit
+#InitScript = scBase::_SlaveInit
 ActionPointsBase = 4
 MeleeDamageBase = 10
 SequenceBase = 6

@@ -1,7 +1,7 @@
 [ProtoCritter]
 $Parent = hmlthr
 AiId = 12
-InitScript = scBase::_GuardInit
+#InitScript = scBase::_GuardInit
 TeamId = 21
 DialogId = scGuard
 ReplicationTime = 8

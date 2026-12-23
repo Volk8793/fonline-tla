@@ -1,0 +1,90 @@
+// FOS Server
+// Author: atk
+
+// code for Brahmin that spawns poo on some timeout where it walks
+// TODO adapt it to modern TLA
+#define SC_BRAHMIN_MOOOOO_TEXT_ID               TextPackName::Text, 84000
+#define SC_MAX_SHIT_COUNT                       (60)
+#define SC_BRAHMIN_SHIT_SPAWN_TIMEOUT_SEC_RANGE 20, 40
+/*
+class BrahminController : npNpc::NpcController {
+    BrahminController(Critter cr, uint shitDelaySecondsMin, uint shitDelaySecondsMax) {
+        super(cr);
+
+        SetShitDelaySeconds(shitDelaySecondsMin, shitDelaySecondsMax);
+    }
+
+    void __Loop(uint deltaTick) override {
+        __UpdateShitSpawning(deltaTick);
+    }
+
+    void __UpdateShitSpawning(uint deltaTick) {
+        __IncShitDelayWaiter(deltaTick);
+        if(__GetShitDelayWaiter() > GetShitDelayTick()) {
+            __ZeroShitDelayWaiter();
+            __UpdateShitDelay();
+
+            __SpawnShit();
+        }
+    }
+
+    void __SpawnShit() {
+        Critter npc = GetCritter();
+
+        const auto map = npc.GetMap();
+        if(!valid(map)) return;
+
+        if(_CurrentShitCount > SC_MAX_SHIT_COUNT) {
+            return;
+        }
+
+        npc.SayMsg(SAY_EMOTE_ON_HEAD, SC_BRAHMIN_MOOOOO_TEXT_ID);
+
+        map.AddItem(npc.HexX, npc.HexY, Content::Item::npShit, 1);
+        _CurrentShitCount += 1;
+    }
+
+    uint GetShitDelayTick() const { return SECOND_TICKS(m_shitDelaySecondsCurrent); }
+    void SetShitDelaySeconds(uint shitDelaySecondsMin, uint shitDelaySecondsMax) {
+        m_shitDelaySecondsMin = shitDelaySecondsMin;
+        m_shitDelaySecondsMax = shitDelaySecondsMax;
+        __UpdateShitDelay();
+    }
+    void __UpdateShitDelay() { m_shitDelaySecondsCurrent = Game.Random(m_shitDelaySecondsMin, m_shitDelaySecondsMax); }
+    uint __GetShitDelayWaiter() const { return m_shitDelayWaiter; } 
+    void __IncShitDelayWaiter(uint delta) { m_shitDelayWaiter += delta; } 
+    void __ZeroShitDelayWaiter() { m_shitDelayWaiter = 0; }
+    
+    protected uint m_shitDelayWaiter = 0;
+    protected uint m_shitDelaySecondsMin = 0;
+    protected uint m_shitDelaySecondsMax = 0;
+    protected uint m_shitDelaySecondsCurrent = 0;
+}
+
+void ModuleInit() {
+    Game.OnLocationInit.Subscribe(__OnLocationInit);
+}
+
+uint _CurrentShitCount = 0;
+void __OnLocationInit(Location location, bool firstTime) {
+    if(location.ProtoId == Content::Location::slave_camp) {
+        const auto scMainMap = location.GetMap(Content::Map::slave_camp_main);
+        if(!valid(scMainMap)) {
+            _CurrentShitCount += scMainMap.GetItems(Content::Item::npShit).length();
+        }
+    }
+}
+*/
+void _BrahminInit(Critter cr, bool firstTime)
+{
+    //const auto npcController = npNpc::NpcController(cr);//BrahminController(cr, SC_BRAHMIN_SHIT_SPAWN_TIMEOUT_SEC_RANGE);
+    /// TODO implement this
+    /*
+    const auto npcController = BrahminController(cr, SC_BRAHMIN_SHIT_SPAWN_TIMEOUT_SEC_RANGE);
+    npNpc::InitControllerForCritter(cr, npcController);
+
+    npcController.SetPatrolManager(npNpcRadiusPatrolManager::NpcRadiusPatrolManager(npcController));
+
+    npcController.SetPatrollingState();
+    */
+}

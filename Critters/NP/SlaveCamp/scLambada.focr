@@ -1,7 +1,7 @@
 [ProtoCritter]
 $Parent = scSlave
 DialogId = scLambada
-InitScript = scBase::_SlaveInit
+#InitScript = scBase::_SlaveInit
 
 $Text russ = Вооруженный работорговец
 $Text engl = Slave Lambada

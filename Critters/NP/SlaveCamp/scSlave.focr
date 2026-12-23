@@ -1,7 +1,7 @@
 [ProtoCritter]
 $Parent = hmwarr
 TeamId = 22
-InitScript = scBase::_SlaveInit
+#InitScript = scBase::_SlaveInit
 StrengthBase = 8
 PerceptionBase = 7
 EnduranceBase = 8

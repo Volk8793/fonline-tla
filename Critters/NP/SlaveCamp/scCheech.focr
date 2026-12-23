@@ -1,7 +1,7 @@
 [ProtoCritter]
 $Parent = npLooser
 DialogId = scCheech
-InitScript = scBase::_BasePatrolInit
+#InitScript = scBase::_BasePatrolInit
 ReplicationTime = 5
 
 $Text russ = Чич
