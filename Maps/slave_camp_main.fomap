@@ -383156,145 +383156,145 @@ Hex = 204 194
 [$Name/Item]
 $Id = 4294861019
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 199
 
 [$Name/Item]
 $Id = 4294861018
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 200
 
 [$Name/Item]
 $Id = 4294861017
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 201
 
 [$Name/Item]
 $Id = 4294861016
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 202
 
 [$Name/Item]
 $Id = 4294861015
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 203
 
 [$Name/Item]
 $Id = 4294861014
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 204
 
 [$Name/Item]
 $Id = 4294861013
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 206
 
 [$Name/Item]
 $Id = 4294861012
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 207
 
 [$Name/Item]
 $Id = 4294861011
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 214 208
 
 [$Name/Item]
 $Id = 4294861010
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 215 209
 
 [$Name/Item]
 $Id = 4294861009
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 215 210
 
 [$Name/Item]
 $Id = 4294861008
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 216 210
 
 [$Name/Item]
 $Id = 4294861007
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 216 211
 
 [$Name/Item]
 $Id = 4294861006
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 217 212
 
 [$Name/Item]
 $Id = 4294861005
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 229 200
 
 [$Name/Item]
 $Id = 4294861004
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 229 201
 
 [$Name/Item]
 $Id = 4294861003
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 229 202
 
 [$Name/Item]
 $Id = 4294861002
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 229 203
 
 [$Name/Item]
 $Id = 4294861001
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 226 208
 
 [$Name/Item]
 $Id = 4294861000
 $Proto = Trigger
-TriggerScript = Trigger::t_Sight
+TriggerScript = Trigger::Warn
 Hex = 226 209
 
 [$Name/Item]
 $Id = 4294860999
 $Proto = Trigger
-TriggerScript = Trigger::t_Dialog
+TriggerScript = Trigger::DialogNpc
 Hex = 215 198
 
 [$Name/Item]
 $Id = 4294860998
 $Proto = Trigger
-TriggerScript = Trigger::t_Dialog
+TriggerScript = Trigger::DialogNpc
 Hex = 216 197
 
 [$Name/Item]
 $Id = 4294860997
 $Proto = Trigger
-TriggerScript = Trigger::t_Dialog
+TriggerScript = Trigger::DialogNpc
 Hex = 217 198
 
 [$Name/Item]
 $Id = 4294860996
 $Proto = Trigger
-TriggerScript = Trigger::t_Dialog
+TriggerScript = Trigger::DialogNpc
 Hex = 218 197
 
 [$Name/Item]
