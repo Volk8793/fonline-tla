@@ -1,0 +1,81 @@
+// FOS Server
+// Author: atk
+// Carts quest scripts
+
+///@ Property Critter Common uint8 QuestNewbieSex              Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieBrahmin          Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieHarvest          Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieShit             Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieCartMeat         Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieShitShoveling    Group = Quests OwnerSync Persistent Mutable
+
+///@ Property Critter Common synctime TimeoutNewbieHarvest Mutable OwnerSync Persistent Group = Quests
+
+#define Q_TIMEOUT        ( Time::Minutes( 12 ) )
+#define Q_EXPERIENCE     ( 125 )
+#define Q_COUNT_MONEY    ( 100 )
+
+#if SERVER
+namespace scCart {
+void SetFirewoodQuestState( Critter player, int Status ) {
+    player.QuestNewbieHarvest = Status;
+}
+[[DialogResult]]
+void r_InitFirewoodQuest( Critter player, Critter npc, any val ) {
+    player.QuestNewbieHarvest = 1;
+}
+[[DialogDemand]]
+bool r_CheckFirewoodQuestPossibility( Critter player, Critter npc, any val ) {
+    if( Time::IsTimeoutActive(player.TimeoutNewbieHarvest) )
+        return false;
+
+    if( player.QuestNewbieHarvest != 0 )
+        return false;
+
+    return true;
+}
+[[DialogResult]]
+void r_FirewoodQuestResult( Critter player, Critter npc, any val ) {
+    player.QuestNewbieHarvest = 0;
+
+    //if( !Time::IsTimeoutActive(player.TimeoutNewbieHarvest) )
+    //    return;
+    player.TimeoutNewbieHarvest = Game.SynchronizedTime + Q_TIMEOUT;
+
+    if( val == 0 )
+    {
+        NpcPlanes::AddAttackPlane( npc, 0, player );
+        return;
+    }
+
+    player.Experience += Q_EXPERIENCE;
+    ItemStacks::AddItem(player, Content::Item::bottle_caps, Q_COUNT_MONEY );
+}
+
+// FIXM2 r_BrahminQuestAddBrahmin
+[[DialogResult]]
+void r_BrahminQuestAddBrahmin(Critter master, Critter slave) {
+
+}
+
+// FIXM2 d_BrahminQuestCheckBrahminInv
+[[DialogDemand]]
+bool d_BrahminQuestCheckBrahminInv(Critter player, Critter npc) {
+    return false;
+}
+
+// FIXM2 d_CheckBrahmin
+[[DialogDemand]]
+bool d_BrahminQuestCheckBrahmin(Critter player, Critter npc) {
+    return false;
+}
+
+// FIXM2 r_DelBrahmin
+[[DialogResult]]
+void r_BrahminQuestDelBrahmin(Critter player, Critter npc) {
+
+}
+// r_KnockDown moved to scBase
+
+}
+#endif

@@ -1,0 +1,10 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter Common uint8 QuestNewbieMultiTool Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieCollar Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieAmmoFinish Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieCollarFinish Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieTrashFinish Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieAmmo Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieGatherTrash Group = Quests OwnerSync Persistent Mutable

@@ -1,0 +1,9 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter Common uint8 QuestNewbieBernardoPCount Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common int32 QuestNewbieBernardoFlint Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common int32 QuestNewbieBernardoFlStolen Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common int32 QuestNewbieBernardoLjCount Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common int32 QuestNewbieBernardoPelt Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common int32 QuestNewbieBernardoKnifeSharpen Group = Quests OwnerSync Persistent Mutable

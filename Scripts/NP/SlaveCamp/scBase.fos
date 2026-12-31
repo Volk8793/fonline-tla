@@ -1,0 +1,66 @@
+#if SERVER
+namespace scBase {
+[[DialogResult]]
+void r_KnockDown( Critter player, Critter npc )
+{
+    NpcPlanes::AddAttackPlane( npc, 0, player);
+    return;
+}
+[[DialogResult]]
+void r_Transit( Critter player, Critter npc, any val )
+{
+
+    const auto items = player.GetItems();
+    for( uint i = 0; i < items.length(); i++ )
+    {
+        if(  items[i] == null )
+            continue;
+
+        if( items[i].ProtoId == Content::Item::_10mm_jhp
+            // MIXM2 || items[i].ProtoId == Content::Item::gunpowner
+            // MIXM2 || items[i].ProtoId == Content::Item::exp_collar_craft
+            || items[i].ProtoId == Content::Item::_9mm_ammo
+            || items[i].ProtoId == Content::Item::plastic_explosives_dull
+            || items[i].ProtoId == Content::Item::_10mm_ap
+            || items[i].ProtoId == Content::Item::_14mm_ap
+            || items[i].ProtoId == Content::Item::_9mm_ball
+            || items[i].ProtoId == Content::Item::_44_magnum_jhp
+            || items[i].ProtoId == Content::Item::_10mm_jhp
+            || items[i].ProtoId == Content::Item::_44_fmj_magnum) {
+            
+            Messaging::Say(npc, MsgStr::DialogTextKey(npc.DialogId, 4));
+            return;
+        }
+    }
+    
+    Messaging::Say(npc, MsgStr::DialogTextKey(npc.DialogId, 3));
+    // this statement is replaced with Dialog::TransferToMap
+    // Obsolete::CritterTransitToMapEntry(player, player.GetMap().Id, hstring("" + val));
+}
+[[DialogResult]]
+void r_GetOut( Critter player, Critter npc )
+{
+    /* FIXME r_GetOut
+    Item@[] items;
+    player.GetItems( -1, items );
+
+    for( uint i = 0, iMax = items.length(); i < iMax; i++ )
+        if( items[ i ].GetProtoId() == PID_EXP_COLLAR )
+        {
+            DeleteItem( items[ i ] );
+            continue;
+        }
+
+    if( !needHelpWindow( player.Id ) )
+        return;
+
+    player.ShowScreen( SCREEN_DIALOGBOX, 0, "" );
+    player.SayMsg( SAY_DIALOGBOX_TEXT, TEXTMSG_TEXT, STR_GET_OUT );*/
+}
+// unconditionally kill other npc
+[[DialogResult]]
+void r_Kill (Critter player, Critter npc, any type) {
+    CritterState::ToDead(npc, CritterActionAnim(type), null);
+}
+}
+#endif

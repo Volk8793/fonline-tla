@@ -1,0 +1,6 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter Common uint8 QuestNewbieChicoRate Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieChicoCounter Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieChicoStrength Group = Quests OwnerSync Persistent Mutable

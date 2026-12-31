@@ -1,0 +1,38 @@
+[ProtoCritter]
+$Parent = nmlthr
+DialogId = scChico
+ReplicationTime = 5
+StrengthBase = 7
+PerceptionBase = 6
+EnduranceBase = 8
+CharismaBase = 4
+IntellectBase = 5
+AgilityBase = 6
+LuckBase = 6
+MaxLifeBase = 12
+ArmorClassBase = 8
+#ST_NORMAL_ABSORB = 2
+NormalResistanceBase = 25
+LaserResistanceBase = 20
+FireResistanceBase = 20
+PlasmaResistanceBase = 10
+#ST_ELECTRO_RESIST = 30
+EmpResistanceBase = 500
+ExplodeResistanceBase = 20
+Age = 25
+SkillSmallGuns = 56
+SkillUnarmed = 19
+#SK_LIONHEART = 34
+SkillThrowing = 56
+SkillFirstAid = 18
+SkillSneak = 47
+SkillSpeech = 20
+SkillBarter = 34
+SkillGambling = 10
+SkillOutdoorsman = 64
+KillExperience = 140
+DamageType = 1
+
+$Text russ = Чико
+$Text engl = Chico
+

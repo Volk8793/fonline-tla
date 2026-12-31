@@ -1,0 +1,133 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 2 # не знаком
+    Demand Script Dialog::IsNotNameMemPlayerNpc
+  Answer 11 # знаком
+    Demand Script Dialog::IsNameMemPlayerNpc
+
+Speech 2 # Очухал@sex@|ся|ась|?
+  Answer 3 # Ох, где это я?
+
+Speech 3 # Эх, бродяга... Ты теперь частная собственность!
+  Answer 4 # Что?! Я - свободн@sex@|ый гражданин|ая гражданка|!
+
+Speech 4 # Это рабовладельческий лагерь. Забудь тут о свои...
+  Answer 5 # И что теперь делать?
+
+Speech 5 # Работаешь тихо - не получаешь пинков от этих пс...
+  Answer 6 # Нужно делать ноги!
+
+Speech 6 # Ха!@sex@|Умник нашёлся|Умная какая|! А ошейники...
+  Answer 7 # [Попытаться снять ошейник]
+
+Speech 7 # Снять не получится. Ах,да! Они взрываются, если...
+  Answer 8 # Ну есть же способ от него избавиться?
+
+Speech 8 # Ох, если бы я знал, то тут не гнил...
+  Answer 9 # Неужели не было хоть каких-то попыток сбежать?
+
+Speech 9 # Почему же? Были и не раз, только у нас всё равн...
+  Answer 10 # О чём ты?
+
+Speech 10 # Старая репликация хабологов, она отключена от и...
+  Answer 11 # Что мне теперь делать?
+    Result Script Dialog::SetNameMemPlayerNpc true
+
+Speech 11 # Я бы тебе посоветовал освоиться, а затем погово...
+  Answer 12 # Ясно, пойду я.
+
+Speech 12 # Ну, бывай!
+  Answer Exit # Спасибо.
+
+[Text russ]
+{Name}{}{Раб}
+{DescAliveShort}{}{Раб}
+{DescAliveFull}{}{Старый раб}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 11}{}{знаком}
+{Speech 2}{}{Очухал@sex@|ся|ась|?}
+{Speech 2 Answer 3}{}{Ох, где это я?}
+{Speech 3}{}{Эх, бродяга... Ты теперь частная собственность!}
+{Speech 3 Answer 4}{}{Что?! Я - свободн@sex@|ый гражданин|ая гражданка|!}
+{Speech 4}{}{Это рабовладельческий лагерь. Забудь тут о своих правах и о свободах.}
+{Speech 4 Answer 5}{}{И что теперь делать?}
+{Speech 5}{}{Работаешь тихо - не получаешь пинков от этих псов, а если хорошо поработаешь, то и пожрать перепадёт!}
+{Speech 5 Answer 6}{}{Нужно делать ноги!}
+{Speech 6}{}{Ха!@sex@|Умник нашёлся|Умная какая|! А ошейники с охраной на что? [Показывает на устройство на вашей шее]}
+{Speech 6 Answer 7}{}{[Попытаться снять ошейник]}
+{Speech 7}{}{Снять не получится. Ах,да! Они взрываются, если уйти далеко от лагеря, так-то....}
+{Speech 7 Answer 8}{}{Ну есть же способ от него избавиться?}
+{Speech 8}{}{Ох, если бы я знал, то тут не гнил...}
+{Speech 8 Answer 9}{}{Неужели не было хоть каких-то попыток сбежать?}
+{Speech 9}{}{Почему же? Были и не раз, только у нас всё равно одна дорога: на старую репликацию и снова сюда.}
+{Speech 9 Answer 10}{}{О чём ты?}
+{Speech 10}{}{Старая репликация хабологов, она отключена от их сети, но эти выродки как-то запустили её и пользуются...}
+{Speech 10 Answer 11}{}{Что мне теперь делать?}
+{Speech 11}{}{Я бы тебе посоветовал освоиться, а затем поговорить с Томом.}
+{Speech 11 Answer 12}{}{Ясно, пойду я.}
+{Speech 12}{}{Ну, бывай!}
+{Speech 12 Answer Exit}{}{Спасибо.}
+
+[Text engl]
+{Name}{}{Slave}
+{DescAliveShort}{}{Slave}
+{DescAliveFull}{}{An old slave}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 11}{}{знаком}
+{Speech 2}{}{You've come to your senses?}
+{Speech 2 Answer 3}{}{Oh, where am I?}
+{Speech 3}{}{Heh... You're private property now!}
+{Speech 3 Answer 4}{}{What?! I'm a free citizen!}
+{Speech 4}{}{It's a slaver camp. Forget about rights and freedoms.}
+{Speech 4 Answer 5}{}{So what should I do?}
+{Speech 5}{}{You work quiet - you don't get your ass kicked. You work good - you may even get something to eat.}
+{Speech 5 Answer 6}{}{I got to get out of here!}
+{Speech 6}{}{Ha-ha. You think you're the smartest? What do you think is this collar and all these guards for? [points at the device on your neck]}
+{Speech 6 Answer 7}{}{[Try to take off the collar]}
+{Speech 7}{}{It's no use. They explode if you get far enough from camp, by the way....}
+{Speech 7 Answer 8}{}{Surely there must be a way to get it off!}
+{Speech 8}{}{If there was one, I wouldn't rot in this hellhole...}
+{Speech 8 Answer 9}{}{Were there no attempts to escape?}
+{Speech 9}{}{But there were! Many times. All of them ended in the Replication Ceter and then back here.}
+{Speech 9 Answer 10}{}{What are you talking about?}
+{Speech 10}{}{Hubologists' Replication Station. It's off the network, but these motherfuckers got it going somehow...}
+{Speech 10 Answer 11}{}{What do I do now?}
+{Speech 11}{}{I suggest you look around and then talk to Tom.}
+{Speech 11 Answer 12}{}{All right, I should go}
+{Speech 12}{}{Good luck!}
+{Speech 12 Answer Exit}{}{Thanks.}
+
+[Text ukra]
+{Name}{}{Раб}
+{DescAliveShort}{}{Раб}
+{DescAliveFull}{}{Старый раб}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 11}{}{знаком}
+{Speech 2}{}{Очухал@sex@|ся|ась|?}
+{Speech 2 Answer 3}{}{Ох, где это я?}
+{Speech 3}{}{Эх, бродяга... Ты теперь частная собственность!}
+{Speech 3 Answer 4}{}{Что?! Я - свободн@sex@|ый гражданин|ая гражданка|!}
+{Speech 4}{}{Это рабовладельческий лагерь. Забудь тут о своих правах и о свободах.}
+{Speech 4 Answer 5}{}{И что теперь делать?}
+{Speech 5}{}{Работаешь тихо - не получаешь пинков от этих псов, а если хорошо поработаешь, то и пожрать перепадёт!}
+{Speech 5 Answer 6}{}{Нужно делать ноги!}
+{Speech 6}{}{Ха!@sex@|Умник нашёлся|Умная какая|! А ошейники с охраной на что? [Показывает на устройство на вашей шее]}
+{Speech 6 Answer 7}{}{[Попытаться снять ошейник]}
+{Speech 7}{}{Снять не получится. Ах,да! Они взрываются, если уйти далеко от лагеря, так-то....}
+{Speech 7 Answer 8}{}{Ну есть же способ от него избавиться?}
+{Speech 8}{}{Ох, если бы я знал, то тут не гнил...}
+{Speech 8 Answer 9}{}{Неужели не было хоть каких-то попыток сбежать?}
+{Speech 9}{}{Почему же? Были и не раз, только у нас всё равно одна дорога: на старую репликацию и снова сюда.}
+{Speech 9 Answer 10}{}{О чём ты?}
+{Speech 10}{}{Старая репликация хабологов, она отключена от их сети, но эти выродки как-то запустили её и пользуются...}
+{Speech 10 Answer 11}{}{Что мне теперь делать?}
+{Speech 11}{}{Я бы тебе посоветовал освоиться, а затем поговорить с Томом.}
+{Speech 11 Answer 12}{}{Ясно, пойду я.}
+{Speech 12}{}{Ну, бывай!}
+{Speech 12 Answer Exit}{}{Спасибо.}

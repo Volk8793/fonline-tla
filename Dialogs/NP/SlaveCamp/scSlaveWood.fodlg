@@ -1,0 +1,35 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # --
+
+Speech 2 # Рубить. Рубить! РУБИТЬ!@@Много дров - сытно куш...
+
+[Text russ]
+{Name}{}{Раб}
+{DescAliveShort}{}{Вонючий раб.}
+{DescAliveFull}{}{Вспотевший от рубки деревьев раба, воняющий отборными помоями.}
+{DescAliveFull}{}{Вы видите измученного и худого человека.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{--}
+{Speech 2}{}{Рубить. Рубить! РУБИТЬ!@@Много дров - сытно кушать.@@Порой дрова умней меня.@@Не смотри в лес, он на тебя смотрит.@@Вчера я нашел чей-то кусочек в лесу, хи-хи.@@Если топор потерять топор, Карт сильно бить.@@Не дотрагивайся до МОЕГО топора!@@Волки страшно воют.@@Наш шаман рассказывал про могучего железного дровосека. Я хочу быть похожим на него!}
+
+[Text engl]
+{Name}{}{Slave}
+{DescAliveShort}{}{A stinky slave.}
+{DescAliveFull}{}{A sweaty from wood chopping slave. Your eyes are watering from stench.}
+{DescAliveFull}{}{You see a skinny haggard man.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{--}
+{Speech 2}{}{Chop. Chop! CHOP!@@Many wood - many food.@@Sometimes trees are smarter than me.@@Don't look into the wood, or the wood will look into you.@@Yesterday I found a piece of somebody in the forest, he-he.@@If lose axe, Cart make hurt bad.@@Don't touch my axe!@@Wolves howling makes me scared.@@Our shaman told us of a mighty tin woodsman. I want to be like him!}
+
+[Text ukra]
+{Name}{}{Раб}
+{DescAliveShort}{}{Вонючий раб.}
+{DescAliveFull}{}{Вспотевший от рубки деревьев раба, воняющий отборными помоями.}
+{DescAliveFull}{}{Вы видите измученного и худого человека.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{--}
+{Speech 2}{}{Рубить. Рубить! РУБИТЬ!@@Много дров - сытно кушать.@@Порой дрова умней меня.@@Не смотри в лес, он на тебя смотрит.@@Вчера я нашел чей-то кусочек в лесу, хи-хи.@@Если топор потерять топор, Карт сильно бить.@@Не дотрагивайся до МОЕГО топора!@@Волки страшно воют.@@Наш шаман рассказывал про могучего железного дровосека. Я хочу быть похожим на него!}

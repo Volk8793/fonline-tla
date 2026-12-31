@@ -1,0 +1,7 @@
+[ProtoCritter]
+$Parent = npPeasant
+ReplicationTime = 5
+DialogId = scSun
+
+$Text russ = Сунь
+$Text engl = Sun

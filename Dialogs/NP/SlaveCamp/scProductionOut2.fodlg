@@ -1,0 +1,94 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # Answer text
+
+Speech 3 # [Обыскивает вас] Все в порядке, можешь проходить.
+
+Speech 4 # [Обыскивает вас] Я не могу выпустить тебя наруж...
+
+Speech 2 # Чё, наружу собрался? Я должен обыскать тебя.
+  Answer Exit # Я, пожалуй, еще задержусь.
+  Answer 3 # Валяй, я хочу на воздух.
+    Demand Item Player 10mm_jhp == 0
+    Demand Item Player 9mm_ammo == 0
+    Demand Item Player gunpowder == 0
+    Demand Item Player plastic_explosives_dull == 0
+    Demand Item Player exp_collar_craft == 0
+    Demand Item Player 10mm_ap == 0
+    Demand Item Player 14mm_ap == 0
+    Demand Item Player 223_fmj == 0
+    Demand Item Player 5mm_ap == 0
+    Demand Item Player 5mm_jhp == 0
+    Demand Item Player 9mm_ball == 0
+    Demand Item Player 44_magnum_jhp == 0
+    Demand Item Player 44_fmj_magnum == 0
+    Result Script scBase::r_Transit 17
+    Result Script Dialog::TransferToMap Content::Map::slave_camp_main 17
+  Answer 4 # Валяй, я хочу на воздух.
+    Demand Item Player plastic_explosives_dull > 0
+    Demand Or
+    Demand Item Player gunpowder > 0
+    Demand Or
+    Demand Item Player 10mm_jhp > 0
+    Demand Or
+    Demand Item Player 9mm_ammo > 0
+    Demand Or
+    Demand Item Player exp_collar_craft > 0
+    Demand Or
+    Demand Item Player 9mm_ball > 0
+    Demand Or
+    Demand Item Player 5mm_jhp > 0
+    Demand Or
+    Demand Item Player 5mm_ap > 0
+    Demand Or
+    Demand Item Player 44_magnum_jhp > 0
+    Demand Or
+    Demand Item Player 44_fmj_magnum > 0
+    Demand Or
+    Demand Item Player 223_fmj > 0
+    Demand Or
+    Demand Item Player 14mm_ap > 0
+    Demand Or
+    Demand Item Player 10mm_ap > 0
+
+[Text russ]
+{Name}{}{Охранница}
+{DescAliveShort}{}{Серьезная охранница.}
+{DescAliveFull}{}{Охранница с каменным лицом. Она явно считает свой пост самым важным на свете.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 3}{}{[Обыскивает вас] Все в порядке, можешь проходить.}
+{Speech 4}{}{[Обыскивает вас] Я не могу выпустить тебя наружу с этими вещами.}
+{Speech 2}{}{Чё, наружу собрался? Я должен обыскать тебя.}
+{Speech 2 Answer Exit}{}{Я, пожалуй, еще задержусь.}
+{Speech 2 Answer 3}{}{Валяй, я хочу на воздух.}
+{Speech 2 Answer 4}{}{Валяй, я хочу на воздух.}
+
+[Text engl]
+{Name}{}{Female Guard}
+{DescAliveShort}{}{Serious guard.}
+{DescAliveFull}{}{A female guard with stone cold face. She really believes her duties to be important.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 3}{}{All right, you may pass.}
+{Speech 4}{}{I can't let you out with these things.}
+{Speech 2}{}{Going out? I have to search you.}
+{Speech 2 Answer Exit}{}{I'd rather stay in.}
+{Speech 2 Answer 3}{}{Okay, I want to get out.}
+{Speech 2 Answer 4}{}{Okay, I want to get out.}
+
+[Text ukra]
+{Name}{}{Охранница}
+{DescAliveShort}{}{Серьезная охранница.}
+{DescAliveFull}{}{Охранница с каменным лицом. Она явно считает свой пост самым важным на свете.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 3}{}{[Обыскивает вас] Все в порядке, можешь проходить.}
+{Speech 4}{}{[Обыскивает вас] Я не могу выпустить тебя наружу с этими вещами.}
+{Speech 2}{}{Чё, наружу собрался? Я должен обыскать тебя.}
+{Speech 2 Answer Exit}{}{Я, пожалуй, еще задержусь.}
+{Speech 2 Answer 3}{}{Валяй, я хочу на воздух.}
+{Speech 2 Answer 4}{}{Валяй, я хочу на воздух.}

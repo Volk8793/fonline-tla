@@ -1,0 +1,26 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # Answer text
+
+Speech 2 # Злые сценаристы пока не написали для меня диалога.
+
+[Text russ]
+{Name}{}{Зигмунд}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Злые сценаристы пока не написали для меня диалога.}
+
+[Text engl]
+{Name}{}{Sigmund}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Evil writers haven't written a dialogue for me yet.}
+
+[Text ukra]
+{Name}{}{none}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Злые сценаристы пока не написали для меня диалога.}

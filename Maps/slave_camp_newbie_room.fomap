@@ -1,0 +1,543 @@
+[ProtoMap]
+CurDayTime = 720
+DayColor = 18 128 103 51 18 128 95 40 53 128 86 29
+DayTime = 300 600 1140 1380
+Size = 100 100
+WorkHex = 79 31
+
+[$Name/Item]
+$Id = 4294967091
+$Proto = club
+CritterId = 4294967092
+CritterSlot = Main
+Ownership = CritterInventory
+
+[$Name/Critter]
+$Id = 4294967092
+$Proto = scSlaveWoman
+DialogId = scSlave
+#Dir = 5
+Dir = 330
+ReplicationTime = 10
+Hex = 67 36
+
+[$Name/Item]
+$Id = 4294967294
+$Proto = wall_6016
+Hex = 66 30
+
+[$Name/Item]
+$Id = 4294967293
+$Proto = wall_5992
+Hex = 67 30
+
+[$Name/Item]
+$Id = 4294967292
+$Proto = BlockLight
+Hex = 66 31
+
+[$Name/Item]
+$Id = 4294967291
+$Proto = Block
+Hex = 67 31
+
+[$Name/Item]
+$Id = 4294967290
+$Proto = wall_6013
+Hex = 68 30
+
+[$Name/Item]
+$Id = 4294967289
+$Proto = wall_5992
+Hex = 69 30
+
+[$Name/Item]
+$Id = 4294967288
+$Proto = wall_6009
+Hex = 66 32
+
+[$Name/Item]
+$Id = 4294967287
+$Proto = generic_2618
+Hex = 67 32
+
+[$Name/Item]
+$Id = 4294967286
+$Proto = generic_2614
+Hex = 68 31
+
+[$Name/Item]
+$Id = 4294967285
+$Proto = generic_2619
+Hex = 68 31
+
+[$Name/Item]
+$Id = 4294967284
+$Proto = Block
+Hex = 69 31
+
+[$Name/Item]
+$Id = 4294967283
+$Proto = wall_6013
+Hex = 70 30
+
+[$Name/Item]
+$Id = 4294967282
+$Proto = wall_5992
+Hex = 71 30
+
+[$Name/Item]
+$Id = 4294967281
+$Proto = wall_6004
+Hex = 66 33
+
+[$Name/Item]
+$Id = 4294967280
+$Proto = Block
+Hex = 71 31
+
+[$Name/Item]
+$Id = 4294967279
+$Proto = wall_6013
+Hex = 72 30
+
+[$Name/Item]
+$Id = 4294967278
+$Proto = generic_3529
+Hex = 72 30
+
+[$Name/Item]
+$Id = 4294967277
+$Proto = wall_5992
+Hex = 73 30
+
+[$Name/Item]
+$Id = 4294967276
+$Proto = wall_6010
+Hex = 66 34
+
+[$Name/Item]
+$Id = 4294967275
+$Proto = Block
+Hex = 73 31
+
+[$Name/Item]
+$Id = 4294967274
+$Proto = wall_6013
+Hex = 74 30
+
+[$Name/Item]
+$Id = 4294967273
+$Proto = wall_5992
+Hex = 75 30
+
+[$Name/Item]
+$Id = 4294967272
+$Proto = wall_6004
+Hex = 66 35
+
+[$Name/Item]
+$Id = 4294967271
+$Proto = generic_2067
+Hex = 69 34
+
+[$Name/Item]
+$Id = 4294967270
+$Proto = generic_2067
+Hex = 70 33
+
+[$Name/Item]
+$Id = 4294967269
+$Proto = Block
+Hex = 75 31
+
+[$Name/Item]
+$Id = 4294967268
+$Proto = wall_6028
+Hex = 76 30
+
+[$Name/Item]
+$Id = 4294967266
+$Proto = wall_6009
+Hex = 66 36
+
+[$Name/Item]
+$Id = 4294967264
+$Proto = generic_2067
+Hex = 69 35
+
+[$Name/Item]
+$Id = 4294967263
+$Proto = generic_2067
+Hex = 71 34
+
+[$Name/Item]
+$Id = 4294967260
+$Proto = wall_6004
+Hex = 66 37
+
+[$Name/Item]
+$Id = 4294967259
+$Proto = generic_2067
+Hex = 69 36
+
+[$Name/Item]
+$Id = 4294967258
+$Proto = generic_2067
+Hex = 71 35
+
+[$Name/Item]
+$Id = 4294967257
+$Proto = generic_2627
+Hex = 74 33
+
+[$Name/Item]
+$Id = 4294967256
+$Proto = generic_2067
+Hex = 75 33
+
+[$Name/Item]
+$Id = 4294967255
+$Proto = wall_6009
+Hex = 76 32
+
+[$Name/Item]
+$Id = 4294967253
+$Proto = wall_6010
+Hex = 66 38
+
+[$Name/Item]
+$Id = 4294967252
+$Proto = generic_2067
+Hex = 69 37
+
+[$Name/Item]
+$Id = 4294967251
+$Proto = generic_2606
+Hex = 70 36
+
+[$Name/Item]
+$Id = 4294967250
+$Proto = generic_2067
+Hex = 71 36
+
+[$Name/Item]
+$Id = 4294967248
+$Proto = generic_2067
+Hex = 74 34
+
+[$Name/Item]
+$Id = 4294967247
+$Proto = wall_6004
+Hex = 76 33
+
+[$Name/Item]
+$Id = 4294967246
+$Proto = wall_6004
+Hex = 66 39
+
+[$Name/Item]
+$Id = 4294967245
+$Proto = generic_2067
+Hex = 70 37
+
+[$Name/Item]
+$Id = 4294967244
+$Proto = generic_2067
+Hex = 71 37
+
+[$Name/Item]
+$Id = 4294967243
+$Proto = generic_2628
+Hex = 74 35
+
+[$Name/Item]
+$Id = 4294967242
+$Proto = wall_6010
+Hex = 76 34
+
+[$Name/Item]
+$Id = 4294967241
+$Proto = wall_6009
+Hex = 66 40
+
+[$Name/Item]
+$Id = 4294967240
+$Proto = generic_2067
+Hex = 74 36
+
+[$Name/Item]
+$Id = 4294967239
+$Proto = wall_6004
+Hex = 76 35
+
+[$Name/Item]
+$Id = 4294967237
+$Proto = wall_6004
+Hex = 66 41
+
+[$Name/Item]
+$Id = 4294967236
+$Proto = generic_2067
+Hex = 75 37
+
+[$Name/Item]
+$Id = 4294967235
+$Proto = wall_6009
+Hex = 76 36
+
+[$Name/Item]
+$Id = 4294967232
+$Proto = wall_6029
+Hex = 66 42
+
+[$Name/Item]
+$Id = 4294967231
+$Proto = Block
+Hex = 66 42
+
+[$Name/Item]
+$Id = 4294967230
+$Proto = wall_6018
+Hex = 67 42
+
+[$Name/Item]
+$Id = 4294967229
+$Proto = wall_6004
+Hex = 76 37
+
+[$Name/Item]
+$Id = 4294967225
+$Proto = wall_6020
+Hex = 69 42
+
+[$Name/Item]
+$Id = 4294967224
+$Proto = wall_6010
+Hex = 76 38
+
+[$Name/Item]
+$Id = 4294967218
+$Proto = wall_6017
+Hex = 70 42
+
+[$Name/Item]
+$Id = 4294967217
+$Proto = wall_6002
+Hex = 71 42
+
+[$Name/Item]
+$Id = 4294967216
+$Proto = wall_6004
+Hex = 76 39
+
+[$Name/Item]
+$Id = 4294967211
+$Proto = wall_6001
+Hex = 72 42
+
+[$Name/Item]
+$Id = 4294967210
+$Proto = generic_2150
+Hex = 72 42
+
+[$Name/Item]
+$Id = 4294967209
+$Proto = wall_5998
+Hex = 73 42
+
+[$Name/Item]
+$Id = 4294967208
+$Proto = generic_2147
+Hex = 73 42
+
+[$Name/Item]
+$Id = 4294967207
+$Proto = wall_6009
+Hex = 76 40
+
+[$Name/Item]
+$Id = 4294967202
+$Proto = wall_5997
+Hex = 74 42
+
+[$Name/Item]
+$Id = 4294967201
+$Proto = wall_5992
+Hex = 75 42
+
+[$Name/Item]
+$Id = 4294967200
+$Proto = wall_6004
+Hex = 76 41
+
+[$Name/Item]
+$Id = 4294967197
+$Proto = generic_2032
+Hex = 75 43
+
+[$Name/Item]
+$Id = 4294967195
+$Proto = wall_6030
+Hex = 76 42
+
+[$Name/Item]
+$Id = 4294967189
+$Proto = generic_2827
+Hex = 76 43
+
+[$Name/Item]
+$Id = 4294967177
+$Proto = tile_RST1000
+Hex = 65 30
+
+[$Name/Item]
+$Id = 4294967173
+$Proto = tile_RST1000
+Hex = 67 30
+
+[$Name/Item]
+$Id = 4294967169
+$Proto = tile_TOWR06
+Hex = 65 32
+
+[$Name/Item]
+$Id = 4294967168
+$Proto = tile_TOWR06
+Hex = 69 30
+
+[$Name/Item]
+$Id = 4294967164
+$Proto = tile_PLT1000
+Hex = 67 32
+
+[$Name/Item]
+$Id = 4294967163
+$Proto = tile_TOWR02
+Hex = 71 30
+
+[$Name/Item]
+$Id = 4294967160
+$Proto = tile_TOWR04
+Hex = 65 34
+
+[$Name/Item]
+$Id = 4294967159
+$Proto = tile_TOWR10
+Hex = 69 32
+
+[$Name/Item]
+$Id = 4294967158
+$Proto = tile_TOWR07
+Hex = 73 30
+
+[$Name/Item]
+$Id = 4294967155
+$Proto = tile_TOWR01
+Hex = 67 34
+
+[$Name/Item]
+$Id = 4294967154
+$Proto = tile_TOWR01
+Hex = 71 32
+
+[$Name/Item]
+$Id = 4294967151
+$Proto = tile_TOWR04
+Hex = 65 36
+
+[$Name/Item]
+$Id = 4294967150
+$Proto = tile_TOWR01
+Hex = 69 34
+
+[$Name/Item]
+$Id = 4294967149
+$Proto = tile_TOWR05
+Hex = 73 32
+
+[$Name/Item]
+$Id = 4294967146
+$Proto = tile_TOWR01
+Hex = 67 36
+
+[$Name/Item]
+$Id = 4294967145
+$Proto = tile_TOWR01
+Hex = 71 34
+
+[$Name/Item]
+$Id = 4294967142
+$Proto = tile_TOWR04
+Hex = 65 38
+
+[$Name/Item]
+$Id = 4294967141
+$Proto = tile_TOWR01
+Hex = 69 36
+
+[$Name/Item]
+$Id = 4294967140
+$Proto = tile_TOWR05
+Hex = 73 34
+
+[$Name/Item]
+$Id = 4294967137
+$Proto = tile_TOWR01
+Hex = 67 38
+
+[$Name/Item]
+$Id = 4294967136
+$Proto = tile_TOWR01
+Hex = 71 36
+
+[$Name/Item]
+$Id = 4294967131
+$Proto = tile_TOWR01
+Hex = 69 38
+
+[$Name/Item]
+$Id = 4294967130
+$Proto = tile_TOWR05
+Hex = 73 36
+
+[$Name/Item]
+$Id = 4294967127
+$Proto = tile_TOWR03
+Hex = 67 40
+
+[$Name/Item]
+$Id = 4294967126
+$Proto = tile_TOWR01
+Hex = 71 38
+
+[$Name/Item]
+$Id = 4294967122
+$Proto = tile_TOWR03
+Hex = 69 40
+
+[$Name/Item]
+$Id = 4294967121
+$Proto = tile_TOWR05
+Hex = 73 38
+
+[$Name/Item]
+$Id = 4294967117
+$Proto = tile_TOWR03
+Hex = 71 40
+
+[$Name/Item]
+$Id = 4294967112
+$Proto = tile_TOWR09
+Hex = 73 40
+
+[$Name/Item]
+$Id = 4294967095
+$Proto = tile_TOWR04
+Hex = 65 40
+
+[$Name/Item]
+$Id = 4294967093
+$Proto = Entrance
+Grid_ToMapEntry = 240
+Hex = 67 35

@@ -1,0 +1,40 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter Common uint8 QuestNewbieSunLubricant1 Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieSunLubricant Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbiePlants Group = Quests OwnerSync Persistent Mutable
+
+/** FIXME Comments
+  * 13: Attack was changed on None
+*/
+#if SERVER
+namespace scSun {
+// FIXME r_PlantStart 
+[[DialogResult]]
+void r_PlantStart( Critter player, Critter npc )
+{
+    /*
+    GameVar@ count = GetLocalVar( LVAR_q_newbie_plants, player.Id );
+    if( not valid( count ) )
+        return;
+    count = 2 + player.Param[ KILL_PLANT ];
+    */
+}
+
+// FIXME d_PlantCheck 
+[[DialogDemand]]
+bool d_PlantCheck( Critter player, Critter npc )
+{
+    return false;
+    /*
+    GameVar@ count = GetLocalVar( LVAR_q_newbie_plants, player.Id );
+    if( not valid( count ) )
+        return false;
+    if( ( player.Param[ KILL_PLANT ] - count.GetValue() ) + 2 >= 5 )
+        return true;
+    return false;
+    */
+}
+}
+#endif

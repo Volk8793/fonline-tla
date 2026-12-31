@@ -1,0 +1,423 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # умный
+    Demand Property Player Intellect > 3
+    Demand Item Player exp_collar > 0
+  Answer 12 # тупой
+    Demand Property Player Intellect < 4
+    Demand Item Player exp_collar > 0
+  Answer 13 # другое
+
+Speech 2 # Чего тебе?@@Аа, ты снова живой.. С чем пожаловал?
+  Answer 3 # Да вот, осматриваюсь. Чем занимаешься?
+    Demand Property Player QuestNewbieEscape == 0
+  Answer 4 # Так что насчет ошейника?
+    Demand Property Player QuestNewbieEscape == 1
+    Demand Property Player Level > 4
+  Answer Exit # Просто хотелось поздороваться.
+  Answer 5 # Меня снова окольцевали. Нужна твоя помощь.
+    Demand Property Player QuestNewbieEscape == 2
+    Demand Property Player Intellect >= 4
+    Demand Property Player Level > 4
+  Answer 12 # Твоя помочь моя снова? [Указываете рукой на шею]
+    Demand Property Player QuestNewbieEscape == 2
+    Demand Property Player Intellect < 4
+    Demand Property Player Level > 4
+  Answer 14 # Том, помоги наладить связь с внешним миром и по...
+
+Speech 3 # Просто пытаюсь выжить. Все мы здесь рабы и долж...
+  Answer 4 # Значит, у тебя есть что-то интересное для меня?
+    Demand Property Player Level > 4
+    Result Property Player QuestNewbieEscape = 1
+  Answer Exit # Возможно, стоит об этом поговорить позже.
+  Answer 20 # Значит, у тебя есть что-то интересное для меня?
+    Demand Property Player Level < 5
+
+Speech 4 # Я могу рассказать тебе как снять ошейник, но эт...
+  Answer 5 # Что ты хочешь?
+    Result Property Player QuestNewbieEscape = 1
+  Answer 21 # И почему я должен тебе поверить?
+  Answer Exit # О нет, так нельзя делать! Охрана меня увидит и ...
+    Demand Property Player Intellect >= 4
+  Answer Exit* # Охрана делать больно. Моя боится.
+    Demand Property Player Intellect < 4
+
+Speech 5 # Какие-то жалкие 500 монет и ты будешь очень бли...
+  Answer 7 # У меня не хватает денег.
+    Demand Item Player bottle_caps < 500
+  Answer 6 # Просто расскажи мне это. [Даете деньги]
+    Demand Item Player bottle_caps > 499
+    Result Property Player QuestNewbieEscape = 2
+    Result Property Player QuestNewbieRedemption = 7
+    Result Item Player bottle_caps -= 500
+    Result Script scBase::r_GetOut
+  Answer 8 # 250 монет и по рукам? [Протягиваете руку]
+    Demand Property Player SkillBarter >= 60
+    Demand Item Player bottle_caps > 249
+    Result Property Player QuestNewbieEscape = 2
+    Result Property Player QuestNewbieRedemption = 7
+    Result Item Player bottle_caps -= 250
+    Result Script scBase::r_GetOut
+  Answer 9 # Могу отдать только 250 монет, их будет достаточ...
+    Demand Property Player Charisma > 4
+    Demand Item Player bottle_caps > 249
+    Demand Or
+    Demand Property Player SkillSpeech >= 60
+    Demand Item Player bottle_caps > 249
+    Result Property Player QuestNewbieEscape = 2
+    Result Property Player QuestNewbieRedemption = 7
+    Result Item Player bottle_caps -= 250
+    Result Script scBase::r_GetOut
+  Answer 10 # Как ты смотришь на то, что я сейчас скормлю тво...
+    Demand Property Player Strength > 7
+    Result Property Player QuestNewbieEscape = 2
+    Result Property Player QuestNewbieRedemption = 7
+    Result Script scBase::r_GetOut
+  Answer 11 # И как вы предлагаете открыть этот магнитоплазме...
+    Demand Property Player SkillScience >= 60
+    Result Property Player QuestNewbieEscape = 2
+    Result Property Player QuestNewbieRedemption = 7
+    Result Script scBase::r_GetOut
+  Answer Exit # Давайте вернемся к этом разговору потом.
+
+Speech 7 # Приходи когда сможешь себе это позволить.
+
+Speech 6 # [Том рассказывает вам как можно с минимальными ...
+
+Speech 8 # А вы умеете торговаться. По рукам. [Том рассказ...
+
+Speech 9 # Мне довольно трудно вам отказать. Хорошо. [Том ...
+
+Speech 10 # [Он нервно сглотнул и рассказал как можно с мин...
+
+Speech 11 # О да ты разбираешся в технике! [Вы увлеченно об...
+
+Speech 12 # Смотрю ты не очень разговорчив. Эй, могу тебе п...
+  Answer 6 # Угу-угу! [Даете деньги]
+    Demand Item Player bottle_caps > 499
+    Result Property Player QuestNewbieEscape = 2
+    Result Property Player QuestNewbieRedemption = 7
+    Result Item Player bottle_caps -= 500
+    Result Script scBase::r_GetOut
+  Answer 6* # Уииииии. Иметь только 250. [Очаровательно улыба...
+    Demand Property Player Charisma > 4
+    Demand Item Player bottle_caps > 249
+    Result Property Player QuestNewbieEscape = 2
+    Result Property Player QuestNewbieRedemption = 7
+    Result Item Player bottle_caps -= 250
+    Result Script scBase::r_GetOut
+  Answer 10 # Гррррр! Если твоя не снять ошейник, моя долго у...
+    Demand Property Player Strength > 7
+    Result Property Player QuestNewbieEscape = 2
+    Result Property Player QuestNewbieRedemption = 7
+    Result Script scBase::r_GetOut
+  Answer 24 # Тьфу!
+  Answer 14 # Хотет окно в мир! Особый счот создават!
+
+Speech 13 # Больше мне нечего тебе предложить.
+
+Speech 20 # Возможно, когда ты будете более опытен, мы може...
+
+Speech 21 # Я множество раз участвовал в процессе их сборки...
+  Answer 22 # Хотелось бы верить, но удивительно, почему ты с...
+  Answer 22* # А если ошейник взорвется во время взлома?
+  Answer Exit # Раскажешь эту сказку другому придурку.
+  Answer 5 # Ну, допустим. Какова цена?
+
+Speech 22 # [Поднимает волосы с шеи. К вашему удивлению, по...
+  Answer 23 # А ты не боишься, что я тебя сейчас просто сдам?
+  Answer 5 # Так бы сразу и говорил. О какой плате была речь?
+
+Speech 23 # Тогда тебя просто акуратно пристрелят мои старш...
+  Answer 5 # Не гарячись, давай обсуждать цену.
+  Answer Exit # Посмотрим что ты скажешь, когда вылупишся с нов...
+
+Speech 24 # Приноси деньги, твердолобый.
+
+Speech 14 # [Том достает из под кучи навоза ловко спрятанны...
+  Answer 38 # Создать особый счет
+    #Demand Script PersonalAccount::d_CanCreateNewAcc
+  Answer 42 # Доступ к особому счёту. (Привязать персонажа)
+    #Demand Property Player PersonalAccountNumber == 0
+  Answer 41 # Доступ к возможностям особого счёта.
+    #Demand Property Player PersonalAccountNumber > 0
+    #Demand Script PersonalAccount::d_AccountExist
+    #Demand Property Player PersonalAccountSetup == 1
+
+Speech 38 # Задайте номер для вашего счета из 8 чисел. (наж...
+  #Script PersonalAccount::dlg_CreateAccount
+  Answer Exit # [Выход]
+
+Speech 39 # Задайте пароль для вашего счета, допускаются бу...
+  #Script PersonalAccount::dlg_SetPassword
+  Answer Exit # [Выход]
+
+Speech 40 # Номер вашего счёта: @lex acc@   Пароль к счёту:...
+  #Script PersonalAccount::dlg_ReadAccountData
+  Answer 41 # Перейти к особым возможностям.
+  Answer Exit # [Выход]
+
+Speech 41 # Счет: @lex acc@ Баланс: @lex sum@   Выберите ин...
+  #Script PersonalAccount::dlg_ReadAccountData
+  Answer Exit # Быстрый выход из начальной локации. [10 кредитов]
+    #Demand Script PersonalAccount::d_CheckValue 10
+    Demand Property Player Gender == 0
+    #Result Script PersonalAccount::r_ChangeValue 10
+    Result Script scTom::r_ChangeCritterType 11
+    Result Property Player QuestNewbieRedemption = 20
+    Result Property Player ReplicationMoney += 1000
+    Result Item Player 10mm_jhp += 72
+    Result Item Player leather_jacket += 1
+    Result Item Player healing_powder += 5
+    Result Script Dialog::TransferToGlobal
+    Result Item Player 10mm_smg += 1
+    Result Item Player exp_collar -= 1
+  Answer Exit* # [Выход]
+  Answer Exit** # Быстрый выход из начальной локации. [10 кредитов]
+    #Demand Script PersonalAccount::d_CheckValue 10
+    Demand Property Player Gender == 1
+    Result Script scTom::r_ChangeCritterType 4
+    #Result Script PersonalAccount::r_ChangeValue 10
+    Result Property Player QuestNewbieRedemption = 20
+    Result Property Player ReplicationMoney += 1000
+    Result Item Player 10mm_smg += 1
+    Result Item Player 10mm_jhp += 72
+    Result Item Player leather_jacket += 1
+    Result Item Player healing_powder += 5
+    Result Script Dialog::TransferToGlobal
+    Result Item Player exp_collar -= 1
+
+Speech 42 # Введите номер счета и пароль через пробел. (наж...
+  #Script PersonalAccount::dlg_BindAccount
+  Answer Exit # [Выход]
+
+[Text russ]
+{Name}{}{Том}
+{DescAliveShort}{}{Вы видите одного из рабов, Тома.}
+{DescAliveFull}{}{Это Том, один из рабов в лагере.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{умный}
+{Speech 1 Answer 12}{}{тупой}
+{Speech 1 Answer 13}{}{другое}
+{Speech 2}{}{Чего тебе?@@Аа, ты снова живой.. С чем пожаловал?}
+{Speech 2 Answer 3}{}{Да вот, осматриваюсь. Чем занимаешься?}
+{Speech 2 Answer 4}{}{Так что насчет ошейника?}
+{Speech 2 Answer Exit}{}{Просто хотелось поздороваться.}
+{Speech 2 Answer 5}{}{Меня снова окольцевали. Нужна твоя помощь.}
+{Speech 2 Answer 12}{}{Твоя помочь моя снова? [Указываете рукой на шею]}
+{Speech 2 Answer 14}{}{Том, помоги наладить связь с внешним миром и получить доступ к особому счёту.}
+{Speech 3}{}{Просто пытаюсь выжить. Все мы здесь рабы и должны  держаться друг за друга.}
+{Speech 3 Answer 4}{}{Значит, у тебя есть что-то интересное для меня?}
+{Speech 3 Answer Exit}{}{Возможно, стоит об этом поговорить позже.}
+{Speech 3 Answer 20}{}{Значит, у тебя есть что-то интересное для меня?}
+{Speech 4}{}{Я могу рассказать тебе как снять ошейник, но это будет кое-чего стоить.}
+{Speech 4 Answer 5}{}{Что ты хочешь?}
+{Speech 4 Answer 21}{}{И почему я должен тебе поверить?}
+{Speech 4 Answer Exit}{}{О нет, так нельзя делать! Охрана меня увидит и будет очень плохо. Лучше я упорным трудом докажу свою пользу.}
+{Speech 4 Answer Exit*}{}{Охрана делать больно. Моя боится.}
+{Speech 5}{}{Какие-то жалкие 500 монет и ты будешь очень близко к свободе.}
+{Speech 5 Answer 7}{}{У меня не хватает денег.}
+{Speech 5 Answer 6}{}{Просто расскажи мне это. [Даете деньги]}
+{Speech 5 Answer 8}{}{250 монет и по рукам? [Протягиваете руку]}
+{Speech 5 Answer 9}{}{Могу отдать только 250 монет, их будет достаточно? [Добродушно улыбаетесь]}
+{Speech 5 Answer 10}{}{Как ты смотришь на то, что я сейчас скормлю твой труп тем недоразвитым в клетке?}
+{Speech 5 Answer 11}{}{И как вы предлагаете открыть этот магнитоплазменный замок?}
+{Speech 5 Answer Exit}{}{Давайте вернемся к этом разговору потом.}
+{Speech 7}{}{Приходи когда сможешь себе это позволить.}
+{Speech 6}{}{[Том рассказывает вам как можно с минимальными познаниями в науке открыть замок на ошейнике]}
+{Speech 8}{}{А вы умеете торговаться. По рукам. [Том рассказывает вам как можно с минимальными познаниями в науке открыть замок на ошейнике]}
+{Speech 9}{}{Мне довольно трудно вам отказать. Хорошо. [Том рассказывает вам как можно с минимальными познаниями в науке открыть замок на ошейнике]}
+{Speech 10}{}{[Он нервно сглотнул и рассказал как можно с минимальными познаниями в науке открыть замок на ошейнике]}
+{Speech 11}{}{О да ты разбираешся в технике! [Вы увлеченно обсуждаете с ним все тонкости открытия замка. С вашими познаниями в науке это будет плевое дело]}
+{Speech 12}{}{Смотрю ты не очень разговорчив. Эй, могу тебе помочь сбежать отсюда. Покажу как открыть замок на ошейнике. 500 монет, дружище.}
+{Speech 12 Answer 6}{}{Угу-угу! [Даете деньги]}
+{Speech 12 Answer 6*}{}{Уииииии. Иметь только 250. [Очаровательно улыбаетесь и подмигиваете Тому]}
+{Speech 12 Answer 10}{}{Гррррр! Если твоя не снять ошейник, моя долго убивать твою! [Угрожающе размахиваете руками]}
+{Speech 12 Answer 24}{}{Тьфу!}
+{Speech 12 Answer 14}{}{Хотет окно в мир! Особый счот создават!}
+{Speech 13}{}{Больше мне нечего тебе предложить.}
+{Speech 20}{}{Возможно, когда ты будете более опытен, мы можем обсудить кое-что интересное.}
+{Speech 21}{}{Я множество раз участвовал в процессе их сборки и хорошо изучил. Работорговцы используют примитивный механизм. Для нормального замка у них нет ни технологии, ни средств. Впрочем, верить или нет, - дело твое.}
+{Speech 21 Answer 22}{}{Хотелось бы верить, но удивительно, почему ты сам ещё в этом ужасном месте?}
+{Speech 21 Answer 22*}{}{А если ошейник взорвется во время взлома?}
+{Speech 21 Answer Exit}{}{Раскажешь эту сказку другому придурку.}
+{Speech 21 Answer 5}{}{Ну, допустим. Какова цена?}
+{Speech 22}{}{[Поднимает волосы с шеи. К вашему удивлению, под ними нет ни следа от ошейника] По правде говоря, мне и здесь неплохо. Часть дохода от таких, как ты, я отстегиваю некоторым охранникам. Оставшегося мне хватает на нормальную еду, спокойный сон и шлюх, которых приводит охрана. Что ещё нужно человеку в наше время? Но видимо тебе промыли мозги так. что ты не в курсе идиллии происходящей вне этого лагеря..}
+{Speech 22 Answer 23}{}{А ты не боишься, что я тебя сейчас просто сдам?}
+{Speech 22 Answer 5}{}{Так бы сразу и говорил. О какой плате была речь? }
+{Speech 23}{}{Тогда тебя просто акуратно пристрелят мои старшие знакомые  и мы увидимся позже. Ты же не знаешь к кому обратиться, не так ли, дружок? [Весело подмигивает вам] Но мне надоел этот спектакль, либо плати деньги, либо иди гуляй с полкилограмом тротила на шее.}
+{Speech 23 Answer 5}{}{Не гарячись, давай обсуждать цену.}
+{Speech 23 Answer Exit}{}{Посмотрим что ты скажешь, когда вылупишся с новым грузилом на шее и свежими мозгами.}
+{Speech 24}{}{Приноси деньги, твердолобый.}
+{Speech 14}{}{[Том достает из под кучи навоза ловко спрятанный пипбой]}
+{Speech 14 Answer 38}{}{Создать особый счет}
+{Speech 14 Answer 42}{}{Доступ к особому счёту. (Привязать персонажа)}
+{Speech 14 Answer 41}{}{Доступ к возможностям особого счёта.}
+{Speech 38}{}{Задайте номер для вашего счета из 8 чисел. (нажав кнопку "Сказать") \nНе забывайте номер счёта.}
+{Speech 38 Answer Exit}{}{[Выход]}
+{Speech 39}{}{Задайте пароль для вашего счета, допускаются буквы и цифры. (нажав кнопку "Сказать") \nМаксимальная длина пароля 15 символов. Не используйте пробел в пароле!!}
+{Speech 39 Answer Exit}{}{[Выход]}
+{Speech 40}{}{Номер вашего счёта: @lex acc@ \nПароль к счёту: @lex pass@. \nСумма на счете: @lex sum@. \n\nЗапишите эти данные.}
+{Speech 40 Answer 41}{}{Перейти к особым возможностям.}
+{Speech 40 Answer Exit}{}{[Выход]}
+{Speech 41}{}{Счет: @lex acc@ Баланс: @lex sum@ \nВыберите интересующую вас возможность. \n(узнать подробнее о возможностях и способах получения кредитов можно на форуме fallout2online.com/forum, в разделе Общий, в теме "Развитие и поддержка игрового сервера")}
+{Speech 41 Answer Exit}{}{Быстрый выход из начальной локации. [10 кредитов]}
+{Speech 41 Answer Exit*}{}{[Выход]}
+{Speech 41 Answer Exit**}{}{Быстрый выход из начальной локации. [10 кредитов]}
+{Speech 42}{}{Введите номер счета и пароль через пробел. (нажав кнопку "Сказать")}
+{Speech 42 Answer Exit}{}{[Выход]}
+
+[Text engl]
+{Name}{}{Tom}
+{DescAliveShort}{}{You see Tom, one of the slaves.}
+{DescAliveFull}{}{Tom, one of the camp slaves.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{умный}
+{Speech 1 Answer 12}{}{тупой}
+{Speech 1 Answer 13}{}{другое}
+{Speech 2}{}{What do you want?@@Ah, you still alive. What is it?}
+{Speech 2 Answer 3}{}{Just looking around. What is it?}
+{Speech 2 Answer 4}{}{What about the collar?}
+{Speech 2 Answer Exit}{}{Just wanted to day hello.}
+{Speech 2 Answer 5}{}{I was ringed again. Need your help.}
+{Speech 2 Answer 12}{}{You help my again? [Point at your neck]}
+{Speech 2 Answer 14}{}{Tom, help me to connect to outer network and get access to Credit account.}
+{Speech 3}{}{Just trying to survive. We slaves should stand for each other.}
+{Speech 3 Answer 4}{}{So you have something of interest for me?}
+{Speech 3 Answer Exit}{}{Maybe, we should talk about it later.}
+{Speech 3 Answer 20}{}{So you have something of interest for me?}
+{Speech 4}{}{I can tell you how to take off the collar, but it will cost you.}
+{Speech 4 Answer 5}{}{How much?}
+{Speech 4 Answer 21}{}{Why should I trust you?}
+{Speech 4 Answer Exit}{}{Oh no, we can't do it!The guard will see us. I'd rather make my way out of here with hard labor.}
+{Speech 4 Answer Exit*}{}{Guard make hurt. Me scared.}
+{Speech 5}{}{Just $500, and you'll be closer to freedom than ever.}
+{Speech 5 Answer 7}{}{I don't have enough money.}
+{Speech 5 Answer 6}{}{Tell me. [Give the money]}
+{Speech 5 Answer 8}{}{How about $250 and we settle this matter? [Hold out your hand]}
+{Speech 5 Answer 9}{}{I can only give you $250, will it be enough? [Smile friendly]}
+{Speech 5 Answer 10}{}{How about I feed your corpse to those retards in the cage?}
+{Speech 5 Answer 11}{}{And how exactly are you planning to open this plasma-magnetic lock?}
+{Speech 5 Answer Exit}{}{Let's continue our conversation later.}
+{Speech 7}{}{Come back when you can afford it.}
+{Speech 6}{}{[Tom tells you how to take off the collar with minimal scientific knowledge]}
+{Speech 8}{}{You're good at bargaining, heh. All right. [Tom tells you how to take off the collar with minimal scientific knowledge]}
+{Speech 9}{}{It's hard to refuse you. All right. [Tom tells you how to take off the collar with minimal scientific knowledge]}
+{Speech 10}{}{[Tom gulps nervously and tells you how to take off the collar with minimal scientific knowledge]}
+{Speech 11}{}{Hey, I see you know about electronics! [You get carried away discussing different aspects of electronic lock-picking. With your knowledge it'll be a piece of cake to take off this collar]}
+{Speech 12}{}{Hey, you're not talkative, are you. I can help ypu get out of this place. I know how to open the lock on your ciollar. $500 and I'll tell you, bro.}
+{Speech 12 Answer 6}{}{Uh-huh, Uh-huh! [Give the money]}
+{Speech 12 Answer 6*}{}{Wheeeee. Have only 250. [Smile charmingly and wink at Tom]}
+{Speech 12 Answer 10}{}{Grrrrr! If you no take of collar, me kill you! [Wave your arms threateningly]}
+{Speech 12 Answer 24}{}{Damn!}
+{Speech 12 Answer 14}{}{Хотет окно в мир! Особый счот создават!}
+{Speech 13}{}{I have nothing else to offer.}
+{Speech 20}{}{Maybe when you're more experienced I'll have something interesting to talk to you about.}
+{Speech 21}{}{I took part in assembling these things many times and I've studied them through and through. Slavers use a primitive mechanism. They don't have neither the technology, nor the means to make a proper lock. Anyway, it's up to you to believe me or not.}
+{Speech 21 Answer 22}{}{I want to believe, but why then are you still here?}
+{Speech 21 Answer 22*}{}{What if the collar explodes in the process?}
+{Speech 21 Answer Exit}{}{Tell this to some other fool.}
+{Speech 21 Answer 5}{}{Let's do it. How much do you want?}
+{Speech 22}{}{[Lifts up his hair. To your surprise there's not a trace of the collar underneath] Frankly speaking it's not too bad for me in here. I share a part of what I get from guys like you with some of the guards. The rest is enough for a good meal, a sound sleep, and whores that guards bring in here. After all, what else does a man need? But apparently you've been brainwashed enough not to see what a paradise it is compared to the world outside.}
+{Speech 22 Answer 23}{}{Aren't you afraid that I'll tip off the guards?}
+{Speech 22 Answer 5}{}{You should have started from this. How much is it?}
+{Speech 23}{}{Then my good friends among the guards will gently shoot you. You've no Idea whom you can trust, do you, bro? [Teasingly winks at you] I'm sick of this show, pay or keep on walking around with half a pound of explosives on your neck.}
+{Speech 23 Answer 5}{}{Easy, man. Let's negotiate the price.}
+{Speech 23 Answer Exit}{}{Let's see what you'll say when you hatch with a new load on your neck and some fresh brains.}
+{Speech 24}{}{Bring me money, dumb head!}
+{Speech 14}{}{[Tom pulls the pipboy out of a shit pile.]}
+{Speech 14 Answer 38}{}{Create a Credit account}
+{Speech 14 Answer 42}{}{[Bond this character to existing Credit account] }
+{Speech 14 Answer 41}{}{Access to Credit account's special options.}
+{Speech 38}{}{Please set your account number, it should consist of 2-8 digits. (press button "Say") \nDo not forget your account's number.}
+{Speech 38 Answer Exit}{}{[Leave]}
+{Speech 39}{}{Please set your account password, it can consist of letters and digits. (press button "Say") \nMaximum password length 15 digits, minimum 5. !DO NOT use space in your password!}
+{Speech 39 Answer Exit}{}{[Leave]}
+{Speech 40}{}{Your account number: @lex acc@ \nYour account password: @lex pass@. \nBalance: @lex sum@. \n\nWrite down your account number and password.}
+{Speech 40 Answer 41}{}{Special options.}
+{Speech 40 Answer Exit}{}{[Leave]}
+{Speech 41}{}{Account: @lex number@ Balance: @lex sum@ \nPlease choose an option. \n(You can learn details about all the options and ways of gaining credits by visiting TLAmk2 International subforum on web http://fallout2online.com/forum, thread "Game server promotion")}
+{Speech 41 Answer Exit}{}{Fast exit from newbie location. [10 credits]}
+{Speech 41 Answer Exit*}{}{[Leave]}
+{Speech 41 Answer Exit**}{}{Fast exit from newbie location. [10 credits]}
+{Speech 42}{}{Please enter account number and password with space between them. (press button "Say")}
+{Speech 42 Answer Exit}{}{[Leave]}
+
+[Text ukra]
+{Name}{}{Том}
+{DescAliveShort}{}{Вы видите одного из рабов, Тома.}
+{DescAliveFull}{}{Это Том, один из рабов в лагере.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{умный}
+{Speech 1 Answer 12}{}{тупой}
+{Speech 1 Answer 13}{}{другое}
+{Speech 2}{}{Чего тебе?@@Аа, ты снова живой.. С чем пожаловал?}
+{Speech 2 Answer 3}{}{Да вот, осматриваюсь. Чем занимаешься?}
+{Speech 2 Answer 4}{}{Так что насчет ошейника?}
+{Speech 2 Answer Exit}{}{Просто хотелось поздороваться.}
+{Speech 2 Answer 5}{}{Меня снова окольцевали. Нужна твоя помощь.}
+{Speech 2 Answer 12}{}{Твоя помочь моя снова? [Указываете рукой на шею]}
+{Speech 2 Answer 14}{}{Том, помоги наладить связь с внешним миром и получить доступ к особому счёту.}
+{Speech 3}{}{Просто пытаюсь выжить. Все мы здесь рабы и должны  держаться друг за друга.}
+{Speech 3 Answer 4}{}{Значит, у тебя есть что-то интересное для меня?}
+{Speech 3 Answer Exit}{}{Возможно, стоит об этом поговорить позже.}
+{Speech 3 Answer 20}{}{Значит, у тебя есть что-то интересное для меня?}
+{Speech 4}{}{Я могу рассказать тебе как снять ошейник, но это будет кое-чего стоить.}
+{Speech 4 Answer 5}{}{Что ты хочешь?}
+{Speech 4 Answer 21}{}{И почему я должен тебе поверить?}
+{Speech 4 Answer Exit}{}{О нет, так нельзя делать! Охрана меня увидит и будет очень плохо. Лучше я упорным трудом докажу свою пользу.}
+{Speech 4 Answer Exit*}{}{Охрана делать больно. Моя боится.}
+{Speech 5}{}{Какие-то жалкие 500 монет и ты будешь очень близко к свободе.}
+{Speech 5 Answer 7}{}{У меня не хватает денег.}
+{Speech 5 Answer 6}{}{Просто расскажи мне это. [Даете деньги]}
+{Speech 5 Answer 8}{}{250 монет и по рукам? [Протягиваете руку]}
+{Speech 5 Answer 9}{}{Могу отдать только 250 монет, их будет достаточно? [Добродушно улыбаетесь]}
+{Speech 5 Answer 10}{}{Как ты смотришь на то, что я сейчас скормлю твой труп тем недоразвитым в клетке?}
+{Speech 5 Answer 11}{}{И как вы предлагаете открыть этот магнитоплазменный замок?}
+{Speech 5 Answer Exit}{}{Давайте вернемся к этом разговору потом.}
+{Speech 7}{}{Приходи когда сможешь себе это позволить.}
+{Speech 6}{}{[Том рассказывает вам как можно с минимальными познаниями в науке открыть замок на ошейнике]}
+{Speech 8}{}{А вы умеете торговаться. По рукам. [Том рассказывает вам как можно с минимальными познаниями в науке открыть замок на ошейнике]}
+{Speech 9}{}{Мне довольно трудно вам отказать. Хорошо. [Том рассказывает вам как можно с минимальными познаниями в науке открыть замок на ошейнике]}
+{Speech 10}{}{[Он нервно сглотнул и рассказал как можно с минимальными познаниями в науке открыть замок на ошейнике]}
+{Speech 11}{}{О да ты разбираешся в технике! [Вы увлеченно обсуждаете с ним все тонкости открытия замка. С вашими познаниями в науке это будет плевое дело]}
+{Speech 12}{}{Смотрю ты не очень разговорчив. Эй, могу тебе помочь сбежать отсюда. Покажу как открыть замок на ошейнике. 1000 монет, дружище.}
+{Speech 12 Answer 6}{}{Угу-угу! [Даете деньги]}
+{Speech 12 Answer 6*}{}{Уииииии. Иметь только 250. [Очаровательно улыбаетесь и подмигиваете Тому]}
+{Speech 12 Answer 10}{}{Гррррр! Если твоя не снять ошейник, моя долго убивать твою! [Угрожающе размахиваете руками]}
+{Speech 12 Answer 24}{}{Тьфу!}
+{Speech 12 Answer 14}{}{Хотет окно в мир! Особый счот создават!}
+{Speech 13}{}{Больше мне нечего тебе предложить.}
+{Speech 20}{}{Возможно, когда вы будете более опытны, мы можем обсудить кое-что интересное.}
+{Speech 21}{}{Я множество раз участвовал в процессе их сборки и хорошо изучил. Работорговцы используют примитивный механизм. Для нормального замка у них нет ни технологии, ни средств. Впрочем, верить или нет, - дело твое.}
+{Speech 21 Answer 22}{}{Хотелось бы верить, но удивительно, почему ты сам ещё в этом ужасном месте?}
+{Speech 21 Answer 22*}{}{А если ошейник взорвется во время взлома?}
+{Speech 21 Answer Exit}{}{Раскажешь эту сказку другому придурку.}
+{Speech 21 Answer 5}{}{Ну припустим. Какова цена?}
+{Speech 22}{}{[Поднимает волосы с шеи. К вашему удивлению, под ними нет ни следа от ошейника] По правде говоря, мне и здесь неплохо. Часть дохода от таких, как ты, я отстегиваю некоторым охранникам. Оставшегося мне хватает на нормальную еду, спокойный сон и шлюх, которых приводит охрана. Что ещё нужно человеку в наше время? Но видимо тебе промыли мозги так. что ты не в курсе идиллии происходящей вне этого лагеря..}
+{Speech 22 Answer 23}{}{А ты не боишься, что я тебя сейчас просто сдам?}
+{Speech 22 Answer 5}{}{Так бы сразу и говорил. О какой плате была речь? }
+{Speech 23}{}{Тогда тебя просто акуратно пристрелят мои старшие знакомые  и мы увидимся позже. Ты же не знаешь к кому обратиться, не так ли, дружок? [Весело подмигивает вам] Но мне надоел этот спектакль, либо плати деньги, либо иди гуляй с полкилограмом тротила на шее.}
+{Speech 23 Answer 5}{}{Не гарячись, давай обсуждать цену.}
+{Speech 23 Answer Exit}{}{Посмотрим что ты скажешь, когда вылупишся с новым грузилом на шее и свежими мозгами.}
+{Speech 24}{}{Приноси деньги, твердолобый.}
+{Speech 14}{}{[Том достает из под кучи навоза ловко спрятанный пипбой]}
+{Speech 14 Answer 38}{}{Создать особый счет}
+{Speech 14 Answer 42}{}{Доступ к особому счёту. (Привязать персонажа)}
+{Speech 14 Answer 41}{}{Доступ к возможностям особого счёта.}
+{Speech 38}{}{Задайте номер для вашего счета из 8 чисел. (нажав кнопку "Сказать") \nНе забывайте номер счёта.}
+{Speech 38 Answer Exit}{}{[Выход]}
+{Speech 39}{}{Задайте пароль для вашего счета, допускаются буквы и цифры. (нажав кнопку "Сказать") \nМаксимальная длина пароля 15 символов. Не используйте пробел в пароле!!}
+{Speech 39 Answer Exit}{}{[Выход]}
+{Speech 40}{}{Номер вашего счёта: @lex acc@ \nПароль к счёту: @lex pass@. \nСумма на счете: @lex sum@. \n\nЗапишите эти данные.}
+{Speech 40 Answer 41}{}{Перейти к особым возможностям.}
+{Speech 40 Answer Exit}{}{[Выход]}
+{Speech 41}{}{Счет: @lex acc@ Баланс: @lex sum@ \nВыберите интересующую вас возможность. \n(узнать подробнее о возможностях и способах получения кредитов можно на форуме fallout2online.com/forum, в разделе Общий, в теме "Развитие и поддержка игрового сервера")}
+{Speech 41 Answer Exit}{}{Быстрый выход из начальной локации. [10 кредитов]}
+{Speech 41 Answer Exit*}{}{[Выход]}
+{Speech 41 Answer Exit**}{}{Быстрый выход из начальной локации. [10 кредитов]}
+{Speech 42}{}{Введите номер счета и пароль через пробел. (нажав кнопку "Сказать")}
+{Speech 42 Answer Exit}{}{[Выход]}

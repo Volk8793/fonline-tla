@@ -1,0 +1,221 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # не знаком
+    Demand Script Dialog::IsNotNameMemNpcPlayer
+  Answer 8 # знаком, не брал задание
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieRats == 0
+  Answer 9 # Взял квест на сбор группы, людей < 3
+    Demand Script scMickey::d_NotEnoughPeople
+    Demand Property Player QuestNewbieRats == 1
+  Answer 10 # Взял квест на сбор группы, людей > 2, лут не давал
+    Demand Script scMickey::d_EnoughPeople
+    Demand Property Player QuestNewbieMickeyLoot == 0
+    Demand Property Player QuestNewbieRats == 1
+    Result Property Player QuestNewbieMickeyLoot = 1
+    Result Property Player QuestNewbieRats = 2
+  Answer 11 # взял квест, собрал группу, условия по убийствам...
+    Demand Property Player QuestNewbieRats == 2
+  Answer 12 # Перебили >29 крыс
+    Demand Property Player QuestNewbieRats == 3
+  Answer 13 # Перебили >29 крыс и королеву
+    Demand Property Player QuestNewbieRats == 4
+  Answer 15 # квест выполнен
+    Demand Property Player QuestNewbieRats == 5
+  Answer 16 # Взял квест на сбор группы, людей > 2, лут давал
+    Demand Property Player QuestNewbieMickeyLoot == 1
+    Demand Script scMickey::d_EnoughPeople
+    Demand Property Player QuestNewbieRats == 2
+
+Speech 2 # Ты тоже хочешь присодиниться к протесту? Не поз...
+  Answer Exit # Нет-нет, моя хата с краю.@@Уф, я просто проходи...
+  Answer 3 # Со стороны вы и выглядите, как тупое стадо. Буд...
+    Result Script Dialog::TeamAttack
+  Answer 4 # Ух, полегче. Кто ты и что вы тут затеваете?
+    Result Script Dialog::SetNameMemNpcPlayer 1
+
+Speech 3 # Ребята, он один из крысятников! Перережем ему г...
+
+Speech 4 # Меня зовут Микки! [Гордо поднимает голову вверх...
+  Answer 5 # Думаю, тебе стоит вести себя потише, пока ни у ...
+
+Speech 5 # Черт, ты прав. Этим крысячьим мордам только дай...
+  Answer 6 # Звучит жутковато. Предпочту держаться подальше.
+  Answer 7 # Навалять люлей крысиным ублюдышам? Это мне по д...
+
+Speech 6 # Ну и проваливай, мягкотелый.@@Черты твоего лица...
+
+Speech 7 # Рад слышать, что ты не такой мягкотелый, как бо...
+  Answer 6 # Тут становится жарковато. Я на такое подписыват...
+  Answer Exit # Хорошо, я соберу группу крысоненавистников. Теб...
+    Result Property Player QuestNewbieRats = 1
+
+Speech 8 # Ты передумал? Готов растоптать крысиные черепа?
+  Answer 6 # Нет-нет, моя хата с краю.@@Уф, я просто проходи...
+  Answer 7 # Навалять люлей крысиным ублюдышам? Это мне по д...
+
+Speech 9 # Собери сначала достаточно людей.@@Я не вижу с т...
+
+Speech 10 # Вижу, ты собрал свою армию. Я приготовил для ва...
+  Script scMickey::dlg_LetsKillSomeRats
+  Answer Exit # Не сомневайся, Микки, мы справимся!
+
+Speech 11 # Возвращайся с добрыми вестями!
+
+Speech 12 # [Глаза Микки возбужденно горят] Говори же скоре...
+  Answer 14 # Клянусь, мы уничтожили не меньше трех десятков ...
+    Result Script scMickey::r_FinishQuest
+  Answer Exit # Нет, мы еще не закончили.
+
+Speech 13 # [Глаза Микки возбужденно горят] Говори же скоре...
+  Answer 14 # Мы перебили, мать их, целое крысиное стадо, пре...
+    Result Script scMickey::r_FinishQuest
+  Answer Exit # Нет, мы еще не закончили.
+
+Speech 14 # @pname@, вашу отвагу и храбрость люди будут пом...
+  Answer Exit # Спасать мир, привычное дело...
+
+Speech 15 # @pname@, люди помнят тебя!@@Благодарим за избав...
+
+Speech 16 # Возвращайся с добрыми вестями!
+
+[Text russ]
+{Name}{}{Микки}
+{DescAliveShort}{}{Раб с свирепым выражением лица.}
+{DescAliveFull}{}{Раб Микки, призывающий людей присоединиться к борьбе с крысами.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 8}{}{знаком, не брал задание}
+{Speech 1 Answer 9}{}{Взял квест на сбор группы, людей < 3}
+{Speech 1 Answer 10}{}{Взял квест на сбор группы, людей > 2, лут не давал}
+{Speech 1 Answer 11}{}{взял квест, собрал группу, условия по убийствам не выполнены}
+{Speech 1 Answer 12}{}{Перебили >29 крыс}
+{Speech 1 Answer 13}{}{Перебили >29 крыс и королеву}
+{Speech 1 Answer 15}{}{квест выполнен}
+{Speech 1 Answer 16}{}{Взял квест на сбор группы, людей > 2, лут давал}
+{Speech 2}{}{Ты тоже хочешь присодиниться к протесту? Не позволим относиться к нам, как к скоту на забой!}
+{Speech 2 Answer Exit}{}{Нет-нет, моя хата с краю.@@Уф, я просто проходил мимо.}
+{Speech 2 Answer 3}{}{Со стороны вы и выглядите, как тупое стадо. Будь моя воля, приказал бы вас бы всех перезать!}
+{Speech 2 Answer 4}{}{Ух, полегче. Кто ты и что вы тут затеваете?}
+{Speech 3}{}{Ребята, он один из крысятников! Перережем ему глотку!}
+{Speech 4}{}{Меня зовут Микки! [Гордо поднимает голову вверх] Мы не собираемся мириться с произволом и наплевательским отношением к нашим жизням, мы будем сами управлять своей судьбой! Больше никаких смертей!}
+{Speech 4 Answer 5}{}{Думаю, тебе стоит вести себя потише, пока ни у кого из охранников не возникла мысль придти сюда и разрулить ситуацию парой очередей. Расскажи лучше, чем вы так возмущены?}
+{Speech 5}{}{Черт, ты прав. Этим крысячьим мордам только дай повод, вмиг разбросают твои мозги по округе. Но и терпеть мы больше не можем. Кротокрыссы стали нападать все чаще, каждый утаскивают по два-три человека в чащу, а охранникам и дела нет. Последнему рабу, который попытался пожаловаться Сэму, он раскроил череп своим сапогом. Так что, мы решили дать врагу отпор сообща. Хочешь помочь нам?}
+{Speech 5 Answer 6}{}{Звучит жутковато. Предпочту держаться подальше.}
+{Speech 5 Answer 7}{}{Навалять люлей крысиным ублюдышам? Это мне по душе!}
+{Speech 6}{}{Ну и проваливай, мягкотелый.@@Черты твоего лица определенно смахивают на крысиные.@@Когда кротокрысс будет вырывать твои кишки, тебе никто не придет на помощь!}
+{Speech 7}{}{Рад слышать, что ты не такой мягкотелый, как большинство. Чмошники. [Сплевывает] \nСлушай наш план. Мы заметили, что кротокрыссы и их поросячьи прихвостни ведут себя на редкость организованно и нападают на людей только когда они одни. Мы думаем, что они приходят из одного места и, возможно, ими кто-то или что-то управляет. Найди место, откуда они появляются и нанеси удар в сердце их логова! Но одному тебе не справиться, найди еще хотя бы трех человек, столь же храбрых, как ты.}
+{Speech 7 Answer 6}{}{Тут становится жарковато. Я на такое подписываться не стану.}
+{Speech 7 Answer Exit}{}{Хорошо, я соберу группу крысоненавистников. Тебе не придется долго ждать!}
+{Speech 8}{}{Ты передумал? Готов растоптать крысиные черепа?}
+{Speech 8 Answer 6}{}{Нет-нет, моя хата с краю.@@Уф, я просто проходил мимо.}
+{Speech 8 Answer 7}{}{Навалять люлей крысиным ублюдышам? Это мне по душе!}
+{Speech 9}{}{Собери сначала достаточно людей.@@Я не вижу с тобой достаточно единомышленников.}
+{Speech 10}{}{Вижу, ты собрал свою армию. Я приготовил для вас небольшой набор снаряжения, чтобы вы сумели вернуться живыми из крысиного ада. Возьмите эти вещи и помните, от вашего успеха зависят жизни многих людей!}
+{Speech 10 Answer Exit}{}{Не сомневайся, Микки, мы справимся!}
+{Speech 11}{}{Возвращайся с добрыми вестями!}
+{Speech 12}{}{[Глаза Микки возбужденно горят] Говори же скорей, вы расправились с крысами?}
+{Speech 12 Answer 14}{}{Клянусь, мы уничтожили не меньше трех десятков уродливых тварей, но до королевы добраться не смогли! Они теперь не скоро посмеют высунуть свои рыла из пещеры.}
+{Speech 12 Answer Exit}{}{Нет, мы еще не закончили.}
+{Speech 13}{}{[Глаза Микки возбужденно горят] Говори же скорей, вы расправились с крысами?}
+{Speech 13 Answer 14}{}{Мы перебили, мать их, целое крысиное стадо, прежде чем добрались до их королевы, которой вспороли брюхо и нассали в глазницы!}
+{Speech 13 Answer Exit}{}{Нет, мы еще не закончили.}
+{Speech 14}{}{@pname@, вашу отвагу и храбрость люди будут помнить вечно. Мы с ребятами собрали со всех по немного монет в честь наших избавителей, теперь все могут работать в спокойствии за свою жизнь. Благодарим тебя, @pname@!}
+{Speech 14 Answer Exit}{}{Спасать мир, привычное дело...}
+{Speech 15}{}{@pname@, люди помнят тебя!@@Благодарим за избавление, @pname@!@@Твоя храбрость не имеет границ, @pname@!}
+{Speech 16}{}{Возвращайся с добрыми вестями!}
+
+[Text engl]
+{Name}{}{Mickey}
+{DescAliveShort}{}{A slave with ferocious look on his face.}
+{DescAliveFull}{}{Slave Mickey, calling people to fight the rats.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 8}{}{знаком, не брал задание}
+{Speech 1 Answer 9}{}{Взял квест на сбор группы, людей < 3}
+{Speech 1 Answer 10}{}{Взял квест на сбор группы, людей > 2, лут не давал}
+{Speech 1 Answer 11}{}{взял квест, собрал группу, условия по убийствам не выполнены}
+{Speech 1 Answer 12}{}{Перебили >29 крыс}
+{Speech 1 Answer 13}{}{Перебили >29 крыс и королеву}
+{Speech 1 Answer 15}{}{квест выполнен}
+{Speech 1 Answer 16}{}{Взял квест на сбор группы, людей > 2, лут давал}
+{Speech 2}{}{Do you want to join the protest? Let's not let them treat us like swine in the pigsty!}
+{Speech 2 Answer Exit}{}{No, I don't want any trouble.@@Err, I was just passing by.}
+{Speech 2 Answer 3}{}{Well you sure do look like swine. I'd command to slaughter you all if it was for me!}
+{Speech 2 Answer 4}{}{Hey, easy. Who are you and what are you up to?}
+{Speech 3}{}{Guys, he's one of those rats! Cut his throat!}
+{Speech 4}{}{My name is Mickey! [Raises his head proudly] We're not going to put up with outrageous indifference to our lives. We're gonna make our own fate from now on! No more deaths!}
+{Speech 4 Answer 5}{}{I think you'd better keep it down, before any of the guards gets the idea to come here and solve your problem with a couple of bursts. Better tell me what are you so indignant about?}
+{Speech 5}{}{Damn, you're right. All these rat scumbags want is a reason to splatter your brains around the place. But we can't take it anymore. Molerats attack more and more often, every day they drag two or three men into the woods, and the guards don't give a shit. Sam smashed the head of the last slave that tried to complain with his boot. So we decided to stand for ourselves together. Want to help us?}
+{Speech 5 Answer 6}{}{Sounds rather frightening. I'd rather stay away.}
+{Speech 5 Answer 7}{}{Kick some rat ass? I like the sound of it!}
+{Speech 6}{}{Get the fuck out then, wussie.@@You resemble a fucking rat yourself.@@Don't call us for help when a molerat rips your guts off!}
+{Speech 7}{}{Glad to hear you're not a wussie like the majority. Faggots. [Spits] Here's the plan. We noticed that molerats and their piggy sidekicks act far too organized and attack people only when they are alone. We think they all come from one place, and probably something controls them. Find where they come from and strike them right into their heart! But you can't make it alone, Find at least three more people as brave as you.}
+{Speech 7 Answer 6}{}{It's getting too hot. I'm not going to sign up for this.}
+{Speech 7 Answer Exit}{}{Okay, I'll gather a group of rat haters. It won't take long!}
+{Speech 8}{}{You changed your mind? Ready to crush rat skulls?}
+{Speech 8 Answer 6}{}{No way, It doesn't concern me.@@I was just passing by.}
+{Speech 8 Answer 7}{}{Gut some rat motherfuckers? Hell yeah!}
+{Speech 9}{}{Get enough men first.@@I don't see enough accomplices with you.}
+{Speech 10}{}{I see you've got your army. I prepared a little pack of equipment for you, it will help you to get out of rat hell alive. Take these things and remember: many lives depend on your success!}
+{Speech 10 Answer Exit}{}{Have no doubt, Mickey. We'll do it!}
+{Speech 11}{}{Come back with good news!}
+{Speech 12}{}{[Mickey's eyes shine with excitement] Tell me, did you take care of the rats?}
+{Speech 12 Answer 14}{}{I swear, we finished off not less than thirty of those damn rats, but we couldn't get to the queen! They won't dare to stick their rat muzzles out of the hole for a long time.}
+{Speech 12 Answer Exit}{}{No, we're not done yet.}
+{Speech 13}{}{[Mickey's eyes shine with excitement] Tell me, did you take care of the rats?}
+{Speech 13 Answer 14}{}{We killed off the whole motherfucking rat nest before we could get to the queen, which we gutted and pissed upon!}
+{Speech 13 Answer Exit}{}{No, we're not done yet.}
+{Speech 14}{}{@pname@, your courage will be remembered. We clubbed together for a little reward for you. Now everyone can work without fear for life. Thank you again, @pname@!}
+{Speech 14 Answer Exit}{}{Saving the world, the usual thing...}
+{Speech 15}{}{@pname@, people don't forget you!@@Thank you for ridding us of the danger, @pname@!@@Your courage is exceptional, @pname@!}
+{Speech 16}{}{Come back with good news!}
+
+[Text ukra]
+{Name}{}{Микки}
+{DescAliveShort}{}{Раб с свирепым выражением лица.}
+{DescAliveFull}{}{Раб Микки, призывающий людей присоединиться к борьбе с крысами.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 8}{}{знаком, не брал задание}
+{Speech 1 Answer 9}{}{Взял квест на сбор группы, людей < 3}
+{Speech 1 Answer 10}{}{Взял квест на сбор группы, людей > 2, лут не давал}
+{Speech 1 Answer 11}{}{взял квест, собрал группу, условия по убийствам не выполнены}
+{Speech 1 Answer 12}{}{Перебили >29 крыс}
+{Speech 1 Answer 13}{}{Перебили >29 крыс и королеву}
+{Speech 1 Answer 15}{}{квест выполнен}
+{Speech 1 Answer 16}{}{Взял квест на сбор группы, людей > 2, лут давал}
+{Speech 2}{}{Ты тоже хочешь присодиниться к протесту? Не позволим относиться к нам, как к скоту на забой!}
+{Speech 2 Answer Exit}{}{Нет-нет, моя хата с краю.@@Уф, я просто проходил мимо.}
+{Speech 2 Answer 3}{}{Со стороны вы и выглядите, как тупое стадо. Будь моя воля, приказал бы вас бы всех перезать!}
+{Speech 2 Answer 4}{}{Ух, полегче. Кто ты и что вы тут затеваете?}
+{Speech 3}{}{Ребята, он один из крысятников! Перережем ему глотку!}
+{Speech 4}{}{Меня зовут Микки! [Гордо поднимает голову вверх] Мы не собираемся мириться с произволом и наплевательским отношением к нашим жизням, мы будем сами управлять своей судьбой! Больше никаких смертей!}
+{Speech 4 Answer 5}{}{Думаю, тебе стоит вести себя потише, пока ни у кого из охранников не возникла мысль придти сюда и разрулить ситуацию парой очередей. Расскажи лучше, чем вы так возмущены?}
+{Speech 5}{}{Черт, ты прав. Этим крысячьим мордам только дай повод, вмиг разбросают твои мозги по округе. Но и терпеть мы больше не можем. Кротокрыссы стали нападать все чаще, каждый утаскивают по два-три человека в чащу, а охранникам и дела нет. Последнему рабу, который попытался пожаловаться Сэму, он раскроил череп своим сапогом. Так что, мы решили дать врагу отпор сообща. Хочешь помочь нам?}
+{Speech 5 Answer 6}{}{Звучит жутковато. Предпочту держаться подальше.}
+{Speech 5 Answer 7}{}{Навалять люлей крысиным ублюдышам? Это мне по душе!}
+{Speech 6}{}{Ну и проваливай, мягкотелый.@@Черты твоего лица определенно смахивают на крысиные.@@Когда кротокрысс будет вырывать твои кишки, тебе никто не придет на помощь!}
+{Speech 7}{}{Рад слышать, что ты не такой мягкотелый, как большинство. Чмошники. [Сплевывает] \nСлушай наш план. Мы заметили, что кротокрыссы и их поросячьи прихвостни ведут себя на редкость организованно и нападают на людей только когда они одни. Мы думаем, что они приходят из одного места и, возможно, ими кто-то или что-то управляет. Найди место, откуда они появляются и нанеси удар в сердце их логова! Но одному тебе не справиться, найди еще хотя бы трех человек, столь же храбрых, как ты.}
+{Speech 7 Answer 6}{}{Тут становится жарковато. Я на такое подписываться не стану.}
+{Speech 7 Answer Exit}{}{Хорошо, я соберу группу крысоненавистников. Тебе не придется долго ждать!}
+{Speech 8}{}{Ты передумал? Готов растоптать крысиные черепа?}
+{Speech 8 Answer 6}{}{Нет-нет, моя хата с краю.@@Уф, я просто проходил мимо.}
+{Speech 8 Answer 7}{}{Навалять люлей крысиным ублюдышам? Это мне по душе!}
+{Speech 9}{}{Собери сначала достаточно людей.@@Я не вижу с тобой достаточно единомышленников.}
+{Speech 10}{}{Вижу, ты собрал свою армию. Я приготовил для вас небольшой набор снаряжения, чтобы вы сумели вернуться живыми из крысиного ада. Возьмите эти вещи и помните, от вашего успеха зависят жизни многих людей!}
+{Speech 10 Answer Exit}{}{Не сомневайся, Микки, мы справимся!}
+{Speech 11}{}{Возвращайся с добрыми вестями!}
+{Speech 12}{}{[Глаза Микки возбужденно горят] Говори же скорей, вы расправились с крысами?}
+{Speech 12 Answer 14}{}{Клянусь, мы уничтожили не меньше трех десятков уродливых тварей, но до королевы добраться не смогли! Они теперь не скоро посмеют высунуть свои рыла из пещеры.}
+{Speech 12 Answer Exit}{}{Нет, мы еще не закончили.}
+{Speech 13}{}{[Глаза Микки возбужденно горят] Говори же скорей, вы расправились с крысами?}
+{Speech 13 Answer 14}{}{Мы перебили, мать их, целое крысиное стадо, прежде чем добрались до их королевы, которой вспороли брюхо и нассали в глазницы!}
+{Speech 13 Answer Exit}{}{Нет, мы еще не закончили.}
+{Speech 14}{}{@pname@, вашу отвагу и храбрость люди будут помнить вечно. Мы с ребятами собрали со всех по немного монет в честь наших избавителей, теперь все могут работать в спокойствии за свою жизнь. Благодарим тебя, @pname@!}
+{Speech 14 Answer Exit}{}{Спасать мир, привычное дело...}
+{Speech 15}{}{@pname@, люди помнят тебя!@@Благодарим за избавление, @pname@!@@Твоя храбрость не имеет границ, @pname@!}
+{Speech 16}{}{Возвращайся с добрыми вестями!}

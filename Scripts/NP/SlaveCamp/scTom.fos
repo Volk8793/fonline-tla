@@ -1,0 +1,17 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter Common uint8 QuestNewbieEscape Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieRedemption Group = Quests OwnerSync Persistent Mutable
+
+// FIXME Fast exit from newbie location
+#if SERVER
+namespace scTom {
+// FIXME void r_ChangeCritterType(Critter player, Critter npc, int type)
+[[DialogResult]]
+void r_ChangeCritterType(Critter player, Critter npc, any type) {
+
+}
+}
+#endif
+

@@ -1,0 +1,28 @@
+[ProtoCritter]
+$Parent = nmlabb
+DialogId = scZigmund
+ReplicationTime = 8
+StrengthBase = 5
+PerceptionBase = 5
+EnduranceBase = 5
+CharismaBase = 5
+IntellectBase = 5
+AgilityBase = 5
+LuckBase = 5
+MeleeDamageBase = 2
+EmpResistanceBase = 500
+MaxLifeBase = 40
+Age = 25
+SkillUnarmed = 30
+#SK_LIONHEART = 30
+KillExperience = 60
+DamageType = 1
+SkillSmallGuns = 37
+SkillBigGuns = 15
+SkillSpeech = 13
+SkillBarter = 31
+BodyType = 1
+IsNoSteal = 1
+
+$Text russ = Зигмунд
+$Text engl = Zigmund

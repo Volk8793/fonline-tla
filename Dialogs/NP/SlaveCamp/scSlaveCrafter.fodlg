@@ -1,0 +1,32 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 2 # Answer text
+
+Speech 2 # И как эту штуку отключить?@@Разобраться бы с эт...
+
+[Text russ]
+{Name}{}{Раб}
+{DescAliveShort}{}{Работник цеха.}
+{DescAliveFull}{}{Раб, пытающийся что-то смастерить из груды мусора.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{И как эту штуку отключить?@@Разобраться бы с этим станком...@@Хм...@@Ой, чуть не взорвалось!@@Ха-ха, смотри, Заку полруки оторвало!@@Как у Зака кровища весело хлещет!@@Недавно один идиот в станок голову засунул, мозги с потолка так и не отскребли.@@Лучше не теряй инструменты.@@Если потеряешь инструменты, Курт покажет тебе твой внутренний мир воочию.@@Был бы я умнее, давно бы придумал как снять ошейники.@@Внимательно смотри, сколько патронов собираешь.}
+
+[Text engl]
+{Name}{}{Slave}
+{DescAliveShort}{}{Workshop worker.}
+{DescAliveFull}{}{A slave, trying to make something out of a pile of junk.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{How do I turn off this thing?@@I wish I could master this machine...@@Hmm...@@Whoops, it almost sploded!@@Ha-ha, Look! Zach has half of his arm ripped off!@@Look how funny Zach's blood's gushing!@@One idiot put his head in the machine not long ago. Look up, there's still some of his brain.@@You'd better not lose any tools.@@If you lose tools, Kurt will show you your inner world.@@One day I'll figure out how to disable this collar.@@Watch closely how many cartridges you make.}
+
+[Text ukra]
+{Name}{}{Раб}
+{DescAliveShort}{}{Работник цеха.}
+{DescAliveFull}{}{Раб, пытающийся что-то смастерить из груды мусора.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{И как эту штуку отключить?@@Разобраться бы с этим станком...@@Хм...@@Ой, чуть не взорвалось!@@Ха-ха, смотри, Заку полруки оторвало!@@Как у Зака кровища весело хлещет!@@Недавно один идиот в станок голову засунул, мозги с потолка так и не отскребли.@@Лучше не теряй инструменты.@@Если потеряешь инструменты, Курт покажет тебе твой внутренний мир воочию.@@Был бы я умнее, давно бы придумал как снять ошейники.@@Внимательно смотри, сколько патронов собираешь.}

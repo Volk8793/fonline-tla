@@ -1,0 +1,95 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 2 # Игрок не знаком с владельцем загона.
+    Demand Script Dialog::IsNotNameMemNpcPlayer
+  Answer 5 # Игрок согласился помочь
+    Demand Script Dialog::IsNameMemNpcPlayer
+  Answer 4 # Игрок помог
+    Demand Property Player QuestNlocGenerator == 1
+
+Speech 2 # Эй, ты! Ты что-нибудь в электронике понимаешь?
+  Answer 6 # Ну, разве самую малость. А что?
+  Answer 3 # Неа.
+
+Speech 6 # Да вот, старый генератор перестал напряжение по...
+  Answer 7 # Я попробую, а где тут можно найти какой - нибуд...
+    Result Script Dialog::SetNameMemNpcPlayer 1
+  Answer 3 # Нет, я с этим точно не справлюсь.
+
+Speech 3 # Эх....
+  Answer Exit # Извини.
+
+Speech 5 # Ну что?
+  Answer 4 # Я его запустил@sex@||а|, но его на долго не хва...
+  Answer Exit # Погоди, всё не так-то просто!
+
+Speech 4 # Жаль, что нельзя наладить постоянное напряжение.
+
+Speech 7 # Здорово! Поищи в округе или спроси, может прода...
+  Answer Exit # [Уйти]
+
+[Text russ]
+{Name}{}{Хозяин загона}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Игрок не знаком с владельцем загона.}
+{Speech 1 Answer 5}{}{Игрок согласился помочь}
+{Speech 1 Answer 4}{}{Игрок помог }
+{Speech 2}{}{Эй, ты! Ты что-нибудь в электронике понимаешь?}
+{Speech 2 Answer 6}{}{Ну, разве самую малость. А что?}
+{Speech 2 Answer 3}{}{Неа.}
+{Speech 6}{}{Да вот, старый генератор перестал напряжение подавать, а без него уличное освещение не работает. Можешь посмотреть что с ним?}
+{Speech 6 Answer 7}{}{Я попробую, а где тут можно найти какой - нибудь хлам вроде старых микросхем?}
+{Speech 6 Answer 3}{}{Нет, я с этим точно не справлюсь.}
+{Speech 3}{}{Эх....}
+{Speech 3 Answer Exit}{}{Извини.}
+{Speech 5}{}{Ну что?}
+{Speech 5 Answer 4}{}{Я его запустил@sex@||а|, но его на долго не хватит - контроллер вот-вот сгорит.}
+{Speech 5 Answer Exit}{}{Погоди, всё не так-то просто!}
+{Speech 4}{}{Жаль, что нельзя наладить постоянное напряжение.}
+{Speech 7}{}{Здорово! Поищи в округе или спроси, может продаст кто.}
+{Speech 7 Answer Exit}{}{[Уйти]}
+
+[Text engl]
+{Name}{}{Pen master}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Игрок не знаком с владельцем загона.}
+{Speech 1 Answer 5}{}{Игрок согласился помочь}
+{Speech 1 Answer 4}{}{Игрок помог }
+{Speech 2}{}{Hey, you! Do you know anything about electronics?}
+{Speech 2 Answer 6}{}{Well, maybe just a little. Why?}
+{Speech 2 Answer 3}{}{Not really.}
+{Speech 6}{}{The old generator failed, and street lights rely on it. Can you have a look at it?}
+{Speech 6 Answer 7}{}{I'll try to. But where can I find any electronic stuff like broken circuits or something?}
+{Speech 6 Answer 3}{}{No, I'm no good for this.}
+{Speech 3}{}{Huh....}
+{Speech 3 Answer Exit}{}{Sorry.}
+{Speech 5}{}{So?}
+{Speech 5 Answer 4}{}{I managed to get it working, but it won't last long. The controller is about to go up in flames.}
+{Speech 5 Answer Exit}{}{Wait a little, it's not that simple!}
+{Speech 4}{}{It's a pity we can't arrange a stable power supply.}
+{Speech 7}{}{Fine! Ask around, maybe someone would sell you this shit.}
+{Speech 7 Answer Exit}{}{[Leave]}
+
+[Text ukra]
+{Name}{}{Хозяин загона}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Игрок не знаком с владельцем загона.}
+{Speech 1 Answer 5}{}{Игрок согласился помочь}
+{Speech 1 Answer 4}{}{Игрок помог }
+{Speech 2}{}{Эй, ты! Ты что-нибудь в электронике понимаешь?}
+{Speech 2 Answer 6}{}{Ну, разве самую малость. А что?}
+{Speech 2 Answer 3}{}{Неа.}
+{Speech 6}{}{Да вот, старый генератор перестал напряжение подавать, а без него уличное освещение не работает. Можешь посмотреть что с ним?}
+{Speech 6 Answer 7}{}{Я попробую, а где тут можно найти какой - нибудь хлам вроде старых микросхем?}
+{Speech 6 Answer 3}{}{Нет, я с этим точно не справлюсь.}
+{Speech 3}{}{Эх....}
+{Speech 3 Answer Exit}{}{Извини.}
+{Speech 5}{}{Ну что?}
+{Speech 5 Answer 4}{}{Я его запустил@sex@||а|, но его на долго не хватит - контроллер вот-вот сгорит.}
+{Speech 5 Answer Exit}{}{Погоди, всё не так-то просто!}
+{Speech 4}{}{Жаль, что нельзя наладить постоянное напряжение.}
+{Speech 7}{}{Здорово! Поищи в округе или спроси, может продаст кто.}
+{Speech 7 Answer Exit}{}{[Уйти]}

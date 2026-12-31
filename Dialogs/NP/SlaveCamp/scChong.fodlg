@@ -1,0 +1,223 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 6 # Квест взят
+    Demand Property Player QuestNewbieCheechChong == 1
+  Answer 2 # Квест не взят
+    Demand Property Player QuestNewbieCheechChong == 0
+  Answer 10 # Квест выполнен
+    Demand Property Player QuestNewbieCheechChong == 3
+  Answer 9 # Квест провален
+    Demand Property Player QuestNewbieCheechChong == 2
+
+Speech 2 # @sex@|Чува-а-ак|Чуви-и-иха|! Здорово, @sex@|чув...
+  Answer 3 # [Далее]
+
+Speech 3 # Мы припёрлись на эту ферму. Нам сказали, тут ре...
+  Answer 4 # [Далее]
+
+Speech 4 # Блин, мы реально думали, тут клёво... Типо Амст...
+  Answer Exit # Ладно, ждите. Ща, будет вам джет.
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieCheechChong = 1
+  Answer Exit* # Ненавижу таких как вы! Обломайтесь!
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieCheechChong = 2
+  Answer 7 # Нате, держите, чуваки! Не жалко!
+    Demand Property Player Intellect > 3
+    Demand Item Player jet > 0
+    Result Property Player QuestNewbieCheechChong = 3
+    Result Item Player jet -= 1
+    Result Property Player Experience += 250
+  Answer Exit** # Моя принесёт - твоя ждать здеся!
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieCheechChong = 1
+  Answer Exit*** # Моя воин! Агрхх! Моя ненавидеть наркоман!
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieCheechChong = 2
+  Answer 7* # Моя носить с собой винта. Бери.
+    Demand Property Player Intellect < 4
+    Demand Item Player jet > 0
+    Result Property Player QuestNewbieCheechChong = 3
+    Result Item Player jet -= 1
+    Result Property Player Experience += 250
+  Answer 8 # Да где я вам джет то достану?
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieCheechChong = 1
+  Answer 8* # Моя не знаит де искать винта...
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieCheechChong = 1
+
+Speech 6 # Ну, что, @sex@|чува-а-ак|чуви-и-иха|? Вырубил ч...
+  Answer 7 # Да, вот ваш джет!
+    Demand Property Player Intellect > 3
+    Demand Item Player jet > 0
+    Result Property Player QuestNewbieCheechChong = 3
+    Result Item Player jet -= 1
+    Result Property Player Experience += 250
+  Answer Exit # Блин, я забыл@sex@||а|. Сечас принесу.
+    Demand Property Player Intellect > 3
+  Answer Exit* # Ненавижу таких, как вы! Не будет вам ничего.
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbieCheechChong = 2
+  Answer 7* # Моя приносить винта. Бери.
+    Demand Property Player Intellect < 4
+    Demand Item Player jet > 0
+    Result Property Player QuestNewbieCheechChong = 3
+    Result Item Player jet -= 1
+    Result Property Player Experience += 250
+  Answer Exit** # Моя забывать. Моя скоро вернётся.
+    Demand Property Player Intellect < 4
+  Answer Exit*** # Моя воин! Агрхх! Моя ненавидеть наркоман!
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbieCheechChong = 2
+
+Speech 7 # Спасибо, @sex@|чува-а-ак|чуви-и-иха|! Ты реальн...
+  Answer Exit # [Уходите]
+  Answer Exit* # [Подбираете брошенный инвентарь и уходите]
+    Result Item Player rubber_boots += 2
+    Result Item Player shovel += 2
+
+Speech 8 # Бармен барыжит, @sex@|чува-а-ак|чуви-и-иха|! У ...
+  Answer Exit # Ладно, ждите. Ща будет вам джет.
+    Demand Property Player Intellect > 3
+  Answer Exit* # Моя принесёт - твоя ждать здеся!
+    Demand Property Player Intellect < 4
+
+Speech 9 # Чего тебе?@@Что хотел@sex@|, обломщик|а, обломщ...
+
+Speech 10 # [Не реагирует]
+
+[Text russ]
+{Name}{}{Чонг}
+{DescAliveShort}{}{Вы видите Чонга.}
+{DescAliveFull}{}{Перед вами Томми Чонг.}
+{DescKnockoutShort}{}{Вы видите Чонга.}
+{DescKnockoutFull}{}{Перед вами Томми Чонг.}
+{DescDeadShort}{}{Вы видите Чонга.}
+{DescDeadFull}{}{Перед вами Томми Чонг.}
+{DescCriticalDeadShort}{}{Вы видите Чонга.}
+{DescCriticalDeadFull}{}{Перед вами Томми Чонг.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 6}{}{Квест взят}
+{Speech 1 Answer 2}{}{Квест не взят}
+{Speech 1 Answer 10}{}{Квест выполнен}
+{Speech 1 Answer 9}{}{Квест провален}
+{Speech 2}{}{@sex@|Чува-а-ак|Чуви-и-иха|! Здорово, @sex@|чува-а-ак|чуви-и-иха|! Есть чо? Блин, помоги. А?! Хреново мне... Блин, @sex@|чува-а-ак|чуви-и-иха|! Лучше б мы оставались в Нью-Рино...}
+{Speech 2 Answer 3}{}{[Далее]}
+{Speech 3}{}{Мы припёрлись на эту ферму. Нам сказали, тут реально ра-а-ай... Блин, мы думали тут целая ферма травы, а тут только кукуруза и брамины, @sex@|чува-а-ак|чуви-и-иха|! Лучше б мы дальше снимали порно...}
+{Speech 3 Answer 4}{}{[Далее]}
+{Speech 4}{}{Блин, мы реально думали, тут клёво... Типо Амстердам в Пустоши. Полная жопа, @sex@|чува-а-ак|чуви-и-иха|! А они нас заставили дерьмо-о выгребать. Выруча-а-ай, @sex@|чува-а-ак|чуви-и-иха|!}
+{Speech 4 Answer Exit}{}{Ладно, ждите. Ща, будет вам джет.}
+{Speech 4 Answer Exit*}{}{Ненавижу таких как вы! Обломайтесь!}
+{Speech 4 Answer 7}{}{Нате, держите, чуваки! Не жалко!}
+{Speech 4 Answer Exit**}{}{Моя принесёт - твоя ждать здеся!}
+{Speech 4 Answer Exit***}{}{Моя воин! Агрхх! Моя ненавидеть наркоман!}
+{Speech 4 Answer 7*}{}{Моя носить с собой винта. Бери.}
+{Speech 4 Answer 8}{}{Да где я вам джет то достану?}
+{Speech 4 Answer 8*}{}{Моя не знаит де искать винта...}
+{Speech 6}{}{Ну, что, @sex@|чува-а-ак|чуви-и-иха|? Вырубил чо-нибудь? Очень надо, @sex@|чува-а-ак|чуви-и-иха|!!!}
+{Speech 6 Answer 7}{}{Да, вот ваш джет!}
+{Speech 6 Answer Exit}{}{Блин, я забыл@sex@||а|. Сечас принесу.}
+{Speech 6 Answer Exit*}{}{Ненавижу таких, как вы! Не будет вам ничего.}
+{Speech 6 Answer 7*}{}{Моя приносить винта. Бери.}
+{Speech 6 Answer Exit**}{}{Моя забывать. Моя скоро вернётся.}
+{Speech 6 Answer Exit***}{}{Моя воин! Агрхх! Моя ненавидеть наркоман!}
+{Speech 7}{}{Спасибо, @sex@|чува-а-ак|чуви-и-иха|! Ты реально выручил! @sex@|Чува-а-ак|Чуви-и-иха|! [Чич и Чонг бросают лопаты и нетерпеливо выхватывают из ваших рук джет]}
+{Speech 7 Answer Exit}{}{[Уходите]}
+{Speech 7 Answer Exit*}{}{[Подбираете брошенный инвентарь и уходите]}
+{Speech 8}{}{Бармен барыжит, @sex@|чува-а-ак|чуви-и-иха|! У него попроси.}
+{Speech 8 Answer Exit}{}{Ладно, ждите. Ща будет вам джет.}
+{Speech 8 Answer Exit*}{}{Моя принесёт - твоя ждать здеся!}
+{Speech 9}{}{Чего тебе?@@Что хотел@sex@|, обломщик|а, обломщица|?@@Ну, ты и фашист@sex@||ка|!}
+{Speech 10}{}{[Не реагирует]}
+
+[Text engl]
+{Name}{}{Chong}
+{DescAliveShort}{}{you see Chong.}
+{DescAliveFull}{}{That's Tommy Chong.}
+{DescKnockoutShort}{}{you see Chong.}
+{DescKnockoutFull}{}{That's Tommy Chong.}
+{DescDeadShort}{}{you see Chong.}
+{DescDeadFull}{}{That's Tommy Chong.}
+{DescCriticalDeadShort}{}{you see Chong.}
+{DescCriticalDeadFull}{}{That's Tommy Chong.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 6}{}{the Quest is taken}
+{Speech 1 Answer 2}{}{the Quest is not taken}
+{Speech 1 Answer 10}{}{the Quest is executed}
+{Speech 1 Answer 9}{}{the Quest is ruined}
+{Speech 2}{}{@sex@|Du-u-ude|Ga-a-al|! Hi, @sex@|du-u-ude|ga-a-al|! Whatcha have? Drat, help me. Huh?! I'm fucking racking... Damn, @sex@|du-u-ude|ga-a-al|! We'd better have stayed in Reno...}
+{Speech 2 Answer 3}{}{[-more-]}
+{Speech 3}{}{We've turned up on this damned farm. We were told it was real heaven here... Oh, we fucking thought here's a damn farm full of grass, but only corn and brahmin are here, @sex@|du-u-ude|ga-a-al|! We'd better have continued shooting porn...}
+{Speech 3 Answer 4}{}{[-more-]}
+{Speech 4}{}{What the shit, we thought it'd be reaaly cool here... Like Amsterdam in wasteland. Absolute fucking ass, @sex@|du-u-ude|ga-a-al|! They are making us clean this shit everywhere. Come help us, @sex@|du-u-ude|ga-a-al|!}
+{Speech 4 Answer Exit}{}{Okay, okay, wait. You'll get your jet dose.}
+{Speech 4 Answer Exit*}{}{I hate stoners! Fuck off!}
+{Speech 4 Answer 7}{}{Take this jet, guys! No problem!}
+{Speech 4 Answer Exit**}{}{Me get jeth – you wait hereh!}
+{Speech 4 Answer Exit***}{}{Me worriur! Ahrgh! Me hate jeths!}
+{Speech 4 Answer 7*}{}{Me hava jeth. Takeh.}
+{Speech 4 Answer 8}{}{Oh, but where can I get jet?}
+{Speech 4 Answer 8*}{}{Me not where finda jeth...}
+{Speech 6}{}{So, @sex@|du-u-ude|ga-a-al|? Got anything? We need it baaadly, @sex@|du-u-ude|ga-a-al|!!!}
+{Speech 6 Answer 7}{}{Yep, here's your jet!}
+{Speech 6 Answer Exit}{}{Damn, I've forgotten. Wait a minute.}
+{Speech 6 Answer Exit*}{}{I hate stoners! Fuck off.}
+{Speech 6 Answer 7*}{}{Me get jeth. Takeh.}
+{Speech 6 Answer Exit**}{}{Me furgoth. Me come back.}
+{Speech 6 Answer Exit***}{}{Me worriur! Ahrgh! Me hate jeths!}
+{Speech 7}{}{Thanks, @sex@|du-u-ude|ga-a-al|! You're a real savior! @sex@|Du-u-ude|Ga-a-al|! [Cheech and Chong throw away their shovels and snatch jet out of your hands]}
+{Speech 7 Answer Exit}{}{[Leave]}
+{Speech 7 Answer Exit*}{}{[Pick up the dropped inventory and leave]}
+{Speech 8}{}{Bartender pushes, @sex@|du-u-ude|ga-a-al|! Ask him.}
+{Speech 8 Answer Exit}{}{Okay, wait. One moment and you'll have your jet.}
+{Speech 8 Answer Exit*}{}{Me brin' – you waith!}
+{Speech 9}{}{Whatcha need?@@Whatcha want, flopper?@@Oh, you're a fascist, ma-an!}
+{Speech 10}{}{[No reaction]}
+
+[Text ukra]
+{Name}{}{Чонг}
+{DescAliveShort}{}{Вы видите Чонга.}
+{DescAliveFull}{}{Перед вами Томми Чонг.}
+{DescKnockoutShort}{}{Вы видите Чонга.}
+{DescKnockoutFull}{}{Перед вами Томми Чонг.}
+{DescDeadShort}{}{Вы видите Чонга.}
+{DescDeadFull}{}{Перед вами Томми Чонг.}
+{DescCriticalDeadShort}{}{Вы видите Чонга.}
+{DescCriticalDeadFull}{}{Перед вами Томми Чонг.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 6}{}{Квест взят}
+{Speech 1 Answer 2}{}{Квест не взят}
+{Speech 1 Answer 10}{}{Квест выполнен}
+{Speech 1 Answer 9}{}{Квест провален}
+{Speech 2}{}{@sex@|Чува-а-ак|Чуви-и-иха|! Здорово, @sex@|чува-а-ак|чуви-и-иха|! Есть чо? Блин, помоги. А?! Хреново мне... Блин, @sex@|чува-а-ак|чуви-и-иха|! Лучше б мы оставались в Нью-Рино...}
+{Speech 2 Answer 3}{}{[Далее]}
+{Speech 3}{}{Мы припёрлись на эту ферму. Нам сказали, тут реально ра-а-ай... Блин, мы думали тут целая ферма травы, а тут только кукуруза и брамины, @sex@|чува-а-ак|чуви-и-иха|! Лучше б мы дальше снимали порно...}
+{Speech 3 Answer 4}{}{[Далее]}
+{Speech 4}{}{Блин, мы реально думали, тут клёво... Типо Амстердам в Пустоши. Полная жопа, @sex@|чува-а-ак|чуви-и-иха|! А они нас заставили дерьмо-о выгребать. Выруча-а-ай, @sex@|чува-а-ак|чуви-и-иха|!}
+{Speech 4 Answer Exit}{}{Ладно, ждите. Ща, будет вам джет.}
+{Speech 4 Answer Exit*}{}{Ненавижу таких как вы! Обломайтесь!}
+{Speech 4 Answer 7}{}{Нате, держите, чуваки! Не жалко!}
+{Speech 4 Answer Exit**}{}{Моя принесёт - твоя ждать здеся!}
+{Speech 4 Answer Exit***}{}{Моя воин! Агрхх! Моя ненавидеть наркоман!}
+{Speech 4 Answer 7*}{}{Моя носить с собой винта. Бери.}
+{Speech 4 Answer 8}{}{Да где я вам джет то достану?}
+{Speech 4 Answer 8*}{}{Моя не знаит де искать винта...}
+{Speech 6}{}{Ну, что, @sex@|чува-а-ак|чуви-и-иха|? Вырубил чо-нибудь? Очень надо, @sex@|чува-а-ак|чуви-и-иха|!!!}
+{Speech 6 Answer 7}{}{Да, вот ваш джет!}
+{Speech 6 Answer Exit}{}{Блин, я забыл@sex@||а|. Сечас принесу.}
+{Speech 6 Answer Exit*}{}{Ненавижу таких, как вы! Не будет вам ничего.}
+{Speech 6 Answer 7*}{}{Моя приносить винта. Бери.}
+{Speech 6 Answer Exit**}{}{Моя забывать. Моя скоро вернётся.}
+{Speech 6 Answer Exit***}{}{Моя воин! Агрхх! Моя ненавидеть наркоман!}
+{Speech 7}{}{Спасибо, @sex@|чува-а-ак|чуви-и-иха|! Ты реально выручил! @sex@|Чува-а-ак|Чуви-и-иха|! [Чич и Чонг бросают лопаты и нетерпеливо выхватывают из ваших рук джет]}
+{Speech 7 Answer Exit}{}{[Уходите]}
+{Speech 7 Answer Exit*}{}{[Подбираете брошенный инвентарь и уходите]}
+{Speech 8}{}{Бармен барыжит, @sex@|чува-а-ак|чуви-и-иха|! У него попроси.}
+{Speech 8 Answer Exit}{}{Ладно, ждите. Ща будет вам джет.}
+{Speech 8 Answer Exit*}{}{Моя принесёт - твоя ждать здеся!}
+{Speech 9}{}{Чего тебе?@@Что хотел@sex@|, обломщик|а, обломщица|?@@Ну, ты и фашист@sex@||ка|!}
+{Speech 10}{}{[Не реагирует]}

@@ -1,0 +1,7 @@
+/// FOS Server
+// Author: atk
+
+///@ Property Critter Common uint8 QuestNewbieBenderDetails Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieBenderActive Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNameMemPlayerNpc Group = Quests OwnerSync Persistent Mutable
+///@ Property Critter Common uint8 QuestNewbieBenderFlint Group = Quests OwnerSync Persistent Mutable

@@ -10,5 +10,6 @@
         "*.fodlg": "ini"
     },
     "cmake.options.statusBarVisibility": "visible",
+	"cmake.configureOnOpen": false,
     "terminal.integrated.scrollback": 10000
 }

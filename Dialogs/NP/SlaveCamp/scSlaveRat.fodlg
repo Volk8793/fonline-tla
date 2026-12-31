@@ -1,0 +1,32 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # Answer text
+
+Speech 2 # Микки дело говорит!@@Надерем зад крысам!@@Обожа...
+
+[Text russ]
+{Name}{}{Раб}
+{DescAliveShort}{}{Возбужденный раб.}
+{DescAliveFull}{}{Раб, явно поддерживающий Микки в крестовом походе против крыс.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Микки дело говорит!@@Надерем зад крысам!@@Обожаю, как хрустят крысиные черепа.@@Крысы каждый день жрут людей.@@Кто нибудь должен убить крысиную царицу.@@Вертел я крыс всех на хрену!@@Хорошая крыса - поджаренная крыса.@@У свинокрысов нежное мясо.@@Кротокрысс вспорет тебе брюхо острыми когтями.@@Из глубин леса доносится трупный смрад.@@Если не мы, никто не остановит крыс!}
+
+[Text engl]
+{Name}{}{Slave}
+{DescAliveShort}{}{Excited slave.}
+{DescAliveFull}{}{A slave supporting Mickey in his crusade against rats.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Mickey talks sense!@@Kick some rat ass!@@I love the sound of rat skulls crushing.@@Rats kill people every day.@@Someone has to take down the mole rat queen.@@Man, Fuck rats!@@A good rat is a fried rat.@@Pig rats have tender meat.@@Mole rat can disembowel you with its claws.@@There's putrid smell coming from the woods.@@If we don't stop the rats, nobody will!}
+
+[Text ukra]
+{Name}{}{Раб}
+{DescAliveShort}{}{Возбужденный раб.}
+{DescAliveFull}{}{Раб, явно поддерживающий Микки в крестовом походе против крыс.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Микки дело говорит!@@Надерем зад крысам!@@Обожаю, как хрустят крысиные черепа.@@Крысы каждый день жрут людей.@@Кто нибудь должен убить крысиную царицу.@@Вертел я крыс всех на хрену!@@Хорошая крыса - поджаренная крыса.@@У свинокрысов нежное мясо.@@Кротокрысс вспорет тебе брюхо острыми когтями.@@Из глубин леса доносится трупный смрад.@@Если не мы, никто не остановит крыс!}

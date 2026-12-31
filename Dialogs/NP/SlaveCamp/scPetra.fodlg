@@ -1,0 +1,467 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 2 # Квест не взят
+    Demand Property Player QuestNewbiePetraKnife == 0
+  Answer 9 # Квест взят, вар.1
+    Demand Property Player QuestNewbiePetraKnife == 1
+  Answer 10 # Квест взят, вар.2
+    Demand Property Player QuestNewbiePetraKnife == 4
+  Answer 12 # Нож наточен, член надрочен, урожай не собран
+    Demand Property Player QuestNewbiePetraKnife == 5
+    Demand Property Player QuestNewbiePetraFruits == 0
+    Demand Or
+    Demand Property Player QuestNewbiePetraFruits == 0
+    Demand Property Player QuestNewbiePetraKnife == 6
+  Answer 13 # Нож плохо наточен, хер так вообще, урожай не со...
+    Demand Property Player QuestNewbiePetraKnife == 7
+    Demand Property Player QuestNewbiePetraFruits == 0
+    Demand Or
+    Demand Property Player QuestNewbiePetraFruits == 0
+    Demand Property Player QuestNewbiePetraKnife == 8
+  Answer 14 # Квест на фрукты взят, урожай не собран
+    Demand Property Player QuestNewbiePetraFruits == 1
+    Demand Item Player mutated_fruit < 10
+  Answer 15 # Квест на фрукты взят, урожай собран
+    Demand Item Player mutated_fruit > 9
+    Demand Property Player QuestNewbiePetraFruits == 1
+  Answer 21 # Квесты выполнены
+    Demand Property Player QuestNewbiePetraFruits == 2
+    Demand Property Player QuestNewbiePetraKnife > 4
+
+Speech 2 # Эй, сходи-ка... О, извини, я думала это кто-то ...
+  Answer 3 # Нет, я не фермер, я просто раб. Меня зовут @pna...
+    Demand Property Player Intellect > 3
+  Answer 3* # Моя не ферма. Моя @pname@.
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbiePetraKnife = 1
+
+Speech 3 # А я Петра. Послушай, @pname@, может ты мне помо...
+  Answer 6 # Да я и сам могу заточить нож. Давай-ка его сюда...
+    Demand Property Player SkillRepair > 39
+    Demand Item Player flint > 0
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbiePetraKnife = 6
+    Result Property Player Experience += 200
+    Result Property Player Karma += 5
+  Answer 6* # Моя сам уметь...
+    Demand Property Player SkillRepair > 39
+    Demand Item Player flint > 0
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbiePetraKnife = 6
+    Result Property Player Experience += 200
+    Result Property Player Karma += 5
+  Answer 5 # А где мне его искать?
+    Demand Property Player Intellect > 3
+  Answer 5* # Моя не знать где Бернардо.
+    Demand Property Player Intellect < 4
+  Answer Exit # Я не мальчик на побегушках! [Уходите]
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbiePetraKnife = 7
+  Answer Exit* # Моя ни хочет! [Уходите]
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbiePetraKnife = 7
+  Answer Exit** # Да я и сам могу заточить нож. Сейчас, только за...
+    Demand Property Player SkillRepair > 39
+    Demand Item Player flint < 1
+    Demand Property Player Intellect > 3
+  Answer Exit*** # Моя сам уметь. Токо кремль находить вперёд. [Ух...
+    Demand Property Player SkillRepair > 39
+    Demand Item Player flint < 1
+    Demand Property Player Intellect < 4
+
+Speech 5 # Бернардо должен быть в своей скотобойне. Это не...
+  Answer Exit # Хорошо. Сейчас сбегаю.
+    Demand Property Player Intellect > 3
+    Result Item Player knife += 1
+    Result Property Player QuestNewbiePetraKnife = 1
+  Answer Exit* # Жди, женщина! Моя быстр@sex@|ый|ая|!
+    Demand Property Player Intellect < 4
+    Result Item Player knife += 1
+    Result Property Player QuestNewbiePetraKnife = 1
+
+Speech 6 # [Петра наблюдает, как Вы умело затачиваете нож]
+  Answer 7 # Вот всё готово.
+    Demand Property Player Intellect > 3
+    Result Item Player meat_on_a_stick += 2
+  Answer 7* # Вота.
+    Demand Property Player Intellect < 4
+    Result Item Player meat_on_a_stick += 2
+
+Speech 7 # Вот спасибо, хорошо! Положи-ка на комод... И во...
+  Answer 8 # А компот?
+    Result Item Player nuka_cola += 1
+
+Speech 8 # И компот. Спасибо за помощь. Если захочешь пора...
+
+Speech 9 # Ну, что? Бернардо наточил нож?
+  Answer 7 # Да, Бернардо наточил нож. Вот он.
+    Demand Property Player Intellect > 3
+    Demand Item Player combat_knife > 0
+    Result Item Player combat_knife -= 1
+    Result Property Player Karma += 5
+    Result Property Player Experience += 200
+    Result Item Player meat_on_a_stick += 2
+    Result Property Player QuestNewbiePetraKnife = 5
+  Answer Exit # Пока, нет. [Уходите]
+    Demand Property Player Intellect > 3
+  Answer 11 # Я передумал помогать тебе. Вот твой нож.
+    Demand Property Player Intellect > 3
+    Demand Item Player knife > 0
+    Result Item Player knife -= 1
+    Result Property Player QuestNewbiePetraKnife = 7
+  Answer 11* # Я потерял нож.
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbiePetraKnife = 8
+    Result Property Player Karma -= 5
+  Answer 7* # Ага! Вота ножик!
+    Demand Property Player Intellect < 4
+    Demand Item Player combat_knife > 0
+    Result Item Player combat_knife -= 1
+    Result Property Player Karma += 5
+    Result Property Player Experience += 200
+    Result Item Player meat_on_a_stick += 2
+    Result Property Player QuestNewbiePetraKnife = 5
+  Answer Exit* # Не. Ножик. Не... [Усиленно машете головой, дава...
+    Demand Property Player Intellect < 4
+  Answer 11** # Моя надоел ножик. Забирай.
+    Demand Property Player Intellect < 4
+    Demand Item Player knife > 0
+    Result Item Player knife -= 1
+    Result Property Player QuestNewbiePetraKnife = 7
+  Answer 11*** # Моя не знает где ножик. Моя потерять.
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbiePetraKnife = 8
+    Result Property Player Karma -= 5
+
+Speech 10 # Ну, что? Ты нашёл кремень?
+  Answer 6 # Да. Давай сюда свой нож.
+    Demand Item Player flint > 0
+    Demand Property Player Intellect > 3
+    Demand Property Player SkillRepair > 39
+    Result Property Player Experience += 250
+    Result Property Player Karma += 5
+  Answer Exit # Пока, нет. [Уходите]
+    Demand Property Player Intellect > 3
+  Answer 11 # Я передумал помогать тебе.
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbiePetraKnife = 7
+  Answer 11* # Нету кремень. Не... [Усиленно машете головой, д...
+    Demand Property Player Intellect < 4
+  Answer Exit* # Моя устал искать кремень! Моя больше не хочет.
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbiePetraKnife = 7
+  Answer 6* # Ага. Щас моя точить...
+    Demand Item Player flint > 0
+    Demand Property Player Intellect < 4
+    Demand Property Player SkillRepair > 39
+    Result Property Player Experience += 250
+    Result Property Player Karma += 5
+  Answer 11** # Я кажется забыл, как точить ножи. Я не смогу те...
+    Demand Property Player SkillRepair < 40
+    Demand Property Player Intellect > 3
+    Result Property Player QuestNewbiePetraKnife = 7
+  Answer 11*** # Моя не умеет острить ножи. Моя не помогать тебе...
+    Demand Property Player SkillRepair < 40
+    Demand Property Player Intellect < 4
+    Result Property Player QuestNewbiePetraKnife = 7
+
+Speech 11 # Чёрт, кого я просила... Иди вон, @sex@|болван|и...
+
+Speech 12 # О, снова ты. Ты хорошо помог мне с ножом, думаю...
+  Answer Exit # По рукам! Можешь уже доставать свой сладкий рул...
+    Result Property Player QuestNewbiePetraFruits = 1
+    Result Item Player knife += 1
+  Answer Exit* # Мне это не интересно. Сама копайся в огороде.
+
+Speech 13 # О, снова ты. Хочешь искупить свою вину? Собери ...
+  Answer Exit # По рукам! Можешь уже доставать свой сладкий рул...
+  Answer Exit* # Мне это не интересно. Сама копайся в огороде.
+    Result Item Player knife += 1
+    Result Property Player QuestNewbiePetraFruits = 1
+
+Speech 14 # Возвращайся, когда соберешь десяток фруктов.
+
+Speech 15 # Собрал? Молодец. Сложи их в корзину.
+  Answer 16 # [Складываете фрукты в корзину]
+    Demand Item Player mutated_fruit_mk2 == 0
+    Result Item Player bottle_caps += 60
+    Result Property Player Experience += 475
+    Result Property Player CurrentHp += 5
+    Result Property Player MaxLife += 5
+    Result Item Player mutated_fruit -= 10
+    Result Property Player QuestNewbiePetraFruits = 2
+  Answer 17 # [Складываете фрукты в корзину]
+    Demand Item Player mutated_fruit_mk2 > 0
+    Result Item Player bottle_caps += 60
+    Result Property Player Experience += 475
+    Result Property Player CurrentHp += 5
+    Result Property Player MaxLife += 5
+    Result Item Player mutated_fruit -= 10
+    Result Property Player QuestNewbiePetraFruits = 2
+
+Speech 16 # Вот твоя награда. И отведай моего яблочного пир...
+
+Speech 17 # Вот твоя награда. И отведай моего яблочного пир...
+  Answer 18 # Посмотри, мне я обнаружил очень необычный фрукт!
+
+Speech 18 # Ого, тебе необычайно повезло. Такие экземпляры ...
+  Answer 19 # У-у, такую нямку никому не отдам! Сам сожру!
+  Answer Exit # По рукам!
+    Result Item Player bottle_caps += 350
+    Result Item Player mutated_fruit_mk2 -= 1
+  Answer 20 # Уверен, такая редкость стоит куда больше! Отдам...
+    Demand Property Player SkillSpeech > 19
+    Demand Or
+    Demand Property Player SkillBarter > 19
+    Result Item Player mutated_fruit_mk2 -= 1
+    Result Item Player bottle_caps += 500
+    Result Property Player Experience += 300
+
+Speech 19 # Тупое обжорище, ты даже не представляешь, какую...
+
+Speech 20 # Хорошо, уговорил.
+
+Speech 21 # Привет, @pname@!@@Тебе понравился мой сладкий р...
+
+[Text russ]
+{Name}{}{Петра}
+{DescAliveShort}{}{Вы видите Петру.}
+{DescAliveFull}{}{Вы видите кухарку Петру.}
+{DescKnockoutShort}{}{Вы видите Петру.}
+{DescKnockoutFull}{}{Вы видите Кухарку Петру.}
+{DescDeadShort}{}{Вы видите труп.}
+{DescDeadFull}{}{Вы видите труп кухарки Петры.}
+{DescCriticalDeadShort}{}{Вы видите останки.}
+{DescCriticalDeadFull}{}{Вы видите останки кухарки Петры.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Квест не взят}
+{Speech 1 Answer 9}{}{Квест взят, вар.1}
+{Speech 1 Answer 10}{}{Квест взят, вар.2}
+{Speech 1 Answer 12}{}{Нож наточен, член надрочен, урожай не собран}
+{Speech 1 Answer 13}{}{Нож плохо наточен, хер так вообще, урожай не собран}
+{Speech 1 Answer 14}{}{Квест на фрукты взят, урожай не собран}
+{Speech 1 Answer 15}{}{Квест на фрукты взят, урожай собран}
+{Speech 1 Answer 21}{}{Квесты выполнены}
+{Speech 2}{}{Эй, сходи-ка... О, извини, я думала это кто-то из фермеров.}
+{Speech 2 Answer 3}{}{Нет, я не фермер, я просто раб. Меня зовут @pname@. Я  попал сюда недавно.}
+{Speech 2 Answer 3*}{}{Моя не ферма. Моя @pname@.}
+{Speech 3}{}{А я Петра. Послушай, @pname@, может ты мне поможешь? Мне нужно готовить обед, а у меня нож совершенно затупился. Отнеси его Бернардо. Пусть наточит.}
+{Speech 3 Answer 6}{}{Да я и сам могу заточить нож. Давай-ка его сюда...}
+{Speech 3 Answer 6*}{}{Моя сам уметь...}
+{Speech 3 Answer 5}{}{А где мне его искать?}
+{Speech 3 Answer 5*}{}{Моя не знать где Бернардо.}
+{Speech 3 Answer Exit}{}{Я не мальчик на побегушках! [Уходите]}
+{Speech 3 Answer Exit*}{}{Моя ни хочет! [Уходите]}
+{Speech 3 Answer Exit**}{}{Да я и сам могу заточить нож. Сейчас, только за кремнем сбегаю... [Уходите искать кремень]}
+{Speech 3 Answer Exit***}{}{Моя сам уметь. Токо кремль находить вперёд. [Уходите искать кремень]}
+{Speech 5}{}{Бернардо должен быть в своей скотобойне. Это немного севернее.}
+{Speech 5 Answer Exit}{}{Хорошо. Сейчас сбегаю.}
+{Speech 5 Answer Exit*}{}{Жди, женщина! Моя быстр@sex@|ый|ая|!}
+{Speech 6}{}{[Петра наблюдает, как Вы умело затачиваете нож]}
+{Speech 6 Answer 7}{}{Вот всё готово.}
+{Speech 6 Answer 7*}{}{Вота.}
+{Speech 7}{}{Вот спасибо, хорошо! Положи-ка на комод... И вот, возьми пару жареных игуан, за труд.}
+{Speech 7 Answer 8}{}{А компот?}
+{Speech 8}{}{И компот. Спасибо за помощь. Если захочешь поработать на ферме - обращайся.}
+{Speech 9}{}{Ну, что? Бернардо наточил нож?}
+{Speech 9 Answer 7}{}{Да, Бернардо наточил нож. Вот он.}
+{Speech 9 Answer Exit}{}{Пока, нет. [Уходите]}
+{Speech 9 Answer 11}{}{Я передумал помогать тебе. Вот твой нож.}
+{Speech 9 Answer 11*}{}{Я потерял нож.}
+{Speech 9 Answer 7*}{}{Ага! Вота ножик!}
+{Speech 9 Answer Exit*}{}{Не. Ножик. Не... [Усиленно машете головой, давая понять, что нож не наточен. Уходите]}
+{Speech 9 Answer 11**}{}{Моя надоел ножик. Забирай.}
+{Speech 9 Answer 11***}{}{Моя не знает где ножик. Моя потерять.}
+{Speech 10}{}{Ну, что? Ты нашёл кремень?}
+{Speech 10 Answer 6}{}{Да. Давай сюда свой нож.}
+{Speech 10 Answer Exit}{}{Пока, нет. [Уходите]}
+{Speech 10 Answer 11}{}{Я передумал помогать тебе.}
+{Speech 10 Answer 11*}{}{Нету кремень. Не... [Усиленно машете головой, давая понять, что кремня нет. Уходите]}
+{Speech 10 Answer Exit*}{}{Моя устал искать кремень! Моя больше не хочет.}
+{Speech 10 Answer 6*}{}{Ага. Щас моя точить...}
+{Speech 10 Answer 11**}{}{Я кажется забыл, как точить ножи. Я не смогу тебе помочь.}
+{Speech 10 Answer 11***}{}{Моя не умеет острить ножи. Моя не помогать тебе больше.}
+{Speech 11}{}{Чёрт, кого я просила... Иди вон, @sex@|болван|идиотка|.}
+{Speech 12}{}{О, снова ты. Ты хорошо помог мне с ножом, думаю, я могу доверить тебе сбор урожая. Собери с полей  десяток мутофруктов, а я заплачу тебе 60 $ и угощу тебя кое-чем вкусненьким. Договорились?}
+{Speech 12 Answer Exit}{}{По рукам! Можешь уже доставать свой сладкий рулет! [Берете нож и отваливаете]}
+{Speech 12 Answer Exit*}{}{Мне это не интересно. Сама копайся в огороде.}
+{Speech 13}{}{О, снова ты. Хочешь искупить свою вину? Собери с полей  десяток мутофруктов, а я угощу тебя кое-чем вкусненьким и забуду про инцидент с ножом. Договорились?}
+{Speech 13 Answer Exit}{}{По рукам! Можешь уже доставать свой сладкий рулет! [Берете нож и отваливаете]}
+{Speech 13 Answer Exit*}{}{Мне это не интересно. Сама копайся в огороде.}
+{Speech 14}{}{Возвращайся, когда соберешь десяток фруктов.}
+{Speech 15}{}{Собрал? Молодец. Сложи их в корзину.}
+{Speech 15 Answer 16}{}{[Складываете фрукты в корзину]}
+{Speech 15 Answer 17}{}{[Складываете фрукты в корзину]}
+{Speech 16}{}{Вот твоя награда. И отведай моего яблочного пирога, он прибавит тебе сил.}
+{Speech 17}{}{Вот твоя награда. И отведай моего яблочного пирога, он прибавит тебе сил.}
+{Speech 17 Answer 18}{}{Посмотри, мне я обнаружил очень необычный фрукт!}
+{Speech 18}{}{Ого, тебе необычайно повезло. Такие экземпляры попадаются крайне редко и обладают весьма сильными свойствами. Я бы купила у тебя его за... 350 $, идет?}
+{Speech 18 Answer 19}{}{У-у, такую нямку никому не отдам! Сам сожру!}
+{Speech 18 Answer Exit}{}{По рукам!}
+{Speech 18 Answer 20}{}{Уверен, такая редкость стоит куда больше! Отдам за 500 $.}
+{Speech 19}{}{Тупое обжорище, ты даже не представляешь, какую пользу из него можно извлечь.}
+{Speech 20}{}{Хорошо, уговорил.}
+{Speech 21}{}{Привет, @pname@!@@Тебе понравился мой сладкий рулет?@@Спасибо за помощь, @pname@!@@Я слышала, что Том знаком с устройством этих ошейников. Найди его в пещере.@@Как дела, @pname@?@@Извини, больше я не могу угостить тебя сладким рулетом. Приходи в следующем году.@@Дай угадаю, кто-то украл твой сладкий рулет?}
+
+[Text engl]
+{Name}{}{Petra}
+{DescAliveShort}{}{You see Petra.}
+{DescAliveFull}{}{You see Petra the cook.}
+{DescKnockoutShort}{}{You see Petra.}
+{DescKnockoutFull}{}{You see Petra the cook.}
+{DescDeadShort}{}{You see a dead body.}
+{DescDeadFull}{}{You see a dead body of Petra the cook.}
+{DescCriticalDeadShort}{}{You see remains.}
+{DescCriticalDeadFull}{}{You see remains of Petra the cook.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Квест не взят}
+{Speech 1 Answer 9}{}{Квест взят, вар.1}
+{Speech 1 Answer 10}{}{Квест взят, вар.2}
+{Speech 1 Answer 12}{}{Нож наточен, член надрочен, урожай не собран}
+{Speech 1 Answer 13}{}{Нож плохо наточен, хер так вообще, урожай не собран}
+{Speech 1 Answer 14}{}{Квест на фрукты взят, урожай не собран}
+{Speech 1 Answer 15}{}{Квест на фрукты взят, урожай собран}
+{Speech 1 Answer 21}{}{Квесты выполнены}
+{Speech 2}{}{Hey, why don't you go... Oh, sorry, I thought you're one of the farmers.}
+{Speech 2 Answer 3}{}{No, I'm not a farmer, I'm just a slave. My name's @pname@. I got here recently.}
+{Speech 2 Answer 3*}{}{Me not farm. Me @pname@.}
+{Speech 3}{}{I'm Petra. Look, @pname@, maybe you can help me. I need to cook dinner, but my knife became totally dull. Take it to Bernardo, he can sharpen it.}
+{Speech 3 Answer 6}{}{Petra, I can do it myself. Gimme...}
+{Speech 3 Answer 6*}{}{Me can meself...}
+{Speech 3 Answer 5}{}{Where can I find him?}
+{Speech 3 Answer 5*}{}{Me not know Benraro.}
+{Speech 3 Answer Exit}{}{I'm not an errand boy! [Leave]}
+{Speech 3 Answer Exit*}{}{Me no wann! [Leave]}
+{Speech 3 Answer Exit**}{}{I can do it myself. Let me only find some flint... [Leave for flint]}
+{Speech 3 Answer Exit***}{}{Me can meself. Finda flinta ferst. [Leave for flint]}
+{Speech 5}{}{Bernardo must be at his slaughterhouse. It's to the North.}
+{Speech 5 Answer Exit}{}{Okay, I'm quick.}
+{Speech 5 Answer Exit*}{}{Wait wohman! Me fast!}
+{Speech 6}{}{[Petra watches you sharpening the knife skillfully]}
+{Speech 6 Answer 7}{}{Here, it's done.}
+{Speech 6 Answer 7*}{}{Herra.}
+{Speech 7}{}{Fine, thanks! Put it on the table. Take a couple of fried iguanas for your trouble.}
+{Speech 7 Answer 8}{}{Really?}
+{Speech 8}{}{Sure. If you want to work at the farm – just tell me.}
+{Speech 9}{}{So, what? Has Bernardo sharpened the knife?}
+{Speech 9 Answer 7}{}{Yep. Here it is.}
+{Speech 9 Answer Exit}{}{Not yet. [Leave]}
+{Speech 9 Answer 11}{}{I've chaged my mind about helping you. Take the knife back.}
+{Speech 9 Answer 11*}{}{I've lost the knife.}
+{Speech 9 Answer 7*}{}{Aha! Hera knifa!}
+{Speech 9 Answer Exit*}{}{Noo. Knifa no... [You wave your head intensively giving to understand that the knife isn't sharpened. Leave]}
+{Speech 9 Answer 11**}{}{Me tired knife. Take't.}
+{Speech 9 Answer 11***}{}{Me not know where knife. Me lost.}
+{Speech 10}{}{So? Have you found flint?}
+{Speech 10 Answer 6}{}{Yep. Give me the knife.}
+{Speech 10 Answer Exit}{}{Not yet. [Leave]}
+{Speech 10 Answer 11}{}{Me don't help u.}
+{Speech 10 Answer 11*}{}{No flinta. Noo... [You wave your head intensively giving to understand that you haven't got any flint. Leave]}
+{Speech 10 Answer Exit*}{}{Me tired looking flint! Me not wann more.}
+{Speech 10 Answer 6*}{}{Aha. Me sharp now...}
+{Speech 10 Answer 11**}{}{It seems, I've forgotten how to sharpen knives. I can't help you.}
+{Speech 10 Answer 11***}{}{Me not can sharp. Me not help u.}
+{Speech 11}{}{Damn, you're one useless @sex@|son of a|| bitch... Get lost, blockhead.}
+{Speech 12}{}{Oh, you again. You've helped me with the knife and I know I can trust you in harvesting. Pick 10 fruits from the fields and I'll pay you $60 and also treat you to something tasty. Deal?}
+{Speech 12 Answer Exit}{}{Deal! You can already be preparing your snacks! [Take the knife and leave]}
+{Speech 12 Answer Exit*}{}{I'm not interested. Do the farming yourself.}
+{Speech 13}{}{Oh, you again. Do you want to redeem yourself? Pick 10 fruits from the fields and I'll treat you to something tasty as well as forget the knife incident. Deal?}
+{Speech 13 Answer Exit}{}{Deal! You can already be preparing your snacks! [Take the knife and leave]}
+{Speech 13 Answer Exit*}{}{I'm not interested. Do the farming yourself.}
+{Speech 14}{}{Come back when you've picked 10 fruits.}
+{Speech 15}{}{Done? Nice. Put them into the basket.}
+{Speech 15 Answer 16}{}{[Put the fruits into the basket]}
+{Speech 15 Answer 17}{}{[Put the fruits into the basket]}
+{Speech 16}{}{Here's your reward. And try my apple pie, it will restore your power.}
+{Speech 17}{}{Here's your reward. And try my apple pie, it will restore your power.}
+{Speech 17 Answer 18}{}{Look, I found a very unusual fruit!}
+{Speech 18}{}{Wow, you're extremely lucky. Such specimen are very rare to be found, they have rather powerful properties. I'd buy it... for $350. Deal?}
+{Speech 18 Answer 19}{}{Huh, I won't give anybody such a delicacy! I'm gonna eat it myself!}
+{Speech 18 Answer Exit}{}{Deal!}
+{Speech 18 Answer 20}{}{I'm sure, such a rarity costs much more. I'll sell it for $500.}
+{Speech 19}{}{Stupid glutton, you can't even imagine what benefits can be gained from it.}
+{Speech 20}{}{Fine, you've persuaded me.}
+{Speech 21}{}{Hi, @pname@!@@Did you like my sweet roll?@@Thanks for the help, @pname@!@@I've heard that Tom knows something about these collars. Find him in the cave.@@How're you, @pname@?@@Sorry, I can't treat you to a sweet roll now. Come back next year.@@Let me guess, someone stole your sweet roll.}
+
+[Text ukra]
+{Name}{}{Петра}
+{DescAliveShort}{}{Вы видите Петру.}
+{DescAliveFull}{}{Вы видите кухарку Петру.}
+{DescKnockoutShort}{}{Вы видите Петру.}
+{DescKnockoutFull}{}{Вы видите Кухарку Петру.}
+{DescDeadShort}{}{Вы видите труп.}
+{DescDeadFull}{}{Вы видите труп кухарки Петры.}
+{DescCriticalDeadShort}{}{Вы видите останки.}
+{DescCriticalDeadFull}{}{Вы видите останки кухарки Петры.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 2}{}{Квест не взят}
+{Speech 1 Answer 9}{}{Квест взят, вар.1}
+{Speech 1 Answer 10}{}{Квест взят, вар.2}
+{Speech 1 Answer 12}{}{Нож наточен, член надрочен, урожай не собран}
+{Speech 1 Answer 13}{}{Нож плохо наточен, хер так вообще, урожай не собран}
+{Speech 1 Answer 14}{}{Квест на фрукты взят, урожай не собран}
+{Speech 1 Answer 15}{}{Квест на фрукты взят, урожай собран}
+{Speech 1 Answer 21}{}{Квесты выполнены}
+{Speech 2}{}{Эй, сходи-ка... О, извини, я думала это кто-то из фермеров.}
+{Speech 2 Answer 3}{}{Нет, я не фермер, я просто раб. Меня зовут @pname@. Я  попал сюда недавно.}
+{Speech 2 Answer 3*}{}{Моя не ферма. Моя @pname@.}
+{Speech 3}{}{А я Петра. Послушай, @pname@, может ты мне поможешь? Мне нужно готовить обед, а у меня нож совершенно затупился. Отнеси его Бернардо. Пусть наточит.}
+{Speech 3 Answer 6}{}{Да я и сам могу заточить нож. Давай-ка его сюда...}
+{Speech 3 Answer 6*}{}{Моя сам уметь...}
+{Speech 3 Answer 5}{}{А где мне его искать?}
+{Speech 3 Answer 5*}{}{Моя не знать где Бернардо.}
+{Speech 3 Answer Exit}{}{Я не мальчик на побегушках! [Уходите]}
+{Speech 3 Answer Exit*}{}{Моя ни хочет! [Уходите]}
+{Speech 3 Answer Exit**}{}{Да я и сам могу заточить нож. Сейчас, только за кремнем сбегаю... [Уходите искать кремень]}
+{Speech 3 Answer Exit***}{}{Моя сам уметь. Токо кремль находить вперёд. [Уходите искать кремень]}
+{Speech 5}{}{Бернардо должен быть в своей скотобойне. Это немного севернее.}
+{Speech 5 Answer Exit}{}{Хорошо. Сейчас сбегаю.}
+{Speech 5 Answer Exit*}{}{Жди, женщина! Моя быстр@sex@|ый|ая|!}
+{Speech 6}{}{[Петра наблюдает, как Вы умело затачиваете нож]}
+{Speech 6 Answer 7}{}{Вот всё готово.}
+{Speech 6 Answer 7*}{}{Вота.}
+{Speech 7}{}{Вот спасибо, хорошо! Положи-ка на комод... И вот, возьми пару жареных игуан, за труд.}
+{Speech 7 Answer 8}{}{А компот?}
+{Speech 8}{}{И компот. Спасибо за помощь. Если захочешь поработать на ферме - обращайся.}
+{Speech 9}{}{Ну, что? Бернардо наточил нож?}
+{Speech 9 Answer 7}{}{Да, Бернардо наточил нож. Вот он.}
+{Speech 9 Answer Exit}{}{Пока, нет. [Уходите]}
+{Speech 9 Answer 11}{}{Я передумал помогать тебе. Вот твой нож.}
+{Speech 9 Answer 11*}{}{Я потерял нож.}
+{Speech 9 Answer 7*}{}{Ага! Вота ножик!}
+{Speech 9 Answer Exit*}{}{Не. Ножик. Не... [Усиленно машете головой, давая понять, что нож не наточен. Уходите]}
+{Speech 9 Answer 11**}{}{Моя надоел ножик. Забирай.}
+{Speech 9 Answer 11***}{}{Моя не знает где ножик. Моя потерять.}
+{Speech 10}{}{Ну, что? Ты нашёл кремень?}
+{Speech 10 Answer 6}{}{Да. Давай сюда свой нож.}
+{Speech 10 Answer Exit}{}{Пока, нет. [Уходите]}
+{Speech 10 Answer 11}{}{Я передумал помогать тебе.}
+{Speech 10 Answer 11*}{}{Нету кремень. Не... [Усиленно машете головой, давая понять, что кремня нет. Уходите]}
+{Speech 10 Answer Exit*}{}{Моя устал искать кремень! Моя больше не хочет.}
+{Speech 10 Answer 6*}{}{Ага. Щас моя точить...}
+{Speech 10 Answer 11**}{}{Я кажется забыл, как точить ножи. Я не смогу тебе помочь.}
+{Speech 10 Answer 11***}{}{Моя не умеет острить ножи. Моя не помогать тебе больше.}
+{Speech 11}{}{Чёрт, кого я просила... Иди вон, @sex@|болван|идиотка|.}
+{Speech 12}{}{О, снова ты. Ты хорошо помог мне с ножом, думаю, я могу доверить тебе сбор урожая. Собери с полей  десяток мутофруктов, а я заплачу тебе 60 $ и угощу тебя кое-чем вкусненьким. Договорились?}
+{Speech 12 Answer Exit}{}{По рукам! Можешь уже доставать свой сладкий рулет! [Берете нож и отваливаете]}
+{Speech 12 Answer Exit*}{}{Мне это не интересно. Сама копайся в огороде.}
+{Speech 13}{}{О, снова ты. Хочешь искупить свою вину? Собери с полей  десяток мутофруктов, а я угощу тебя кое-чем вкусненьким и забуду про инцидент с ножом. Договорились?}
+{Speech 13 Answer Exit}{}{По рукам! Можешь уже доставать свой сладкий рулет! [Берете нож и отваливаете]}
+{Speech 13 Answer Exit*}{}{Мне это не интересно. Сама копайся в огороде.}
+{Speech 14}{}{Возвращайся, когда соберешь десяток фруктов.}
+{Speech 15}{}{Собрал? Молодец. Сложи их в корзину.}
+{Speech 15 Answer 16}{}{[Складываете фрукты в корзину]}
+{Speech 15 Answer 17}{}{[Складываете фрукты в корзину]}
+{Speech 16}{}{Вот твоя награда. И отведай моего яблочного пирога, он прибавит тебе сил.}
+{Speech 17}{}{Вот твоя награда. И отведай моего яблочного пирога, он прибавит тебе сил.}
+{Speech 17 Answer 18}{}{Посмотри, мне я обнаружил очень необычный фрукт!}
+{Speech 18}{}{Ого, тебе необычайно повезло. Такие экземпляры попадаются крайне редко и обладают весьма сильными свойствами. Я бы купила у тебя его за... 350 $, идет?}
+{Speech 18 Answer 19}{}{У-у, такую нямку никому не отдам! Сам сожру!}
+{Speech 18 Answer Exit}{}{По рукам!}
+{Speech 18 Answer 20}{}{Уверен, такая редкость стоит куда больше! Отдам за 500 $.}
+{Speech 19}{}{Тупое обжорище, ты даже не представляешь, какую пользу из него можно извлечь.}
+{Speech 20}{}{Хорошо, уговорил.}
+{Speech 21}{}{Привет, @pname@!@@Тебе понравился мой сладкий рулет?@@Спасибо за помощь, @pname@!@@Я слышала, что Том знаком с устройством этих ошейников. Найди его в пещере.@@Как дела, @pname@?@@Извини, больше я не могу угостить тебя сладким рулетом. Приходи в следующем году.@@Дай угадаю, кто-то украл твой сладкий рулет?}

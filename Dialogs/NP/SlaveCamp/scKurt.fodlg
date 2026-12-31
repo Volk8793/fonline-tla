@@ -1,0 +1,1032 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Преддиалоговые установки
+  Answer 3 # Квест на выполнение трудовой нормы не взят, игр...
+    Demand Property Player Intellect > 3
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieCollar == 0
+    Demand Property Player QuestNewbieGatherTrash == 0
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Property Player QuestNewbieTrashFinish == 0
+    Demand Or
+    Demand Property Player Intellect > 3
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieCollar == 0
+    Demand Property Player QuestNewbieGatherTrash == 0
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Property Player QuestNewbieAmmoFinish == 0
+    Demand Or
+    Demand Property Player Intellect > 3
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieCollar == 0
+    Demand Property Player QuestNewbieGatherTrash == 0
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Property Player QuestNewbieCollarFinish == 0
+  Answer 20 # Один из квестов на выполнение трудовой нормы вз...
+    Demand Property Player Intellect > 3
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieCollar != 2
+    Demand Item Player multi_tool > 0
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieCollar > 0
+    Demand Or
+    Demand Property Player QuestNewbieAmmo > 0
+    Demand Or
+    Demand Property Player QuestNewbieGatherTrash > 0
+  Answer 10 # Игрок тупой, квест не взят
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieGatherTrash == 0
+  Answer 2 # Не знаком
+    Demand Script Dialog::IsNotNameMemNpcPlayer
+    Result Script Dialog::SetNameMemNpcPlayer 1
+  Answer 6 # Игрок проебал инструменты
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player multi_tool < 1
+    Result Item Player exp_collar_craft -= 5
+    Result Item Player pump_parts -= 3
+    Result Item Player metal_trash -= 3
+    Result Item Player plastic_explosives_dull -= 5
+    Result Property Player QuestNewbieAmmoFinish = 1
+    Result Property Player QuestNewbieCollarFinish = 1
+  Answer 25 # Игрок нашел ресурсы для крафта последних двух о...
+    Demand Property Player QuestNewbieCollar == 2
+    Demand Property Player QuestNewbieGatherTrash == 0
+    Demand Property Player QuestNewbieAmmo == 0
+  Answer 6* # Квест на выполнение трудовой нормы взят, инстру...
+    Demand Property Player Intellect > 3
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieCollar != 2
+    Demand Item Player multi_tool < 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieCollar > 0
+    Demand Or
+    Demand Property Player Intellect > 3
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieCollar != 2
+    Demand Item Player multi_tool < 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieGatherTrash > 0
+    Demand Or
+    Demand Property Player QuestNewbieAmmo > 0
+    Result Item Player exp_collar_craft -= 5
+    Result Item Player metal_trash -= 3
+    Result Item Player pump_parts -= 3
+    Result Item Player plastic_explosives_dull -= 3
+    Result Property Player QuestNewbieCollarFinish = 1
+    Result Property Player QuestNewbieAmmoFinish = 1
+  Answer 20* # Квест на выполнение трудовой нормы взят, инстру...
+    Demand Property Player QuestNewbieCollar != 2
+    Demand Property Player Intellect > 3
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieCollar > 0
+    Demand Or
+    Demand Property Player QuestNewbieCollar != 2
+    Demand Property Player Intellect > 3
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieGatherTrash > 0
+    Demand Or
+    Demand Property Player QuestNewbieAmmo > 0
+  Answer 3* # Квест на выполнение трудовой нормы не взят, игр...
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Item Player multi_tool > 0
+    Demand Property Player QuestNewbieCollar == 0
+    Demand Property Player QuestNewbieGatherTrash == 0
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Property Player QuestNewbieTrashFinish == 0
+    Demand Or
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Item Player multi_tool > 0
+    Demand Property Player QuestNewbieCollar == 0
+    Demand Property Player QuestNewbieGatherTrash == 0
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Property Player QuestNewbieAmmoFinish == 0
+    Demand Or
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Script Dialog::IsNameMemNpcPlayer
+    Demand Item Player multi_tool > 0
+    Demand Property Player QuestNewbieCollar == 0
+    Demand Property Player QuestNewbieGatherTrash == 0
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Property Player QuestNewbieCollarFinish == 0
+  Answer 34 # Отработал все квесты
+    Demand Property Player QuestNewbieCollarFinish == 1
+    Demand Property Player QuestNewbieAmmoFinish == 1
+    Demand Property Player QuestNewbieTrashFinish == 1
+
+Speech 2 # Ха, еще @sex@|один ботаник|одна криворукая| пож...
+  Answer 3 # Так точно, @sex@|ботаник|криворукая| @pname@ пр...
+  Answer Exit # [Видите раба с оторванной станком кистью руки] ...
+
+Speech 10 # И кто пустил сюда твою кретинскую рожу?! Вали о...
+  Answer Exit # @pname@ любить брамина в зад, @pname@ думать хо...
+  Answer 11 # Му-у-у! @pname@ как брамин! Работу давай!
+    Result Script Dialog::SetUniqTo 60
+
+Speech 11 # Ну хорошо, дебил @sex@||ка|. Для производства м...
+  Answer Exit # @pname@ не хочет темечко тесать! [Убегаете]
+  Answer Exit* # @pname@ искать, найти и принести! [Берете инстр...
+    Demand Property Player QuestNewbieMultiTool == 0
+    Result Item Player multi_tool += 1
+    Result Property Player QuestNewbieMultiTool = 1
+    Result Property Player QuestNewbieGatherTrash = 1
+  Answer Exit** # @pname@ искать, найти и принести!
+    Demand Item Player multi_tool > 0
+    Result Property Player QuestNewbieGatherTrash = 1
+
+Speech 3 # Сегодня у нас есть направления на сборку ошейни...
+  Answer 4 # Я бы попробовал@sex@||а| себя в сборке ошейников.
+    Demand Property Player Intellect > 8
+    Demand Property Player QuestNewbieCollarFinish == 0
+    Demand Or
+    Demand Property Player QuestNewbieCollarFinish == 0
+    Demand Property Player SkillRepair > 59
+    Demand Or
+    Demand Property Player SkillScience > 59
+    Demand Property Player QuestNewbieCollarFinish == 0
+  Answer 5 # Я бы попробовал@sex@||а| себя в сборке ошейников.
+    Demand Property Player SkillScience < 60
+    Demand Property Player SkillRepair < 60
+    Demand Property Player Intellect < 9
+    Demand Property Player QuestNewbieCollarFinish == 0
+  Answer Exit # Сегодня такая чудесная погода, я лучше на улице...
+  Answer 7 # Записываюсь на сборку патронов.
+    Demand Property Player SkillRepair > 49
+    Demand Property Player QuestNewbieAmmoFinish == 0
+  Answer 9 # Записываюсь на сборку патронов.
+    Demand Property Player SkillRepair < 50
+    Demand Property Player QuestNewbieAmmoFinish == 0
+  Answer 30 # Я бы по округе пошарился, мусор пособирал. Любл...
+    Demand Property Player QuestNewbieTrashFinish == 0
+  Answer Exit* # Пожалуй, я уже достаточно поработал@sex@||а|. П...
+    Demand Property Player QuestNewbieTrashFinish == 1
+    Demand Property Player QuestNewbieAmmoFinish == 1
+    Demand Property Player QuestNewbieCollarFinish == 1
+    Demand Property Player Gender == 1
+
+Speech 4 # Хорошо, вроде ты смышлен@sex@|ый|ая| @sex@|малы...
+  Answer 3 # Взрывчатое вещество, говорите... Я, пожалуй, вы...
+  Answer Exit # Слушаюсь, начальник! Исполню в лучшем виде! [Бе...
+    Demand Property Player QuestNewbieCollar == 0
+    Demand Item Player multi_tool < 1
+    Demand Property Player QuestNewbieMultiTool == 0
+    Result Item Player multi_tool += 1
+    Result Item Player plastic_explosives_dull += 5
+    Result Item Player metal_trash += 3
+    Result Item Player pump_parts += 3
+    Result Property Player QuestNewbieCollar = 1
+    Result Property Player QuestNewbieMultiTool = 1
+  Answer Exit* # Слушаюсь, начальник! Исполню в лучшем виде! [Бе...
+    Demand Item Player multi_tool > 0
+    Demand Property Player QuestNewbieCollar == 0
+    Result Item Player plastic_explosives_dull += 5
+    Result Item Player metal_trash += 3
+    Result Item Player pump_parts += 3
+    Result Property Player QuestNewbieCollar = 1
+
+Speech 5 # Боюсь, что кривизна твоих рук приведет нас всех...
+  Answer 3 # Выберу тогда что-то более подходящее для себя. ...
+  Answer Attack # На свои лапы посмотри, козел!
+
+Speech 6 # Эй, а где твои инструменты? Ты что, думаешь, чт...  
+  Answer Exit # Нет, нет, пощадите!
+    Result Script Dialog::AttackPlayer
+
+Speech 7 # Смотри мне в глаза, тупица, и слушай внимательн...
+  Answer Exit # У матросов нет вопросов! [Берете инструменты и ...
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Item Player multi_tool < 1
+    Demand Property Player QuestNewbieMultiTool == 0
+    Result Item Player multi_tool += 1
+    Result Property Player QuestNewbieAmmo = 1
+    Result Property Player QuestNewbieMultiTool = 1
+    Result Item Player gunpowder += 4
+    Result Item Player metal_trash += 8
+  Answer 8 # А если станок заест?
+  Answer Exit* # Ух, лучше потороплюсь. [Берете железяки с порохом]
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Item Player multi_tool > 0
+    Result Property Player QuestNewbieAmmo = 1
+    Result Item Player gunpowder += 4
+    Result Item Player metal_trash += 8
+
+Speech 8 # Если заест - тебе лучше подорвать свою жопу и и...
+  Answer Exit # Ух, лучше потороплюсь. [Берете инструменты и же...
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Item Player multi_tool < 1
+    Demand Property Player QuestNewbieMultiTool == 0
+    Result Item Player multi_tool += 1
+    Result Property Player QuestNewbieAmmo = 1
+    Result Property Player QuestNewbieMultiTool = 1
+    Result Item Player gunpowder += 4
+    Result Item Player metal_trash += 8
+  Answer 3 # [Коситесь на раба, брыжжущего во все стороны кр...
+  Answer Exit* # Ух, лучше потороплюсь. [Берете железяки с порохом]
+    Demand Property Player QuestNewbieAmmo == 0
+    Demand Item Player multi_tool > 0
+    Result Property Player QuestNewbieAmmo = 1
+    Result Item Player gunpowder += 4
+    Result Item Player metal_trash += 8
+
+Speech 9 # Ты хоть когда нибудь держал@sex@||а| в руках ст...
+  Answer Exit # Когда нибудь я стану так@sex@|им|ой| же умн@sex...
+  Answer 3 # Выберу тогда что-то более подходящее для себя. ...
+  Answer Attack # А я думаю, у тебя член короткий!
+
+Speech 13 # [Тщательно пересчитывает патроны] Ха, все верно...
+  Answer Exit # Пойду лучше прогуляюсь.
+  Answer 3 # Конечно, чем еще можно заняться?
+
+Speech 14 # [Тщательно пересчитывает патроны. Хмурится] Эк@...
+  Answer Exit # Пойду лучше прогуляюсь.
+  Answer 3 # Конечно, чем еще можно заняться?
+
+Speech 15 # [Тщательно пересчитывает патроны. Хмурится и кр...
+  Answer Exit # Ух, займусь лучше уборкой навоза.
+  Answer 17 # Курт, расслабься, подумаешь перепутал немного, ...
+
+Speech 16 # [Глаза наливаются кровью, задыхается от злости]...
+  Answer Exit # Пойду лучше прогуляюсь.
+    Result Script Dialog::AttackPlayer
+
+Speech 17 # [Глаза наливаются кровью, начинает задыхаться о...
+  Answer Exit # Пойду лучше прогуляюсь.
+    Result Script Dialog::AttackPlayer
+
+Speech 18 # [В глазах появляется нездоровый блеск] Эти слов...
+  Answer Exit # Пойду лучше прогуляюсь.
+    Result Script Dialog::AttackPlayer
+
+Speech 20 # Справил@sex@|ся|ась| с работой?
+  Answer 21 # Начальник, мне удалось собрать только три ошейн...
+    Demand Property Player QuestNewbieCollar == 1
+    Demand Item Player exp_collar_craft > 2
+    Demand Item Player exp_collar_craft < 5
+    Result Property Player Experience += 200
+    Result Item Player bottle_caps += 100
+    Result Item Player exp_collar_craft -= 3
+    Result Property Player QuestNewbieCollar = 2
+    Result Item Player plastic_explosives_dull -= 2
+  Answer Exit # Нет еще, скоро закончу!
+  Answer Attack # Я передумал@sex@||а|, сам занимайся своей вшиво...
+    Demand Property Player QuestNewbieCollar == 1
+    Result Item Player pump_parts -= 3
+    Result Item Player metal_trash -= 3
+    Result Item Player plastic_explosives_dull -= 5
+    Result Item Player exp_collar_craft -= 5
+    Result Item Player multi_tool -= 1
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Property Player QuestNewbieCollar = 0
+  Answer 22 # Вот 5 ошейников.
+    Demand Item Player exp_collar_craft > 4
+    Demand Property Player QuestNewbieMultiTool == 0
+    Result Property Player Experience += 400
+    Result Item Player exp_collar_craft -= 5
+    Result Item Player bottle_caps += 250
+    Result Property Player QuestNewbieCollar = 0
+    Result Property Player QuestNewbieCollarFinish = 1
+  Answer 24 # Я собрал@sex@||а| последние 2 ошейника.
+    Demand Item Player exp_collar_craft > 1
+    Demand Property Player QuestNewbieCollar == 3
+    Demand Property Player QuestNewbieMultiTool == 0
+    Result Item Player exp_collar_craft -= 2
+    Result Item Player bottle_caps += 150
+    Result Property Player Experience += 200
+    Result Property Player QuestNewbieCollar = 0
+    Result Property Player QuestNewbieCollarFinish = 1
+  Answer 22* # Вот 5 ошейников.
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player exp_collar_craft > 4
+    Result Property Player Experience += 400
+    Result Item Player multi_tool -= 1
+    Result Item Player bottle_caps += 250
+    Result Item Player exp_collar_craft -= 5
+    Result Property Player QuestNewbieCollar = 0
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Property Player QuestNewbieCollarFinish = 1
+  Answer 24* # Я собрал@sex@||а| последние 2 ошейника.
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player exp_collar_craft > 1
+    Demand Property Player QuestNewbieCollar == 3
+    Result Item Player exp_collar_craft -= 2
+    Result Item Player bottle_caps += 150
+    Result Property Player Experience += 200
+    Result Property Player QuestNewbieCollar = 0
+    Result Item Player multi_tool -= 1
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Property Player QuestNewbieCollarFinish = 1
+  Answer 13 # Вот патроны. [Выкладываете патроны на стол]
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp > 39
+    Demand Item Player 9mm_ammo > 39
+    Result Item Player bottle_caps += 120
+    Result Item Player 10mm_jhp -= 40
+    Result Item Player 9mm_ammo -= 40
+    Result Property Player QuestNewbieAmmo = 0
+    Result Property Player Experience += 300
+    Result Property Player QuestNewbieAmmoFinish = 1
+  Answer 13* # Вот патроны. [Выкладываете патроны на стол]
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp > 39
+    Demand Item Player 9mm_ammo > 39
+    Result Property Player QuestNewbieAmmo = 0
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Item Player 10mm_jhp -= 40
+    Result Item Player 9mm_ammo -= 40
+    Result Item Player multi_tool -= 1
+    Result Item Player bottle_caps += 120
+    Result Property Player Experience += 300
+    Result Property Player QuestNewbieAmmoFinish = 1
+  Answer 14 # Начальник, не помню уже сколько патронов вам бы...
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 9mm_ammo < 20
+    Demand Item Player 10mm_jhp > 79
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp > 59
+    Demand Item Player 9mm_ammo > 19
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp > 19
+    Demand Item Player 9mm_ammo > 59
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 9mm_ammo > 79
+    Demand Item Player 10mm_jhp < 20
+    Result Property Player Experience += 150
+    Result Item Player 10mm_jhp -= 80
+    Result Item Player 9mm_ammo -= 80
+    Result Item Player bottle_caps += 25
+    Result Property Player QuestNewbieAmmo = 0
+    Result Property Player QuestNewbieAmmoFinish = 1
+  Answer 14* # Начальник, не помню уже сколько патронов вам бы...
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player 10mm_jhp > 79
+    Demand Item Player 9mm_ammo < 20
+    Demand Or
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player 9mm_ammo > 19
+    Demand Item Player 10mm_jhp > 59
+    Demand Or
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player 10mm_jhp > 19
+    Demand Item Player 9mm_ammo > 59
+    Demand Or
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player 9mm_ammo > 79
+    Demand Item Player 10mm_jhp < 20
+    Result Property Player Experience += 150
+    Result Item Player 10mm_jhp -= 80
+    Result Item Player 9mm_ammo -= 80
+    Result Item Player multi_tool -= 1
+    Result Item Player bottle_caps += 25
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Property Player QuestNewbieAmmo = 0
+    Result Property Player QuestNewbieAmmoFinish = 1
+  Answer 15 # Начальник, не помню уже сколько патронов вам бы...
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp > 19
+    Demand Item Player 10mm_jhp < 40
+    Demand Item Player 9mm_ammo > 39
+    Demand Item Player 9mm_ammo < 60
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp > 39
+    Demand Item Player 10mm_jhp < 60
+    Demand Item Player 9mm_ammo > 19
+    Demand Item Player 9mm_ammo < 40
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 9mm_ammo < 20
+    Demand Item Player 10mm_jhp < 80
+    Demand Item Player 10mm_jhp > 59
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp < 20
+    Demand Item Player 9mm_ammo < 80
+    Demand Item Player 9mm_ammo > 59
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 9mm_ammo > 29
+    Demand Item Player 9mm_ammo < 40
+    Demand Item Player 10mm_jhp > 29
+    Demand Item Player 10mm_jhp < 40
+    Result Property Player QuestNewbieAmmo = 0
+    Result Item Player 10mm_jhp -= 80
+    Result Item Player 9mm_ammo -= 80
+    Result Item Player gunpowder -= 1
+    Result Property Player QuestNewbieAmmoFinish = 1
+  Answer 15* # Начальник, не помню уже сколько патронов вам бы...
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp > 19
+    Demand Item Player 10mm_jhp < 40
+    Demand Item Player 9mm_ammo > 39
+    Demand Item Player 9mm_ammo < 60
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp > 39
+    Demand Item Player 10mm_jhp < 60
+    Demand Item Player 9mm_ammo > 19
+    Demand Item Player 9mm_ammo < 40
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 9mm_ammo < 20
+    Demand Item Player 10mm_jhp < 80
+    Demand Item Player 10mm_jhp > 59
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp < 20
+    Demand Item Player 9mm_ammo < 80
+    Demand Item Player 9mm_ammo > 59
+    Demand Or
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 9mm_ammo < 40
+    Demand Item Player 9mm_ammo > 29
+    Demand Item Player 10mm_jhp > 29
+    Demand Item Player 10mm_jhp < 40
+    Result Property Player QuestNewbieAmmo = 0
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Item Player multi_tool -= 1
+    Result Item Player 10mm_jhp -= 80
+    Result Item Player 9mm_ammo -= 80
+    Result Item Player gunpowder -= 1
+    Result Property Player QuestNewbieAmmoFinish = 1
+  Answer 16 # Начальник, не помню уже сколько патронов вам бы...
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Item Player 10mm_jhp < 20
+    Demand Item Player 9mm_ammo < 40
+    Demand Item Player 9mm_ammo > 19
+    Demand Or
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Item Player 9mm_ammo < 20
+    Demand Item Player 10mm_jhp < 40
+    Demand Item Player 10mm_jhp > 19
+    Demand Or
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Item Player 10mm_jhp < 30
+    Demand Item Player 9mm_ammo < 30
+    Demand Item Player 10mm_jhp > 19
+    Demand Item Player 9mm_ammo > 19
+    Result Item Player 9mm_ammo -= 80
+    Result Item Player 10mm_jhp -= 80
+    Result Property Player QuestNewbieAmmo = 0
+    Result Item Player metal_trash -= 4
+    Result Item Player gunpowder -= 2
+    Result Property Player QuestNewbieAmmoFinish = 1
+  Answer 16* # Начальник, не помню уже сколько патронов вам бы...
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player 10mm_jhp < 20
+    Demand Item Player 9mm_ammo < 40
+    Demand Item Player 9mm_ammo > 19
+    Demand Or
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player 9mm_ammo < 20
+    Demand Item Player 10mm_jhp < 40
+    Demand Item Player 10mm_jhp > 19
+    Demand Or
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player 10mm_jhp < 30
+    Demand Item Player 9mm_ammo < 30
+    Demand Item Player 10mm_jhp > 19
+    Demand Item Player 9mm_ammo > 19
+    Result Item Player 9mm_ammo -= 80
+    Result Item Player 10mm_jhp -= 80
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Property Player QuestNewbieAmmo = 0
+    Result Item Player multi_tool -= 1
+    Result Item Player metal_trash -= 4
+    Result Item Player gunpowder -= 2
+  Answer 18 # Начальник, ничего не получается! Крокодил не ло...
+    Demand Property Player QuestNewbieAmmo == 1
+    Demand Item Player 10mm_jhp < 20
+    Demand Item Player 9mm_ammo < 20
+    Result Item Player gunpowder -= 4
+    Result Item Player multi_tool -= 1
+    Result Item Player 10mm_jhp -= 80
+    Result Item Player 9mm_ammo -= 80
+    Result Property Player QuestNewbieAmmo = 0
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Item Player metal_trash -= 8
+  Answer 32 # Начальник, я наковырял вам отборного мусора!
+    Demand Property Player QuestNewbieGatherTrash == 1
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Item Player metal_trash > 1
+    Demand Item Player pump_parts > 1
+    Result Property Player QuestNewbieGatherTrash = 0
+    Result Item Player metal_trash -= 2
+    Result Item Player pump_parts -= 2
+    Result Property Player Experience += 225
+    Result Item Player bottle_caps += 50
+    Result Property Player QuestNewbieTrashFinish = 1
+  Answer 32* # Начальник, я наковырял вам отборного мусора!
+    Demand Property Player QuestNewbieGatherTrash == 1
+    Demand Property Player Intellect > 3
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Item Player metal_trash > 1
+    Demand Item Player pump_parts > 1
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Property Player QuestNewbieGatherTrash = 0
+    Result Item Player multi_tool -= 1
+    Result Item Player metal_trash -= 2
+    Result Item Player pump_parts -= 2
+    Result Property Player Experience += 225
+    Result Item Player bottle_caps += 50
+    Result Property Player QuestNewbieTrashFinish = 1
+  Answer 33 # [Радостно подпрыгиваете и вываливаете собранный...
+    Demand Property Player QuestNewbieGatherTrash == 1
+    Demand Property Player Intellect < 4
+    Demand Property Player QuestNewbieMultiTool == 0
+    Demand Item Player metal_trash > 1
+    Demand Item Player pump_parts > 1
+    Result Property Player QuestNewbieGatherTrash = 0
+    Result Item Player metal_trash -= 2
+    Result Item Player pump_parts -= 2
+    Result Property Player Experience += 225
+    Result Item Player bottle_caps += 50
+    Result Property Player QuestNewbieTrashFinish = 1
+  Answer 33* # [Радостно подпрыгиваете и вываливаете собранный...
+    Demand Property Player QuestNewbieMultiTool == 1
+    Demand Property Player QuestNewbieGatherTrash == 1
+    Demand Property Player Intellect < 4
+    Demand Item Player metal_trash > 1
+    Demand Item Player pump_parts > 1
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Property Player QuestNewbieGatherTrash = 0
+    Result Item Player multi_tool -= 1
+    Result Item Player metal_trash -= 2
+    Result Item Player pump_parts -= 2
+    Result Property Player Experience += 225
+    Result Item Player bottle_caps += 50
+    Result Property Player QuestNewbieTrashFinish = 1
+
+Speech 21 # Чертовы тупицы, совершенно не можете экономно р...
+  Answer Exit # Хорошо, я поищу еще запчастей.
+  Answer 26 # Где и как мне их искать?
+
+Speech 22 # Ха! Не каждому удается так хорошо справиться, в...
+  Answer Exit # Пойду лучше прогуляюсь.
+  Answer 3 # Конечно, чем еще можно заняться?
+
+Speech 23 # Хорошо, вот оставшиеся 2 куска взрывчатки.
+  Answer Exit # [Бережно берете куски пластида и уходите]
+
+Speech 24 # Молодец, вот остаток твоего жалованья. [Отдает ...
+  Answer Exit # Пойду лучше прогуляюсь.
+  Answer 3 # Конечно, чем еще можно заняться?
+
+Speech 25 # Ну что, нашел@sex@||а| запчасти?
+  Answer Exit # Еще нет.
+  Answer Exit* # Да, сэр, я готов@sex@||а| закончить начатое.
+    Demand Item Player pump_parts > 1
+    Demand Item Player metal_trash > 1
+    Result Item Player plastic_explosives_dull += 2
+    Result Property Player QuestNewbieCollar = 3
+
+Speech 26 # Чёрт побери! Вечно вам, @sex@|баранам|курицам|,...
+  Answer Exit # Д-да, мне все ясно. [Незаметно вытираете капли ...
+  Answer 27 # Повторите еще раз, до меня не дошло.
+    Result Property Player QuestNewbieCollar = 0
+    Result Property Player QuestNewbieMultiTool = 0
+    Result Item Player multi_tool -= 1
+
+Speech 27 # Ну всё, тупоголов@sex@|ый|ая|, ты меня достал@s...  
+  Answer Exit # Ох, я просто пошутил... Пошутил!
+    Result Script Dialog::AttackPlayer
+
+Speech 30 # Скорее, ты слишком туп, чтобы заниматься более ...
+  Answer 31 # Думаю, разъяснения не помешают.
+  Answer Exit # Не думаю, что возникнут трудности. [Берете инст...
+    Demand Item Player multi_tool == 0
+    Result Item Player multi_tool += 1
+    Result Property Player QuestNewbieMultiTool = 1
+    Result Property Player QuestNewbieGatherTrash = 1
+  Answer Exit* # Не думаю, что возникнут трудности.
+    Demand Item Player multi_tool > 0
+    Result Property Player QuestNewbieGatherTrash = 1
+
+Speech 31 # Ну хорошо, дебил @sex@||ка|. Для производства м...
+  Answer Exit # О-о-о, мое темечко не готово к встрече с токарн...
+  Answer Exit* # Окей, все понял! [Берете инструменты и уходите]
+    Demand Item Player multi_tool == 0
+    Result Property Player QuestNewbieGatherTrash = 1
+    Result Property Player QuestNewbieMultiTool = 1
+    Result Item Player multi_tool += 1
+  Answer Exit** # Окей, все понял!
+    Demand Item Player multi_tool > 0
+    Result Property Player QuestNewbieGatherTrash = 1
+
+Speech 32 # Хорошо, только держись подальше. Воняешь хуже п...
+  Answer 3 # Можно еще чем нибудь заняться?
+  Answer Exit # [Уходите]
+
+Speech 33 # Хы, дебил@sex@||ка|, тебе удалось это сделать. ...
+  Answer Exit # Угуук!
+
+Speech 34 # Ты уже отработал@sex@||а| своё, можешь пойти се...
+
+[Text russ]
+{Name}{}{Курт}
+{DescAliveShort}{}{Человек в спецовке.}
+{DescAliveFull}{}{Курт, начальник производственного цеха.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 3}{}{Квест на выполнение трудовой нормы не взят, игрок не брал инструменты}
+{Speech 1 Answer 20}{}{Один из квестов на выполнение трудовой нормы взят, инструменты получены и есть у игрока}
+{Speech 1 Answer 10}{}{Игрок тупой, квест не взят}
+{Speech 1 Answer 2}{}{Не знаком}
+{Speech 1 Answer 6}{}{Игрок проебал инструменты}
+{Speech 1 Answer 25}{}{Игрок нашел ресурсы для крафта последних двух ошейников}
+{Speech 1 Answer 6*}{}{Квест на выполнение трудовой нормы взят, инструменты получены и отсутствуют у игрока}
+{Speech 1 Answer 20*}{}{Квест на выполнение трудовой нормы взят, инструменты не брал}
+{Speech 1 Answer 3*}{}{Квест на выполнение трудовой нормы не взят, игрок брал инструменты, терял и умирал, но снова нашел}
+{Speech 1 Answer 34}{}{Отработал все квесты}
+{Speech 2}{}{Ха, еще @sex@|один ботаник|одна криворукая| пожаловал@sex@||а|. Хе-хе! Меня зовут Курт и я раздаю трудовые нормы.}
+{Speech 2 Answer 3}{}{Так точно, @sex@|ботаник|криворукая| @pname@ прибыл@sex@||а| для выполнения трудовой нормы!}
+{Speech 2 Answer Exit}{}{[Видите раба с оторванной станком кистью руки] Ой, кажется я ошиб@sex@|ся|лась| дверью!}
+{Speech 10}{}{И кто пустил сюда твою кретинскую рожу?! Вали отсюда, @sex@|идиот|идиотка|, пока не сломал@sex@||а| ничего. Ей богу, у брамина в глазах и то, интеллекта больше видно.}
+{Speech 10 Answer Exit}{}{@pname@ любить брамина в зад, @pname@ думать хорошо!}
+{Speech 10 Answer 11}{}{Му-у-у! @pname@ как брамин! Работу давай!}
+{Speech 11}{}{Ну хорошо, дебил @sex@||ка|. Для производства мне нужно как больше различного мусора и железяк. Возьми инструменты и поищи на улице места, где можно отковырять что-то полезное. Понимаешь, тупорог@sex@|ий|ая|?Просто ТЫКАЙ инструментами в кучи хлама! Принеси по 2 кучки мусора и железяк. Потеряешь инструменты - обточу тебе темечко на токарном станке!}
+{Speech 11 Answer Exit}{}{@pname@ не хочет темечко тесать! [Убегаете]}
+{Speech 11 Answer Exit*}{}{@pname@ искать, найти и принести! [Берете инструменты]}
+{Speech 11 Answer Exit**}{}{@pname@ искать, найти и принести!}
+{Speech 3}{}{Сегодня у нас есть направления на сборку ошейников, патронов и сбор хлама, из которого это все конструируется. Что тебе по душе?}
+{Speech 3 Answer 4}{}{Я бы попробовал@sex@||а| себя в сборке ошейников.}
+{Speech 3 Answer 5}{}{Я бы попробовал@sex@||а| себя в сборке ошейников.}
+{Speech 3 Answer Exit}{}{Сегодня такая чудесная погода, я лучше на улице поработаю.}
+{Speech 3 Answer 7}{}{Записываюсь на сборку патронов.}
+{Speech 3 Answer 9}{}{Записываюсь на сборку патронов.}
+{Speech 3 Answer 30}{}{Я бы по округе пошарился, мусор пособирал. Люблю свежий воздух!}
+{Speech 3 Answer Exit*}{}{Пожалуй, я уже достаточно поработал@sex@||а|. Пойду @sex@|самочку|самца| поищу.}
+{Speech 4}{}{Хорошо, вроде ты смышлен@sex@|ый|ая| @sex@|малый|цыпа|. Бери инструменты, необходимые запчасти и марш к верстаку. Схема сборки висим там же. С тебя требуется 5 ошейников для выполнения нормы. Как закончишь, сразу приноси. И аккуратнее с взрывчатым веществом!}
+{Speech 4 Answer 3}{}{Взрывчатое вещество, говорите... Я, пожалуй, выберу иное направление. Напомните, что там еще есть?}
+{Speech 4 Answer Exit}{}{Слушаюсь, начальник! Исполню в лучшем виде! [Берете инструменты и запчасти]}
+{Speech 4 Answer Exit*}{}{Слушаюсь, начальник! Исполню в лучшем виде! [Берете  запчасти]}
+{Speech 5}{}{Боюсь, что кривизна твоих рук приведет нас всех к большому бадабуму. Займись лучше чем нибудь еще.}
+{Speech 5 Answer 3}{}{Выберу тогда что-то более подходящее для себя. Напомните, какие еще есть направления?}
+{Speech 5 Answer Attack}{}{На свои лапы посмотри, козел!}
+{Speech 6}{}{Эй, а где твои инструменты? Ты что, думаешь, что можно безнаказанно разбрасываться казенным имуществом? Ну всё, сука, ты огребаешь!}
+{Speech 6 Answer Exit}{}{Нет, нет, пощадите!}
+{Speech 7}{}{Смотри мне в глаза, тупица, и слушай внимательно. Я дам тебе всё необходимое, тебе нужно только загружать эти детали в станок и следить, чтобы он не заедал. В трудовую норму входит сборка следующих патронов: 9 мм - 40 штук, 10 мм полуоболочечные - 40 штук. Вопросы есть?}
+{Speech 7 Answer Exit}{}{У матросов нет вопросов! [Берете инструменты и железяки с порохом]}
+{Speech 7 Answer 8}{}{А если станок заест?}
+{Speech 7 Answer Exit*}{}{Ух, лучше потороплюсь. [Берете железяки с порохом]}
+{Speech 8}{}{Если заест - тебе лучше подорвать свою жопу и извлечь инструментами заклинившую деталь как можно быстрее. Если станок повредится из-за твоей медлительности - засуну твою голову в него.}
+{Speech 8 Answer Exit}{}{Ух, лучше потороплюсь. [Берете инструменты и железяки с порохом]}
+{Speech 8 Answer 3}{}{[Коситесь на раба, брыжжущего во все стороны кровью из изуродованной культи] Пожалуй, я не готов@sex@||а| к такому. Напомните, чем еще можно заняться?}
+{Speech 8 Answer Exit*}{}{Ух, лучше потороплюсь. [Берете железяки с порохом]}
+{Speech 9}{}{Ты хоть когда нибудь держал@sex@||а| в руках ствол или инструменты? Думаю, тебе стоит сначала узнать, что вообще значат эти слова, ха-ха.}
+{Speech 9 Answer Exit}{}{Когда нибудь я стану так@sex@|им|ой| же умн@sex@|ым|ой|, как вы! А пока, пойду покопаюсь в браминьем дерьме...  }
+{Speech 9 Answer 3}{}{Выберу тогда что-то более подходящее для себя. Напомните, какие еще есть направления?}
+{Speech 9 Answer Attack}{}{А я думаю, у тебя член короткий!}
+{Speech 13}{}{[Тщательно пересчитывает патроны] Ха, все верно собрал@sex@||а|! Вот твое жалованье. [Отдает вам 120 монет] Еще будешь трудиться?}
+{Speech 13 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 13 Answer 3}{}{Конечно, чем еще можно заняться?}
+{Speech 14}{}{[Тщательно пересчитывает патроны. Хмурится] Эк@sex@|ий|ая| ты идиотина, с памятью плохо или считать не умеешь?! Ну, хотя бы общее количество верное. Вот тебе немного денег. [Отдает вам 25 монет] Еще будешь трудиться?}
+{Speech 14 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 14 Answer 3}{}{Конечно, чем еще можно заняться?}
+{Speech 15}{}{[Тщательно пересчитывает патроны. Хмурится и краснеет от гнева] Тупое ты животное, тут нихрена не верное количество патронов! Ты ничего не получишь, убирайся ОТСЮДА, пока я тебя не пристрелил! }
+{Speech 15 Answer Exit}{}{Ух, займусь лучше уборкой навоза.}
+{Speech 15 Answer 17}{}{Курт, расслабься, подумаешь перепутал немного, сегодня такой чудесный день, кажется, что воздух пронизан добротой и милосердием, а  в мире бывают проблемы и пострашнее. Вот как то раз, в волшебный солнечный день, я пас брамина...}
+{Speech 16}{}{[Глаза наливаются кровью, задыхается от злости] Тут. МАЛО. Патронов. Сейчас я помогу тебе найти потерявшиеся!}
+{Speech 16 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 17}{}{[Глаза наливаются кровью, начинает задыхаться от злости] НУ ВСЁ, СУКА, ТЫ ОГРЕБАЕШЬ!}
+{Speech 17 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 18}{}{[В глазах появляется нездоровый блеск] Эти слова будут написаны на твоей могиле.}
+{Speech 18 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 20}{}{Справил@sex@|ся|ась| с работой?}
+{Speech 20 Answer 21}{}{Начальник, мне удалось собрать только три ошейника и запчасти закончились.}
+{Speech 20 Answer Exit}{}{Нет еще, скоро закончу!}
+{Speech 20 Answer Attack}{}{Я передумал@sex@||а|, сам занимайся своей вшивой работенкой!}
+{Speech 20 Answer 22}{}{Вот 5 ошейников.}
+{Speech 20 Answer 24}{}{Я собрал@sex@||а| последние 2 ошейника.}
+{Speech 20 Answer 22*}{}{Вот 5 ошейников.}
+{Speech 20 Answer 24*}{}{Я собрал@sex@||а| последние 2 ошейника.}
+{Speech 20 Answer 13}{}{Вот патроны. [Выкладываете патроны на стол]}
+{Speech 20 Answer 13*}{}{Вот патроны. [Выкладываете патроны на стол]}
+{Speech 20 Answer 14}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете патроны на стол]}
+{Speech 20 Answer 14*}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете патроны на стол]}
+{Speech 20 Answer 15}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете патроны на стол]}
+{Speech 20 Answer 15*}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете патроны на стол]}
+{Speech 20 Answer 16}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете явно недостаточное количество патронов на стол]}
+{Speech 20 Answer 16*}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете явно недостаточное количество патронов на стол]}
+{Speech 20 Answer 18}{}{Начальник, ничего не получается! Крокодил не ловится, не растет кокос!}
+{Speech 20 Answer 32}{}{Начальник, я наковырял вам отборного мусора!}
+{Speech 20 Answer 32*}{}{Начальник, я наковырял вам отборного мусора!}
+{Speech 20 Answer 33}{}{[Радостно подпрыгиваете и вываливаете собранный мусор]}
+{Speech 20 Answer 33*}{}{[Радостно подпрыгиваете и вываливаете собранный мусор]}
+{Speech 21}{}{Чертовы тупицы, совершенно не можете экономно распоряжаться имуществом. Давай то, что сделал@sex@||а|, я дам тебе только часть жалованья. Меня не волнует, где ты добудешь еще запчастей, но полного жалованья не получишь, пока не сдашь еще два ошейника. [Отдает вам 100 монет] Попробуй наковырять инструментами на улице подходящего мусора. Отдавай оставшуюся взрывчатку и проваливай!}
+{Speech 21 Answer Exit}{}{Хорошо, я поищу еще запчастей.}
+{Speech 21 Answer 26}{}{Где и как мне их искать?}
+{Speech 22}{}{Ха! Не каждому удается так хорошо справиться, вот твое жалованье. [Отдает вам 250 монет] Еще будешь трудиться?}
+{Speech 22 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 22 Answer 3}{}{Конечно, чем еще можно заняться?}
+{Speech 23}{}{Хорошо, вот оставшиеся 2 куска взрывчатки.}
+{Speech 23 Answer Exit}{}{[Бережно берете куски пластида и уходите]}
+{Speech 24}{}{Молодец, вот остаток твоего жалованья. [Отдает вам 150 монет] Еще будешь трудиться?}
+{Speech 24 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 24 Answer 3}{}{Конечно, чем еще можно заняться?}
+{Speech 25}{}{Ну что, нашел@sex@||а| запчасти?}
+{Speech 25 Answer Exit}{}{Еще нет.}
+{Speech 25 Answer Exit*}{}{Да, сэр, я готов@sex@||а| закончить начатое.}
+{Speech 26}{}{Чёрт побери! Вечно вам, @sex@|баранам|курицам|, все нужно расжевывать! Просто возьми инструменты и ковыряй ими все кучи хлама, что встретишь. Наверняка, во многих можно найти полезные штуковины. Но если ты при этом где-то потеряешь выданные тебе инструменты, лучше тебе не показываться мне на глаза. Ты все понял@sex@||а|?! [Выпучив глаза, и покраснев, орет на вас]}
+{Speech 26 Answer Exit}{}{Д-да, мне все ясно. [Незаметно вытираете капли слюны Курта со лица]}
+{Speech 26 Answer 27}{}{Повторите еще раз, до меня не дошло.}
+{Speech 27}{}{Ну всё, тупоголов@sex@|ый|ая|, ты меня достал@sex@||а|! Жри говно!}
+{Speech 27 Answer Attack}{}{Ох, я просто пошутил... Пошутил!}
+{Speech 30}{}{Скорее, ты слишком туп, чтобы заниматься более продуктивной деятельностью. Тебе понадобятся инструменты, чтобы добыть что-то полезное из куч хлама. Потеряешь инструменты - сделаю из тебя отбивную. От тебя требуется найти пару кучек полезного мусора и пару кучек дельных железяк. Сам разберешься, что к чему, или тебе ОБЪЯСНИТЬ?}
+{Speech 30 Answer 31}{}{Думаю, разъяснения не помешают.}
+{Speech 30 Answer Exit}{}{Не думаю, что возникнут трудности. [Берете инструменты и уходите]}
+{Speech 30 Answer Exit*}{}{Не думаю, что возникнут трудности.}
+{Speech 31}{}{Ну хорошо, дебил @sex@||ка|. Для производства мне нужно как больше различного мусора и железяк. Возьми инструменты и поищи на улице места, где можно отковырять что-то полезное. Понимаешь, тупорог@sex@|ий|ая|?Просто ТЫКАЙ инструментами в кучи хлама! Принеси по 2 кучки мусора и железяк. Потеряешь инструменты - обточу тебе темечко на токарном станке!}
+{Speech 31 Answer Exit}{}{О-о-о, мое темечко не готово к встрече с токарным станком! Займусь я лучше чем нибудь более безопасным.}
+{Speech 31 Answer Exit*}{}{Окей, все понял! [Берете инструменты и уходите]}
+{Speech 31 Answer Exit**}{}{Окей, все понял!}
+{Speech 32}{}{Хорошо, только держись подальше. Воняешь хуже пса поганого. Держи свою мелочь. [Бросает вам под ноги горсть монет]}
+{Speech 32 Answer 3}{}{Можно еще чем нибудь заняться?}
+{Speech 32 Answer Exit}{}{[Уходите]}
+{Speech 33}{}{Хы, дебил@sex@||ка|, тебе удалось это сделать. Невероятно! Пойди теперь прочь отсюда, видеть твою рожу не могу больше. [Бросает вам в лицо горсть монет]}
+{Speech 33 Answer Exit}{}{Угуук!}
+{Speech 34}{}{Ты уже отработал@sex@||а| своё, можешь пойти себе @sex@|самочку|самца| поискать.}
+
+[Text engl]
+{Name}{}{Kurt}
+{DescAliveShort}{}{A man in boiler suit.}
+{DescAliveFull}{}{Kurt, head of the workshop.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 3}{}{Квест на выполнение трудовой нормы не взят, игрок не брал инструменты}
+{Speech 1 Answer 20}{}{Один из квестов на выполнение трудовой нормы взят, инструменты получены и есть у игрока}
+{Speech 1 Answer 10}{}{Игрок тупой, квест не взят}
+{Speech 1 Answer 2}{}{Не знаком}
+{Speech 1 Answer 6}{}{Игрок проебал инструменты}
+{Speech 1 Answer 25}{}{Игрок нашел ресурсы для крафта последних двух ошейников}
+{Speech 1 Answer 6*}{}{Квест на выполнение трудовой нормы взят, инструменты получены и отсутствуют у игрока}
+{Speech 1 Answer 20*}{}{Квест на выполнение трудовой нормы взят, инструменты не брал}
+{Speech 1 Answer 3*}{}{Квест на выполнение трудовой нормы не взят, игрок брал инструменты, терял и умирал, но снова нашел}
+{Speech 1 Answer 34}{}{Отработал все квесты}
+{Speech 2}{}{Heh, a wild good-for-nothing appears. He-he! My name's Kurt and I hand out the daily production norms.}
+{Speech 2 Answer 3}{}{Yes, sir! Good-for-nothing reporting for working duty, sir!}
+{Speech 2 Answer Exit}{}{[You notice a slave with a missing hand] I must have stepped into the wrong door!}
+{Speech 10}{}{Who let you in, you retard?! Get the fuck out, dumb fuck, before I break your limbs. Good God! Honestly, a brahmin has more intelligence in its eyes.}
+{Speech 10 Answer Exit}{}{@pname@ love brahmin in rear, @pname@ think well!}
+{Speech 10 Answer 11}{}{Mooo! @pname@ like brahmin! You give work!}
+{Speech 11}{}{All right, dimwit. I need a lot of scrap metal parts and junk for production. Take this tool and search for places outside where you cold scrape something useful. Get it, dummy? Just poke your instrument in piles of junk! Get me two junk pieces and metal parts. You lose the tool and I'll pull you through a turning machine.}
+{Speech 11 Answer Exit}{}{@pname@ no want think! [Run away]}
+{Speech 11 Answer Exit*}{}{@pname@ look, find and bring! [Take the tool]}
+{Speech 11 Answer Exit**}{}{@pname@ look, find and bring!}
+{Speech 3}{}{On today's roster we have assembling collars, making cartridges and junk gathering. Which one do you prefer?}
+{Speech 3 Answer 4}{}{I'd like to try assembling collars.}
+{Speech 3 Answer 5}{}{I'd like to try assembling collars.}
+{Speech 3 Answer Exit}{}{The weather's so nice today, I think I'd rather work outside.}
+{Speech 3 Answer 7}{}{I'm in for making cartridges.}
+{Speech 3 Answer 9}{}{I'm in for making cartridges.}
+{Speech 3 Answer 30}{}{I'd gather junk around, I love working outdoors!}
+{Speech 3 Answer Exit*}{}{I think I've done a good job, now it's time to look for a @sex@|female|male|.}
+{Speech 4}{}{Fine, you look like a capable @sex@|guy|chick|. Take the tools, materials and be off to the workbench. You'll find the blueprint there. The daily norm is 5 collars. Bring them here as soon as you finish. And be careful with explosives!}
+{Speech 4 Answer 3}{}{Explosives, you say, huh... I'd rather do something else. Remind me, what other options are there?}
+{Speech 4 Answer Exit}{}{Yes, master! Will do! [You take tools and materials]}
+{Speech 4 Answer Exit*}{}{Yes, master! Will do! [You take the materials]}
+{Speech 5}{}{I'm afraid of a big bada boom when you lay your shaking hands on that stuff. You'd better take up something else.}
+{Speech 5 Answer 3}{}{Well, I'll find fomething more suitable then. Remind me, what other options are there?}
+{Speech 5 Answer Attack}{}{Look at your own hands, jerk!}
+{Speech 6}{}{Hey, where's your tool? You think you can get away with wasting masers' property? It's time to teach you a lesson!}
+{Speech 6 Answer Exit}{}{No! Please, have mercy!}
+{Speech 7}{}{Listen and learn, blockhead. I give you all that's necessary, You only need to load these parts into the machine, and make sure it doesn't jam. The working norm is 40 9mm cartridges, 40 10mm JHP cartridges. Any questions?}
+{Speech 7 Answer Exit}{}{No questions, sir! [You take tools, metal parts and gunpowder]}
+{Speech 7 Answer 8}{}{What if the machine jams?}
+{Speech 7 Answer Exit*}{}{Yikes, I'd better hurry. [You take metal parts and gunpowder]}
+{Speech 8}{}{If it does - you lift your ass and get the jammed piece out with your tool. If the machine is damaged because of your sluggishness, I'll stuck your head into it and push the button.}
+{Speech 8 Answer Exit}{}{Yikes, I'd better hurry. [You take tools, metal parts and gunpowder]}
+{Speech 8 Answer 3}{}{[You gaze at a slave spurting blood all over from a severed limb] I'm not ready for that. Remind me, what are the other options?}
+{Speech 8 Answer Exit*}{}{Yikes, I'd better hurry. [You take metal parts and gunpowder]}
+{Speech 9}{}{Have you ever held a gun or a tool? I doubt you even know what these words mean, ha-ha.}
+{Speech 9 Answer Exit}{}{Some day I'll be as smart as you! And for now I'll go dig some brahmin shit...  }
+{Speech 9 Answer 3}{}{I'll do something more suitable. Remind me, what are the other options?}
+{Speech 9 Answer Attack}{}{And I think you got a tiny dick!}
+{Speech 13}{}{[Counts the cartridges carefully] Yeah, it's all correct! Here's your salary. [Gives you $120] Want to work some more?}
+{Speech 13 Answer Exit}{}{I'd rather have a walk.}
+{Speech 13 Answer 3}{}{Sure, what else can I do?}
+{Speech 14}{}{[Counts the cartridges carefully and frowns] You imbecile, you've got bad memory or what? Can you count?! Well, at least you didn't fuck them up. Here's a little something. [Gies you $25] Want to work some more?}
+{Speech 14 Answer Exit}{}{I'd rather have a walk.}
+{Speech 14 Answer 3}{}{Sure, what else can I do?}
+{Speech 15}{}{[Counts the cartridges carefully and his face grows red with anger] You retarded animal, this isn't even remotely close to the norm! You get nothing, get the fuck out before I shoot you!}
+{Speech 15 Answer Exit}{}{Yikes, I'd rather get down to cleaning brahmin shit.}
+{Speech 15 Answer 17}{}{Chill out, Kurt. All right, I fucked up. But it's such a lovely peaceful day. Honestly, there are worse troubles in the world. Once upon a time on a lovely day like this I was pasturing a brahmin...}
+{Speech 16}{}{[His eyes become bloodshot] There's. NOT. Enough. Cartridges. I'll help you find the lost ones down on the ground!}
+{Speech 16 Answer Exit}{}{I'd rather have a walk.}
+{Speech 17}{}{[His eyes become bloodshot, he gasps from anger] That's it! I'll kick your retarded ass!}
+{Speech 17 Answer Exit}{}{I'd rather have a walk.}
+{Speech 18}{}{[There's a mean twinkle in his eyes] These words will be written on your tombstone.}
+{Speech 18 Answer Exit}{}{I'd rather have a walk.}
+{Speech 20}{}{Did you cope with your work?}
+{Speech 20 Answer 21}{}{Master, I could only assemble three collars before I ran out of parts.}
+{Speech 20 Answer Exit}{}{Not yet, just finishing!}
+{Speech 20 Answer Attack}{}{I changed my mind, do your lousy work yourself!}
+{Speech 20 Answer 22}{}{Here are five collars.}
+{Speech 20 Answer 24}{}{I've assembled the last two collars.}
+{Speech 20 Answer 22*}{}{Here are five collars.}
+{Speech 20 Answer 24*}{}{I've assembled the last two collars.}
+{Speech 20 Answer 13}{}{Here are the cartridges. [Lay cartridges on the table]}
+{Speech 20 Answer 13*}{}{Here are the cartridges. [Lay cartridges on the table]}
+{Speech 20 Answer 14}{}{Master, I don't remember how many cartridges you said, but here's everything I could make! [Lay cartridges on the table]}
+{Speech 20 Answer 14*}{}{Master, I don't remember how many cartridges you said, but here's everything I could make! [Lay cartridges on the table]}
+{Speech 20 Answer 15}{}{Master, I don't remember how many cartridges you said, but here's everything I could make! [Lay cartridges on the table]}
+{Speech 20 Answer 15*}{}{Master, I don't remember how many cartridges you said, but here's everything I could make! [Lay cartridges on the table]}
+{Speech 20 Answer 16}{}{Master, I don't remember how many cartridges you said, but here's everything I could make! [Lay an obviously insufficient amount of cartridges on the table]}
+{Speech 20 Answer 16*}{}{Master, I don't remember how many cartridges you said, but here's everything I could make! [Lay an obviously insufficient amount of cartridges on the table]}
+{Speech 20 Answer 18}{}{Master, I can't do anything! It doesn't work!}
+{Speech 20 Answer 32}{}{Master, I've brought you a bunch of prime junk!}
+{Speech 20 Answer 32*}{}{Master, I've brought you a bunch of prime junk!}
+{Speech 20 Answer 33}{}{[You bounce joyfully and pile the gathered junk]}
+{Speech 20 Answer 33*}{}{[You bounce joyfully and pile the gathered junk]}
+{Speech 21}{}{Dang tribals, They can't do anything right. Give me what you've made and I'll give you a part of your salary. I don't care where you get more parts, but you won't get the rest until you assemble two more collars. [Gives you $100] Try to pluck some junk with your tool outside. Give me the remaining explosives and get out!}
+{Speech 21 Answer Exit}{}{All right, I'll look for more parts.}
+{Speech 21 Answer 26}{}{Where should I look for them?}
+{Speech 22}{}{Huh, not many of you savages manage that well. [Gives you $250] Want to work some more?}
+{Speech 22 Answer Exit}{}{I'd rather have a walk.}
+{Speech 22 Answer 3}{}{Sure, what else can I do?}
+{Speech 23}{}{All right, here are the remaining two pieces of explosives.}
+{Speech 23 Answer Exit}{}{[You take explosives carefully and leave]}
+{Speech 24}{}{Well done, here's the rest of your salary. [Gives you $150] Want to work some more?}
+{Speech 24 Answer Exit}{}{I'd rather have a walk.}
+{Speech 24 Answer 3}{}{Sure, what else can I do?}
+{Speech 25}{}{So have you found the materials?}
+{Speech 25 Answer Exit}{}{Not yet.}
+{Speech 25 Answer Exit*}{}{Yes sir, and I'm ready to finish the work.}
+{Speech 26}{}{Goddammit! Why do I always have to chew everything over! Just take your tool and poke any piles of junk you see with it. Most definitely you'll find something we could use. But if you happen to lose the instrument issued to you, you'd better not show up again. Is that clear?! [He screams at you bulging his eyes]}
+{Speech 26 Answer Exit}{}{Yes, yes, I get it. [You cautiously wipe Kurt's spit off your face]}
+{Speech 26 Answer 27}{}{I'm sorry, what? I wasn't listening.}
+{Speech 27}{}{That's it, shithead, now you've really reached the limit! Eat shit!}
+{Speech 27 Answer Attack}{}{Oh, I was just kidding... It was a joke!}
+{Speech 30}{}{It's more like you're too dumb for any productive activity. You'll need the tool to fish something useful out of a pile of garbage. You lose the tool - I cut your hands off and use them as buttscratchers. You need to find a couple of junk piles and a couple of metal parts. Will you figure out what to do or should I EXPLAIN it to you?}
+{Speech 30 Answer 31}{}{I guess some explanation won't hurt.}
+{Speech 30 Answer Exit}{}{I don't think there'll be any problems. [Take the tool and leave]}
+{Speech 30 Answer Exit*}{}{I don't think there'll be any problems.}
+{Speech 31}{}{All right, dimwit. I need a lot of scrap metal parts and junk for production. Take this tool and search for places outside where you cold scrape something useful. Get it, dummy? Just poke your instrument in piles of junk! Get me two junk pieces and metal parts. You lose the tool and I'll pull you through a turning machine!}
+{Speech 31 Answer Exit}{}{Ooh, I'm too young to meet the turning machine! I'd rather do something safer.}
+{Speech 31 Answer Exit*}{}{Okay, I get it! [Take the tool and leave]}
+{Speech 31 Answer Exit**}{}{Okay, I get it!}
+{Speech 32}{}{Fine, just keep away from me. You stink like an open sewer. Here are your coins. [Throws a handful of change at your feet]}
+{Speech 32 Answer 3}{}{Can I do something else?}
+{Speech 32 Answer Exit}{}{[Leave]}
+{Speech 33}{}{Heh, I can't believe it! You retard actually did it! Now get out of here, I'm sick of seeing your mug. [Throws a bunch of coins in your face]}
+{Speech 33 Answer Exit}{}{Uhuh!}
+{Speech 34}{}{You have done enough. Now go look for a @sex@|female|male| for ya.}
+
+[Text ukra]
+{Name}{}{Курт}
+{DescAliveShort}{}{Человек в спецовке.}
+{DescAliveFull}{}{Курт, начальник производственного цеха.}
+{Speech 1}{}{Преддиалоговые установки}
+{Speech 1 Answer 3}{}{Квест на выполнение трудовой нормы не взят, игрок не брал инструменты}
+{Speech 1 Answer 20}{}{Один из квестов на выполнение трудовой нормы взят, инструменты получены и есть у игрока}
+{Speech 1 Answer 10}{}{Игрок тупой, квест не взят}
+{Speech 1 Answer 2}{}{Не знаком}
+{Speech 1 Answer 6}{}{Игрок проебал инструменты}
+{Speech 1 Answer 25}{}{Игрок нашел ресурсы для крафта последних двух ошейников}
+{Speech 1 Answer 6*}{}{Квест на выполнение трудовой нормы взят, инструменты получены и отсутствуют у игрока}
+{Speech 1 Answer 20*}{}{Квест на выполнение трудовой нормы взят, инструменты не брал}
+{Speech 1 Answer 3*}{}{Квест на выполнение трудовой нормы не взят, игрок брал инструменты, терял и умирал, но снова нашел}
+{Speech 1 Answer 34}{}{Отработал все квесты}
+{Speech 2}{}{Ха, еще @sex@|один ботаник|одна криворукая| пожаловал@sex@||а|. Хе-хе! Меня зовут Курт и я раздаю трудовые нормы.}
+{Speech 2 Answer 3}{}{Так точно, @sex@|ботаник|криворукая| @pname@ прибыл@sex@||а| для выполнения трудовой нормы!}
+{Speech 2 Answer Exit}{}{[Видите раба с оторванной станком кистью руки] Ой, кажется я ошиб@sex@|ся|лась| дверью!}
+{Speech 10}{}{И кто пустил сюда твою кретинскую рожу?! Вали отсюда, @sex@|идиот|идиотка|, пока не сломал@sex@||а| ничего. Ей богу, у брамина в глазах и то, интеллекта больше видно.}
+{Speech 10 Answer Exit}{}{@pname@ любить брамина в зад, @pname@ думать хорошо!}
+{Speech 10 Answer 11}{}{Му-у-у! @pname@ как брамин! Работу давай!}
+{Speech 11}{}{Ну хорошо, дебил @sex@||ка|. Для производства мне нужно как больше различного мусора и железяк. Возьми инструменты и поищи на улице места, где можно отковырять что-то полезное. Понимаешь, тупорог@sex@|ий|ая|?Просто ТЫКАЙ инструментами в кучи хлама! Принеси по 2 кучки мусора и железяк. Потеряешь инструменты - обточу тебе темечко на токарном станке!}
+{Speech 11 Answer Exit}{}{@pname@ не хочет темечко тесать! [Убегаете]}
+{Speech 11 Answer Exit*}{}{@pname@ искать, найти и принести! [Берете инструменты]}
+{Speech 11 Answer Exit**}{}{@pname@ искать, найти и принести!}
+{Speech 3}{}{Сегодня у нас есть направления на сборку ошейников, патронов и сбор хлама, из которого это все конструируется. Что тебе по душе?}
+{Speech 3 Answer 4}{}{Я бы попробовал@sex@||а| себя в сборке ошейников.}
+{Speech 3 Answer 5}{}{Я бы попробовал@sex@||а| себя в сборке ошейников.}
+{Speech 3 Answer Exit}{}{Сегодня такая чудесная погода, я лучше на улице поработаю.}
+{Speech 3 Answer 7}{}{Записываюсь на сборку патронов.}
+{Speech 3 Answer 9}{}{Записываюсь на сборку патронов.}
+{Speech 3 Answer 30}{}{Я бы по округе пошарился, мусор пособирал. Люблю свежий воздух!}
+{Speech 3 Answer Exit*}{}{Пожалуй, я уже достаточно поработал@sex@||а|. Пойду @sex@|самочку|самца| поищу.}
+{Speech 4}{}{Хорошо, вроде ты смышлен@sex@|ый|ая| @sex@|малый|цыпа|. Бери инструменты, необходимые запчасти и марш к верстаку. Схема сборки висим там же. С тебя требуется 5 ошейников для выполнения нормы. Как закончишь, сразу приноси. И аккуратнее с взрывчатым веществом!}
+{Speech 4 Answer 3}{}{Взрывчатое вещество, говорите... Я, пожалуй, выберу иное направление. Напомните, что там еще есть?}
+{Speech 4 Answer Exit}{}{Слушаюсь, начальник! Исполню в лучшем виде! [Берете инструменты и запчасти]}
+{Speech 4 Answer Exit*}{}{Слушаюсь, начальник! Исполню в лучшем виде! [Берете  запчасти]}
+{Speech 5}{}{Боюсь, что кривизна твоих рук приведет нас всех к большому бадабуму. Займись лучше чем нибудь еще.}
+{Speech 5 Answer 3}{}{Выберу тогда что-то более подходящее для себя. Напомните, какие еще есть направления?}
+{Speech 5 Answer Attack}{}{На свои лапы посмотри, козел!}
+{Speech 6}{}{Эй, а где твои инструменты? Ты что, думаешь, что можно безнаказанно разбрасываться казенным имуществом? Ну всё, сука, ты огребаешь!}
+{Speech 6 Answer Exit}{}{Нет, нет, пощадите!}
+{Speech 7}{}{Смотри мне в глаза, тупица, и слушай внимательно. Я дам тебе всё необходимое, тебе нужно только загружать эти детали в станок и следить, чтобы он не заедал. В трудовую норму входит сборка следующих патронов: 9 мм - 40 штук, 10 мм полуоболочечные - 40 штук. Вопросы есть?}
+{Speech 7 Answer Exit}{}{У матросов нет вопросов! [Берете инструменты и железяки с порохом]}
+{Speech 7 Answer 8}{}{А если станок заест?}
+{Speech 7 Answer Exit*}{}{Ух, лучше потороплюсь. [Берете железяки с порохом]}
+{Speech 8}{}{Если заест - тебе лучше подорвать свою жопу и извлечь инструментами заклинившую деталь как можно быстрее. Если станок повредится из-за твоей медлительности - засуну твою голову в него.}
+{Speech 8 Answer Exit}{}{Ух, лучше потороплюсь. [Берете инструменты и железяки с порохом]}
+{Speech 8 Answer 3}{}{[Коситесь на раба, брыжжущего во все стороны кровью из изуродованной культи] Пожалуй, я не готов@sex@||а| к такому. Напомните, чем еще можно заняться?}
+{Speech 8 Answer Exit*}{}{Ух, лучше потороплюсь. [Берете железяки с порохом]}
+{Speech 9}{}{Ты хоть когда нибудь держал@sex@||а| в руках ствол или инструменты? Думаю, тебе стоит сначала узнать, что вообще значат эти слова, ха-ха.}
+{Speech 9 Answer Exit}{}{Когда нибудь я стану так@sex@|им|ой| же умн@sex@|ым|ой|, как вы! А пока, пойду покопаюсь в браминьем дерьме...  }
+{Speech 9 Answer 3}{}{Выберу тогда что-то более подходящее для себя. Напомните, какие еще есть направления?}
+{Speech 9 Answer Attack}{}{А я думаю, у тебя член короткий!}
+{Speech 13}{}{[Тщательно пересчитывает патроны] Ха, все верно собрал@sex@||а|! Вот твое жалованье. [Отдает вам 120 монет] Еще будешь трудиться?}
+{Speech 13 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 13 Answer 3}{}{Конечно, чем еще можно заняться?}
+{Speech 14}{}{[Тщательно пересчитывает патроны. Хмурится] Эк@sex@|ий|ая| ты идиотина, с памятью плохо или считать не умеешь?! Ну, хотя бы общее количество верное. Вот тебе немного денег. [Отдает вам 25 монет] Еще будешь трудиться?}
+{Speech 14 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 14 Answer 3}{}{Конечно, чем еще можно заняться?}
+{Speech 15}{}{[Тщательно пересчитывает патроны. Хмурится и краснеет от гнева] Тупое ты животное, тут нихрена не верное количество патронов! Ты ничего не получишь, убирайся ОТСЮДА, пока я тебя не пристрелил! }
+{Speech 15 Answer Exit}{}{Ух, займусь лучше уборкой навоза.}
+{Speech 15 Answer 17}{}{Курт, расслабься, подумаешь перепутал немного, сегодня такой чудесный день, кажется, что воздух пронизан добротой и милосердием, а  в мире бывают проблемы и пострашнее. Вот как то раз, в волшебный солнечный день, я пас брамина...}
+{Speech 16}{}{[Глаза наливаются кровью, задыхается от злости] Тут. МАЛО. Патронов. Сейчас я помогу тебе найти потерявшиеся!}
+{Speech 17}{}{[Глаза наливаются кровью, начинает задыхаться от злости] НУ ВСЁ, СУКА, ТЫ ОГРЕБАЕШЬ!}
+{Speech 18}{}{[В глазах появляется нездоровый блеск] Эти слова будут написаны на твоей могиле.}
+{Speech 20}{}{Справил@sex@|ся|ась| с работой?}
+{Speech 20 Answer 21}{}{Начальник, мне удалось собрать только три ошейника и запчасти закончились.}
+{Speech 20 Answer Exit}{}{Нет еще, скоро закончу!}
+{Speech 20 Answer Attack}{}{Я передумал@sex@||а|, сам занимайся своей вшивой работенкой!}
+{Speech 20 Answer 22}{}{Вот 5 ошейников.}
+{Speech 20 Answer 24}{}{Я собрал@sex@||а| последние 2 ошейника.}
+{Speech 20 Answer 22*}{}{Вот 5 ошейников.}
+{Speech 20 Answer 24*}{}{Я собрал@sex@||а| последние 2 ошейника.}
+{Speech 20 Answer 13}{}{Вот патроны. [Выкладываете патроны на стол]}
+{Speech 20 Answer 13*}{}{Вот патроны. [Выкладываете патроны на стол]}
+{Speech 20 Answer 14}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете патроны на стол]}
+{Speech 20 Answer 14*}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете патроны на стол]}
+{Speech 20 Answer 15}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете патроны на стол]}
+{Speech 20 Answer 15*}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете патроны на стол]}
+{Speech 20 Answer 16}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете явно недостаточное количество патронов на стол]}
+{Speech 20 Answer 16*}{}{Начальник, не помню уже сколько патронов вам было нужно, получилось столько! [Выкладываете явно недостаточное количество патронов на стол]}
+{Speech 20 Answer 18}{}{Начальник, ничего не получается! Крокодил не ловится, не растет кокос!}
+{Speech 20 Answer 32}{}{Начальник, я наковырял вам отборного мусора!}
+{Speech 20 Answer 32*}{}{Начальник, я наковырял вам отборного мусора!}
+{Speech 20 Answer 33}{}{[Радостно подпрыгиваете и вываливаете собранный мусор]}
+{Speech 20 Answer 33*}{}{[Радостно подпрыгиваете и вываливаете собранный мусор]}
+{Speech 21}{}{Чертовы тупицы, совершенно не можете экономно распоряжаться имуществом. Давай то, что сделал@sex@||а|, я дам тебе только часть жалованья. Меня не волнует, где ты добудешь еще запчастей, но полного жалованья не получишь, пока не сдашь еще два ошейника. [Отдает вам 100 монет] Попробуй наковырять инструментами на улице подходящего мусора. Отдавай оставшуюся взрывчатку и проваливай!}
+{Speech 21 Answer Exit}{}{Хорошо, я поищу еще запчастей.}
+{Speech 21 Answer 26}{}{Где и как мне их искать?}
+{Speech 22}{}{Ха! Не каждому удается так хорошо справиться, вот твое жалованье. [Отдает вам 250 монет] Еще будешь трудиться?}
+{Speech 22 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 22 Answer 3}{}{Конечно, чем еще можно заняться?}
+{Speech 23}{}{Хорошо, вот оставшиеся 2 куска взрывчатки.}
+{Speech 23 Answer Exit}{}{[Бережно берете куски пластида и уходите]}
+{Speech 24}{}{Молодец, вот остаток твоего жалованья. [Отдает вам 150 монет] Еще будешь трудиться?}
+{Speech 24 Answer Exit}{}{Пойду лучше прогуляюсь.}
+{Speech 24 Answer 3}{}{Конечно, чем еще можно заняться?}
+{Speech 25}{}{Ну что, нашел@sex@||а| запчасти?}
+{Speech 25 Answer Exit}{}{Еще нет.}
+{Speech 25 Answer Exit*}{}{Да, сэр, я готов@sex@||а| закончить начатое.}
+{Speech 26}{}{Чёрт побери! Вечно вам, @sex@|баранам|курицам|, все нужно расжевывать! Просто возьми инструменты и ковыряй ими все кучи хлама, что встретишь. Наверняка, во многих можно найти полезные штуковины. Но если ты при этом где-то потеряешь выданные тебе инструменты, лучше тебе не показываться мне на глаза. Ты все понял@sex@||а|?! [Выпучив глаза, и покраснев, орет на вас]}
+{Speech 26 Answer Exit}{}{Д-да, мне все ясно. [Незаметно вытираете капли слюны Курта со лица]}
+{Speech 26 Answer 27}{}{Повторите еще раз, до меня не дошло.}
+{Speech 27}{}{Ну всё, тупоголов@sex@|ый|ая|, ты меня достал@sex@||а|! Жри говно!}
+{Speech 27 Answer Attack}{}{Ох, я просто пошутил... Пошутил!}
+{Speech 30}{}{Скорее, ты слишком туп, чтобы заниматься более продуктивной деятельностью. Тебе понадобятся инструменты, чтобы добыть что-то полезное из куч хлама. Потеряешь инструменты - сделаю из тебя отбивную. От тебя требуется найти пару кучек полезного мусора и пару кучек дельных железяк. Сам разберешься, что к чему, или тебе ОБЪЯСНИТЬ?}
+{Speech 30 Answer 31}{}{Думаю, разъяснения не помешают.}
+{Speech 30 Answer Exit}{}{Не думаю, что возникнут трудности. [Берете инструменты и уходите]}
+{Speech 30 Answer Exit*}{}{Не думаю, что возникнут трудности.}
+{Speech 31}{}{Ну хорошо, дебил @sex@||ка|. Для производства мне нужно как больше различного мусора и железяк. Возьми инструменты и поищи на улице места, где можно отковырять что-то полезное. Понимаешь, тупорог@sex@|ий|ая|?Просто ТЫКАЙ инструментами в кучи хлама! Принеси по 2 кучки мусора и железяк. Потеряешь инструменты - обточу тебе темечко на токарном станке!}
+{Speech 31 Answer Exit}{}{О-о-о, мое темечко не готово к встрече с токарным станком! Займусь я лучше чем нибудь более безопасным.}
+{Speech 31 Answer Exit*}{}{Окей, все понял! [Берете инструменты и уходите]}
+{Speech 31 Answer Exit**}{}{Окей, все понял!}
+{Speech 32}{}{Хорошо, только держись подальше. Воняешь хуже пса поганого. Держи свою мелочь. [Бросает вам под ноги горсть монет]}
+{Speech 32 Answer 3}{}{Можно еще чем нибудь заняться?}
+{Speech 32 Answer Exit}{}{[Уходите]}
+{Speech 33}{}{Хы, дебил@sex@||ка|, тебе удалось это сделать. Невероятно! Пойди теперь прочь отсюда, видеть твою рожу не могу больше. [Бросает вам в лицо горсть монет]}
+{Speech 33 Answer Exit}{}{Угуук!}
+{Speech 34}{}{Ты уже отработал@sex@||а| своё, можешь пойти себе @sex@|самочку|самца| поискать.}

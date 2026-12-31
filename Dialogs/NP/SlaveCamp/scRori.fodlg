@@ -1,0 +1,32 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # Answer text
+
+Speech 2 # Я повар Рори. Что будешь есть, кишки брамина ил...
+
+[Text russ]
+{Name}{}{Рори}
+{DescAliveShort}{}{Толстяк в заляпанном фартуке.}
+{DescAliveFull}{}{Местный повар Рори, образец чистоплотности. Может похвататься тем, что присутствует лично какой либо своей частью в каждом блюде.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Я повар Рори. Что будешь есть, кишки брамина или выжатый из них сок?}
+
+[Text engl]
+{Name}{}{Rory}
+{DescAliveShort}{}{Fat man in a stained apron.}
+{DescAliveFull}{}{Rory, the local chef. Truly an example of perfect occupational hygiene. There's a part of him in his every dish. Literally.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{I'm Rory the cook. What will you have, brahmin guts or brahmin gut juice?}
+
+[Text ukra]
+{Name}{}{Рори}
+{DescAliveShort}{}{Толстяк в заляпанном фартуке.}
+{DescAliveFull}{}{Местный повар Рори, образец чистоплотности. Может похвататься тем, что присутствует лично какой либо своей частью в каждом блюде.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{Answer text}
+{Speech 2}{}{Я повар Рори. Что будешь есть, кишки брамина или выжатый из них сок?}

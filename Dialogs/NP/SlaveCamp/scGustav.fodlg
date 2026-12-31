@@ -1,0 +1,85 @@
+[Comment]
+
+
+[Dialog]
+Speech 1 # Predialogue installations
+  Answer 2 # не знаком
+    Demand Script Dialog::IsNotNameMemNpcPlayer
+  Answer 5 # знаком
+    Demand Script Dialog::IsNameMemNpcPlayer
+
+Speech 2 # Ты новенький? Я - Густав, заведующий материальн...
+  Answer 4 # Всегда рад работе, жду приказов, хозяин!
+    Result Script Dialog::SetNameMemNpcPlayer 1
+  Answer 3 # Нет, спасибо. Я лучше прогуляюсь.
+    Result Script scBase::r_KnockDown
+
+Speech 3 # Это неправильный ответ, скотина! Я сказал, рабо...
+
+Speech 4 # Мне шкуры ящеров нужны. Тащи все, что достанешь...
+
+Speech 5 # Шкуры достал?
+  Answer 5 # Вот шкурка серебристого гекко. [Вы получили 15 ...
+    Demand Item Player gecko_pelt > 0
+    Result Item Player gecko_pelt -= 1
+    Result Item Player bottle_caps += 15
+  Answer 5* # Вот шкурка золотого гекко. [Вы получили 35 монет]
+    Demand Item Player golden_gecko_pelt > 0
+    Result Item Player golden_gecko_pelt -= 1
+    Result Item Player bottle_caps += 35
+  Answer Exit # Уже бегу за шкурами!
+  Answer 4 # А какие шкуры нужны?
+
+[Text russ]
+{Name}{}{Густав}
+{DescAliveShort}{}{Немолодой мужчина со скототыком в руке.}
+{DescAliveFull}{}{Густав, завхоз цеха. В руке у него скототык, который с удовольствием пустит при малейшем удобном случае.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 5}{}{знаком}
+{Speech 2}{}{Ты новенький? Я - Густав, заведующий материальными запасами производственного цеха. Работать готов?}
+{Speech 2 Answer 4}{}{Всегда рад работе, жду приказов, хозяин!}
+{Speech 2 Answer 3}{}{Нет, спасибо. Я лучше прогуляюсь.}
+{Speech 3}{}{Это неправильный ответ, скотина! Я сказал, работать!}
+{Speech 4}{}{Мне шкуры ящеров нужны. Тащи все, что достанешь. Плачу 15 монет за серебристую, 35 за золотую.}
+{Speech 5}{}{Шкуры достал?}
+{Speech 5 Answer 5}{}{Вот шкурка серебристого гекко. [Вы получили 15 монет]}
+{Speech 5 Answer 5*}{}{Вот шкурка золотого гекко. [Вы получили 35 монет]}
+{Speech 5 Answer Exit}{}{Уже бегу за шкурами!}
+{Speech 5 Answer 4}{}{А какие шкуры нужны?}
+
+[Text engl]
+{Name}{}{Gustav}
+{DescAliveShort}{}{An aging man wit a cattle prod.}
+{DescAliveFull}{}{Gustav, the workshop supplies manager. He's holding a cattle prod that he gladly uses at any possibility.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 5}{}{знаком}
+{Speech 2}{}{Are you new here? I'm Gustav, workshop supplies manager. You ready to work?}
+{Speech 2 Answer 4}{}{I'm always ready to work. Awaiting your orders, sir!}
+{Speech 2 Answer 3}{}{Thanks, but no thanks. I'd rather have a walk.}
+{Speech 3}{}{Wrong answer, scumbag! I'll make you work!}
+{Speech 4}{}{I need gecko skins. Bring me all you can get. I pay $15 for silver and $35 for golden one.}
+{Speech 5}{}{Did you get any skins?}
+{Speech 5 Answer 5}{}{Here's a silver gecko skin. [You get $15]}
+{Speech 5 Answer 5*}{}{Here's a golden gecko skin. [You get $35]}
+{Speech 5 Answer Exit}{}{I'm working on it!}
+{Speech 5 Answer 4}{}{What skins do you need?}
+
+[Text ukra]
+{Name}{}{Густав}
+{DescAliveShort}{}{Немолодой мужчина со скототыком в руке.}
+{DescAliveFull}{}{Густав, завхоз цеха. В руке у него скототык, который с удовольствием пустит при малейшем удобном случае.}
+{Speech 1}{}{Predialogue installations}
+{Speech 1 Answer 2}{}{не знаком}
+{Speech 1 Answer 5}{}{знаком}
+{Speech 2}{}{Ты новенький? Я - Густав, заведующий материальными запасами производственного цеха. Работать готов?}
+{Speech 2 Answer 4}{}{Всегда рад работе, жду приказов, хозяин!}
+{Speech 2 Answer 3}{}{Нет, спасибо. Я лучше прогуляюсь.}
+{Speech 3}{}{Это неправильный ответ, скотина! Я сказал, работать!}
+{Speech 4}{}{Мне шкуры ящеров нужны. Тащи все, что достанешь. Плачу 15 монет за серебристую, 35 за золотую.}
+{Speech 5}{}{Шкуры достал?}
+{Speech 5 Answer 5}{}{Вот шкурка серебристого гекко. [Вы получили 15 монет]}
+{Speech 5 Answer 5*}{}{Вот шкурка золотого гекко. [Вы получили 35 монет]}
+{Speech 5 Answer Exit}{}{Уже бегу за шкурами!}
+{Speech 5 Answer 4}{}{А какие шкуры нужны?}

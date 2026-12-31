@@ -1,0 +1,33 @@
+[ProtoCritter]
+$Parent = maplnt
+ReplicationTime = 12
+AiId = 7
+TeamId = 31
+StrengthBase = 5
+PerceptionBase = 5
+EnduranceBase = 6
+CharismaBase = 1
+IntellectBase = 1
+AgilityBase = 5
+LuckBase = 1
+MaxLifeBase = 8
+MeleeDamageBase = 1
+EmpResistanceBase = 500
+Age = 25
+SkillUnarmed = 25
+#SK_LIONHEART = 30
+SkillThrowing = 45
+KillExperience = 85
+BodyType = 14
+DamageType = 1
+IsNoBarter = 1
+IsNoSteal = 1
+IsNoDrop = 1
+IsNoLooseLimbs = 1
+IsDeadAges = 1
+IsRangeHth = 1
+IsNoKnock = 1
+IsNoLoot = 1
+
+$Text russ = Сорняк
+$Text engl = Bad Plant

@@ -1,0 +1,32 @@
+[ProtoCritter]
+$Parent = nmbsnp
+DialogId = scHilarioBarman
+ReplicationTime = 5
+StrengthBase = 5
+PerceptionBase = 10
+EnduranceBase = 5
+CharismaBase = 6
+IntellectBase = 7
+AgilityBase = 5
+LuckBase = 5
+MaxLifeBase = 149
+EmpResistanceBase = 500
+Age = 25
+SkillSmallGuns = 68
+SkillBigGuns = 12
+SkillUnarmed = 31
+#SK_LIONHEART = 36
+SkillSpeech = 38
+SkillBarter = 40
+KillExperience = 50
+DamageType = 1
+IsUnlimitedAmmo = 1
+IsNoSteal = 1
+IsNoDrop = 1
+IsNoLooseLimbs = 1
+IsDeadAges = 1
+IsNoHeal = 1
+IsNoLoot = 1
+
+$Text russ = Бармен Хилларио
+$Text engl = Hilario Barman
