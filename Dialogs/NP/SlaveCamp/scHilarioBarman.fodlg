@@ -157,7 +157,7 @@ Speech 3 # Чем тебе может помочь старик Хиларио, 
     Demand Property Player QuestNewbieHilarioFwCount > 2
     Result Property Player QuestFixboyBooze = 100
     Result Property Player QuestNewbieHilarioFirewood = 3
-    Result Script Dialog::r_InfoMessage 1
+    Result Script Dialog::InfoMessage 1
     Result Property Player Experience += 300
 
 Speech 4 # Выбирай.@@Что тебе налить?@@Лучшие напитки для ...
@@ -366,7 +366,7 @@ Speech 25 # Молодец, @sex@|парень|девица|! Ты просто 
     Result Item Player firewood -= 5
     Result Property Player QuestNewbieHilarioFwCount += 1
     Result Property Player QuestFixboyBooze = 100
-    Result Script Dialog::r_InfoMessage 1
+    Result Script Dialog::InfoMessage 1
     Result Property Player Experience += 700
   Answer 28* # У-у-у... [Протягиваете дрова, глядя умными глаз...
     Demand Property Player Intellect < 3

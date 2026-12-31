@@ -36,10 +36,12 @@ Speech 2 # [Старик уставился на вас подслеповаты
     Result Script Dialog::SetNameMemNpcPlayer 1
 
 Speech 3 # Мои внутренности останутся при мне! А вот твои ...
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit
+    Result Script Dialog::AttackPlayer
 
 Speech 4 # Подойди поближе. Думаю, у меня кое-что найдется...
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit
+    Result Script Dialog::AttackPlayer
 
 Speech 5 # ПРОВАЛИВАЙ
 
@@ -127,14 +129,17 @@ Speech 14 # Давай сюда. Ты ничего не сожрал пока н
 Speech 15 # Всё на месте, хорошо. Возьми часть, перекуси. И...
   Answer Exit # Понял. Проваливаю.
 
-Speech 16 # Тут мало мяса. Ничего, не волнуйся. Я отрежу от...
-  Script Dialog::dlg_AttackPlayer
+Speech 16 # Тут мало мяса. Ничего, не волнуйся. Я отрежу от...  
   Answer Attack # Попробуй догони, черномазый!
+    Result Script Dialog::AttackPlayer
   Answer Attack* # Я ничего не ел, у меня брамин отнял!
+    Result Script Dialog::AttackPlayer
   Answer Attack** # Кажется, у меня карман прохудился, я не виноват!
+    Result Script Dialog::AttackPlayer
 
 Speech 17 # Сломал, значит? Ничего, найду кого нибудь еще. ...
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit # Понял. Проваливаю.
+    Result Script Dialog::AttackPlayer
 
 Speech 18 # Придется поработать тебе ногами. Двигай на ферм...
   Answer Exit # Все понял, скоро буду!
@@ -153,7 +158,9 @@ Speech 18 # Придется поработать тебе ногами. Дви�
 {Speech 2 Answer 5}{}{Что-то ты не очень гостеприимен, старик. Зайду, когда научишься манерам.}
 {Speech 2 Answer 6}{}{Ух, спокойно, старче. Я не ищу еды, меня зовут @pname@. Может, я могу вам помочь?}
 {Speech 3}{}{Мои внутренности останутся при мне! А вот твои я отдам повару Рори...}
+{Speech 3 Answer Exit}{}{Ой страшно}
 {Speech 4}{}{Подойди поближе. Думаю, у меня кое-что найдется для тебя...}
+{Speech 4 Answer Exit}{}{Ой страшно}
 {Speech 5}{}{ПРОВАЛИВАЙ}
 {Speech 6}{}{[Смотрит на вас несколько секунд немигающим взглядом, что-то обдумывая] Меня зовут Стив, хотя я уже и привык откликаться на старого козла. Да, ты можешь мне помочь. Руками умеешь работать?}
 {Speech 6 Answer 7}{}{Да, вроде, не из жопы растут. Починить чего надо?}
@@ -195,6 +202,7 @@ Speech 18 # Придется поработать тебе ногами. Дви�
 {Speech 16 Answer Attack*}{}{Я ничего не ел, у меня брамин отнял!}
 {Speech 16 Answer Attack**}{}{Кажется, у меня карман прохудился, я не виноват!}
 {Speech 17}{}{Сломал, значит? Ничего, найду кого нибудь еще. А ты пойдешь на корм червям.}
+{Speech 17 Answer Exit}{}{Понял. Проваливаю.}
 {Speech 18}{}{Придется поработать тебе ногами. Двигай на ферму к желторожему Суню, он там, похоже, совсем грибов обожрался, давно уже не присылает смазку из браминьего жира для насосной станции. Заберешь у него смазку и у раба Карта, что браминов пасет, да лесным хозяйством ведает, мяса вяленого возьмешь, запасы пополнять пора.}
 {Speech 18 Answer Exit}{}{Все понял, скоро буду!}
 {Speech 18 Answer Exit*}{}{Думаю, тебе и самому полезно будет прогуляться, старикашка!}
@@ -211,7 +219,9 @@ Speech 18 # Придется поработать тебе ногами. Дви�
 {Speech 2 Answer 5}{}{You're not too hospitable, are you. I'll come back when you're in a better mood.}
 {Speech 2 Answer 6}{}{Easy, man. I'm not looking for food. My name's @pname@. Maybe I can help you with something?}
 {Speech 3}{}{I'll give your insides to the cook!}
+{Speech 3 Answer Exit}{}{Оh scary}
 {Speech 4}{}{Come closer. I think I got something for you...}
+{Speech 4 Answer Exit}{}{Оh scary}
 {Speech 5}{}{GET OUT}
 {Speech 6}{}{[Gazes at you with unblinking eyes thinking something over] My name's Steve. I'm starting to get usd to "old scumbag", though. Indeed you can help me. Can you work with your hands?}
 {Speech 6 Answer 7}{}{My hands are all right. You need to fix something?}
@@ -253,6 +263,7 @@ Speech 18 # Придется поработать тебе ногами. Дви�
 {Speech 16 Answer Attack*}{}{I didn't eat anything, a brahmin stole it!}
 {Speech 16 Answer Attack**}{}{I got a hole in my pocket, it's not my fault!}
 {Speech 17}{}{So you broke it down, huh? Fine, I'll find someone else. And you'll be food for worms.}
+{Speech 17 Answer Exit}{}{I am leaving!}
 {Speech 18}{}{All right, you'll have to work with your feet then. Go to the farm to that yellow bastard Sung. He hasn't sent me any brahmin grease for the pumping station for a long time. Take the grease from him, and some smoked meat from that slave Cart that pastures brahmins. I'm almost out.}
 {Speech 18 Answer Exit}{}{All right, I'll come back soon!}
 {Speech 18 Answer Exit*}{}{You could use a walk yourself, old fart!}
@@ -269,7 +280,9 @@ Speech 18 # Придется поработать тебе ногами. Дви�
 {Speech 2 Answer 5}{}{Что-то ты не очень гостеприимен, старик. Зайду, когда научишься манерам.}
 {Speech 2 Answer 6}{}{Ух, спокойно, старче. Я не ищу еды, меня зовут @pname@. Может, я могу вам помочь?}
 {Speech 3}{}{Мои внутренности останутся при мне! А вот твои я отдам повару Рори...}
+{Speech 3 Answer Exit}{}{Ой страшно}
 {Speech 4}{}{Подойди поближе. Думаю, у меня кое-что найдется для тебя...}
+{Speech 4 Answer Exit}{}{Ой страшно}
 {Speech 5}{}{ПРОВАЛИВАЙ}
 {Speech 6}{}{[Смотрит на вас несколько секунд немигающим взглядом, что-то обдумывая] Меня зовут Стив, хотя я уже и привык откликаться на старого козла. Да, ты можешь мне помочь. Руками умеешь работать?}
 {Speech 6 Answer 7}{}{Да, вроде, не из жопы растут. Починить чего надо?}
@@ -311,6 +324,7 @@ Speech 18 # Придется поработать тебе ногами. Дви�
 {Speech 16 Answer Attack*}{}{Я ничего не ел, у меня брамин отнял!}
 {Speech 16 Answer Attack**}{}{Кажется, у меня карман прохудился, я не виноват!}
 {Speech 17}{}{Сломал, значит? Ничего, найду кого нибудь еще. А ты пойдешь на корм червям.}
+{Speech 17 Answer Exit}{}{Понял. Проваливаю.}
 {Speech 18}{}{Придется поработать тебе ногами. Двигай на ферму к желторожему Суню, он там, похоже, совсем грибов обожрался, давно уже не присылает смазку из браминьего жира для насосной станции. Заберешь у него смазку и у раба Карта, что браминов пасет, да лесным хозяйством ведает, мяса вяленого возьмешь, запасы пополнять пора.}
 {Speech 18 Answer Exit}{}{Все понял, скоро буду!}
 {Speech 18 Answer Exit*}{}{Думаю, тебе и самому полезно будет прогуляться, старикашка!}

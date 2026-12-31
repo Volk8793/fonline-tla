@@ -110,7 +110,7 @@ Speech 21 # Ну, и как оно прошло?@@Выполнил@sex@||а| р�
     Demand Item Player shovel < 1
     Result Property Player QuestNewbieShit = 0
     Result Property Player CurrentHp = 0
-    Result Script scCart::r_KnockDown
+    Result Script scBase::r_KnockDown
   Answer 22* # Пенис Властелина надраен до блеска!
     Demand Property Player QuestNewbieSex == 2
     Result Item Player bottle_caps += 70
@@ -189,7 +189,8 @@ Speech 14 # Да, несчастные животные совсем исхуд�
 Speech 15 # Ладно, не случится ничего страшного, если дам т...
 
 Speech 45 # Да я тебе за него голову проломлю!@@Как же я те...
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit
+    Result Script Dialog::AttackPlayer
 
 [Text russ]
 {Name}{}{Карт}
@@ -251,6 +252,7 @@ Speech 45 # Да я тебе за него голову проломлю!@@Ка�
 {Speech 14}{}{Да, несчастные животные совсем исхудали в последнее время. Я принимаю твой щедрый дар в эти непростые времена!}
 {Speech 15}{}{Ладно, не случится ничего страшного, если дам тебе еще мяса...}
 {Speech 45}{}{Да я тебе за него голову проломлю!@@Как же я теперь отчитаюсь перед хозяевами!?}
+{Speech 45 Answer Exit}{}{Прошу прощения}
 
 [Text engl]
 {Name}{}{Cart}
@@ -312,6 +314,7 @@ Speech 45 # Да я тебе за него голову проломлю!@@Ка�
 {Speech 14}{}{Yeah, poor creatures sure lost some weight lately. I accept your generous donation!}
 {Speech 15}{}{All right, It won't hurt if I give you some more meat...}
 {Speech 45}{}{Yes I to you for it will break a head! @@ as I will report now to owners!?}
+{Speech 45 Answer Exit}{}{I am sorry}
 
 [Text ukra]
 {Name}{}{Карт}
@@ -373,3 +376,4 @@ Speech 45 # Да я тебе за него голову проломлю!@@Ка�
 {Speech 14}{}{Да, несчастные животные совсем исхудали в последнее время. Я принимаю твой щедрый дар в эти непростые времена!}
 {Speech 15}{}{Ладно, не случится ничего страшного, если дам тебе еще мяса...}
 {Speech 45}{}{Да я тебе за него голову проломлю!@@Как же я теперь отчитаюсь перед хозяевами!?}
+{Speech 45 Answer Exit}{}{Прошу прощения}

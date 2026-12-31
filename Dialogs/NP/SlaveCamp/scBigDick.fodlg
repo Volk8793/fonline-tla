@@ -23,7 +23,8 @@ Speech 4 # [Хибара Большого Дика ходит ходуном, с
   Answer Exit # [Пошатываясь, пятитесь назад]
 
 Speech 10 # Ах ты, сука!@@С говном смешаю!@@Жри говно, падаль!
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit # Только не это! [Пятитесь в страхе]
+    Result Script Dialog::AttackPlayer
 
 Speech 8 # [Грозно потрясает футовым членом]@@[Дико вращае...
 
@@ -46,6 +47,7 @@ Speech 8 # [Грозно потрясает футовым членом]@@[Ди�
 {Speech 4}{}{[Хибара Большого Дика ходит ходуном, словно там столкнулись слоны] Давай, сука, насаживайся на мою елду! Вот так! Вот так! Еще! [Дик щедро усеивает вас попутно пинками и оплеухами] Славно развлеклись. Смотрю, понравилось. Приходи еще.}
 {Speech 4 Answer Exit}{}{[Пошатываясь, пятитесь назад]}
 {Speech 10}{}{Ах ты, сука!@@С говном смешаю!@@Жри говно, падаль!}
+{Speech 10 Answer Exit}{}{Только не это! [Пятитесь в страхе]}
 {Speech 8}{}{[Грозно потрясает футовым членом]@@[Дико вращает глазами, поглаживая огромный пенис]@@[Нюхает какой-то порошок]}
 
 [Text engl]
@@ -67,6 +69,7 @@ Speech 8 # [Грозно потрясает футовым членом]@@[Ди�
 {Speech 4}{}{[Big Dick's tent shakes all over as if a herd of elephants ran through it] Come on, bitch! Stick on my dick! Yeah! Like that! [Dick slaps you in the process] We've head some real good time, huh. I see you liked that. Come again.}
 {Speech 4 Answer Exit}{}{[Come out swaying]}
 {Speech 10}{}{You piece of shit!@@I'll fuck you up!@@Eat shit, scum!}
+{Speech 10 Answer Exit}{}{No, anything but that! [Back up in fear]}
 {Speech 8}{}{[Shakes his foot long cock]@@[Rolls his eyes while stroking his giant penis]@@[Sniffs some kind of powder]}
 
 [Text ukra]
@@ -88,4 +91,5 @@ Speech 8 # [Грозно потрясает футовым членом]@@[Ди�
 {Speech 4}{}{[Хибара Большого Дика ходит ходуном, словно там столкнулись слоны] Давай, сука, насаживайся на мою елду! Вот так! Вот так! Еще! [Дик щедро усеивает вас попутно пинками и оплеухами] Славно развлеклись. Смотрю, понравилось. Приходи еще.}
 {Speech 4 Answer Exit}{}{[Пошатываясь, пятитесь назад]}
 {Speech 10}{}{Ах ты, сука!@@С говном смешаю!@@Жри говно, падаль!}
+{Speech 10 Answer Exit}{}{Только не это! [Пятитесь в страхе]}
 {Speech 8}{}{[Грозно потрясает футовым членом]@@[Дико вращает глазами, поглаживая огромный пенис]@@[Нюхает какой-то порошок]}

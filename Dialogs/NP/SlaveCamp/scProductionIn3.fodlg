@@ -25,16 +25,19 @@ Speech 4 # Смотрю, ты достаточно адекватно себя �
   Answer Exit # Я лучше позже загляну.
   Answer Exit* # [Проходите внутрь]
     Result Script scBase::r_Transit 20
+    Result Script Dialog::TransferToMap Content::Map::slave_camp_main 20
 
 Speech 5 # Заходи, не забывай о порядке.
   Answer Exit # Я лучше позже загляну.
   Answer Exit* # [Проходите внутрь]
     Result Script scBase::r_Transit 20
+    Result Script Dialog::TransferToMap Content::Map::slave_camp_main 20
   Answer 6 # Напомните еще раз о правилах.
 
 Speech 6 # Все очень просто. Ничего не теряй из выданного ...
   Answer Exit # Понятно. [Проходите внутрь]
     Result Script scBase::r_Transit 20
+    Result Script Dialog::TransferToMap Content::Map::slave_camp_main 20
   Answer Exit* # Спасибо, загляну попозже.
 
 [Text russ]

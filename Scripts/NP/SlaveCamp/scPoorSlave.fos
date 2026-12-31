@@ -4,7 +4,8 @@
 ///@ Property Critter Common uint8 QuestNewbiePoorSlave Group = Quests OwnerSync Persistent Mutable
 
 #define SC_POOR_SLAVE_GROANS_MESSAGE_TEXT_ID (83000)
-
+#if SERVER
+namespace scPoorSlave {
 void _PoorSlaveInit(Critter cr, bool firstTime) {
     //TODO what is that. It did not work
     // SendMessage::Init(cr, PoorSlaveMessageDispatcher(cr));
@@ -48,13 +49,13 @@ class PoorSlaveMessageDispatcher : SendMessage::MessageDispatcher {
 /** Dialogs: */
 // npc.TimeoutSkRepair - timeout for adding food in the boxes
 // npc.TimeoutSkScience - timeout after eating
-
+[[DialogDemand]]
 bool d_QTimeout( Critter player, Critter npc )
 {
     if(npc == null) return false;
     return Time::IsTimeoutActive(npc.TimeoutSkScience);
 }
-
+[[DialogResult]]
 void r_SpawnFood( Critter player, Critter npc )
 {
     if(npc == null) return;
@@ -68,7 +69,7 @@ void r_SpawnFood( Critter player, Critter npc )
 
     npc.TimeoutSkRepair = Game.SynchronizedTime + Time::Minutes(10);
 }
-
+[[DialogResult]]
 void r_QSetTimeout( Critter player, Critter npc )
 {
     if(npc == null) return;
@@ -97,3 +98,5 @@ void __AddRandomCountItemInContainer( hstring pid, uint minCount, uint maxCount,
     }
     */
 }
+}
+#endif

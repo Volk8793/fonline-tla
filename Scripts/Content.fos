@@ -866,6 +866,9 @@ namespace Dialog
 
 namespace Map
 {
+    const hstring slave_camp_main = "slave_camp_main".hstr();
+    const hstring slave_camp_newbie_room = "slave_camp_newbie_room".hstr();
+
     const hstring arroyo = "arroyo".hstr();
     const hstring arroyo_bridge = "arroyo_bridge".hstr();
     const hstring arroyo_garden = "arroyo_garden".hstr();
@@ -10046,6 +10049,8 @@ namespace Item
 
 namespace Location
 {
+    const hstring slave_camp = "slave_camp".hstr();
+
     const hstring android = "android".hstr();
     const hstring arroyo = "arroyo".hstr();
     const hstring atoll = "atoll".hstr();

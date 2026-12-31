@@ -43,7 +43,7 @@ Speech 3 # [Так, топка. А здесь растапливаются др�
 Speech 4 # [Вода закипает. Аппарат фыркает и пыхтит, а вы ...
   Answer Exit # [Подставляете бутыли под капающий горячий самогон]
     Result Item Player booze += 10
-    Result Script Dialog::r_InfoMessage 1
+    Result Script Dialog::InfoMessage 1
     Result Property Player Experience += 40
 
 Speech 5 # [Лучше не трогать аппарат без разрешения бармена]

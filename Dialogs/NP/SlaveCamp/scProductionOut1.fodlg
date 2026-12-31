@@ -26,6 +26,7 @@ Speech 2 # Чё, наружу собрался? Я должен обыскать
     Demand Item Player 44_magnum_jhp == 0
     Demand Item Player 44_fmj_magnum == 0
     Result Script scBase::r_Transit 15
+    Result Script Dialog::TransferToMap Content::Map::slave_camp_main 15
   Answer 4 # Валяй, я хочу на воздух.
     Demand Item Player plastic_explosives_dull > 0
     Demand Or

@@ -14,25 +14,25 @@ Speech 2 # У-а-а! У-у-у! Моя осень больна-а-а!!! [Разм
     Demand Property Player SkillSpeech > 24
     Result Property Player QuestNewbieZakHeal = 1
     Result Property Player Experience += 350
-    Result Script Dialog::r_KillNPCNoKiller 111
+    Result Script scBase::r_Kill 111
   Answer 4* # Зак, позволь помогу. Нужно просто взять вот эту...
     Demand Property Player QuestNewbieZakHeal == 0
     Demand Property Player SkillRepair > 29
     Result Property Player Experience += 350
     Result Property Player QuestNewbieZakHeal += 350
-    Result Script Dialog::r_KillNPCNoKiller 119
+    Result Script scBase::r_Kill 119
   Answer 4** # Зак, позволь помогу. Давай ампутируем руку по ш...
     Demand Property Player SkillDoctor > 29
     Demand Property Player QuestNewbieZakHeal == 0
     Result Property Player QuestNewbieZakHeal = 1
     Result Property Player Experience += 350
-    Result Script Dialog::r_KillNPCNoKiller 115
+    Result Script scBase::r_Kill 115
   Answer 4*** # Зак, позволь помогу. Кажется, тут где-то была к...
     Demand Property Player SkillScience > 19
     Demand Property Player QuestNewbieZakHeal == 0
     Result Property Player Experience += 350
     Result Property Player QuestNewbieZakHeal = 1
-    Result Script Dialog::r_KillNPCNoKiller 116
+    Result Script scBase::r_Kill 116
 
 Speech 3 # Не подходить ко мне больше, злобный вивисектор!
 

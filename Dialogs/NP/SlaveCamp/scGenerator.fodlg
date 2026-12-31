@@ -61,7 +61,7 @@ Speech 2 # [Насосная установка дребежжит, некото
   Answer 9 # [Не жалея сил затягиваете болты, руководствуясь...
     Demand Item Player wrench > 0
     Result Property Player QuestNewbieGenRepair = 5
-    Result Script Dialog::r_Kill 111
+    Result Script scBase::r_Kill 111
   Answer 5 # [Тщательно выковыриваете весь мусор, мешающий з...
     Demand Property Player QuestNewbieGenVentilation == 0
     Result Property Player QuestNewbieGenVentilation = 1
@@ -74,7 +74,7 @@ Speech 3 # [Насосная установка дребежжит, некото
   Answer 9 # [Не жалея сил затягиваете болты, руководствуясь...
     Demand Item Player wrench > 0
     Result Property Player QuestNewbieGenRepair = 5
-    Result Script Dialog::r_Kill 111
+    Result Script scBase::r_Kill 111
   Answer 10 # [Тщательно выковыриваете весь мусор, мешающий з...
     Demand Property Player QuestNewbieGenVentilation == 0
     Result Property Player QuestNewbieGenVentilation = 1
@@ -95,7 +95,7 @@ Speech 5 # [Насосная установка дребежжит, некото
   Answer 9 # [Не жалея сил затягиваете болты, руководствуясь...
     Demand Item Player wrench > 0
     Result Property Player QuestNewbieGenRepair = 5
-    Result Script Dialog::r_Kill 111
+    Result Script scBase::r_Kill 111
   Answer 10 # [Отвинчиваете крышку бачка для масла и вливаете...
     Demand Property Player QuestNewbieGenLubricant == 0
     Demand Item Player lubricant > 0
@@ -103,7 +103,7 @@ Speech 5 # [Насосная установка дребежжит, некото
     Result Item Player lubricant -= 1
   Answer 11 # [Завороженно глядя на манящее отверстие трубы, ...
     Demand Property Player Gender == 0
-    Result Script Dialog::r_Kill 111
+    Result Script scBase::r_Kill 111
   Answer Exit # [Оставить установку в покое]
 
 Speech 6 # [На вид, насосная установка держится исправно и...
@@ -116,12 +116,12 @@ Speech 6 # [На вид, насосная установка держится и
     Result Item Player lubricant -= 1
   Answer 11 # [Завороженно глядя на манящее отверстие трубы, ...
     Demand Property Player Gender == 0
-    Result Script Dialog::r_Kill 111
+    Result Script scBase::r_Kill 111
 
 Speech 7 # [На вид, насосная установка держится исправно и...
   Answer 11 # [Завороженно глядя на манящее отверстие трубы, ...
     Demand Property Player Gender == 0
-    Result Script Dialog::r_Kill 111
+    Result Script scBase::r_Kill 111
   Answer Exit # [Оставить установку в покое]
 
 Speech 8 # [На вид, насосная установка держится исправно и...
@@ -141,7 +141,7 @@ Speech 10 # [Насосная установка дребежжит, некот�
   Answer Exit # [Оставить установку в покое]
   Answer 11 # [Завороженно глядя на манящее отверстие трубы, ...
     Demand Property Player Gender == 0
-    Result Script Dialog::r_Kill 111
+    Result Script scBase::r_Kill 111
   Answer 7 # [С небольшим усилием затягиваете гаечным ключом...
     Demand Property Player QuestNewbieGenBolt == 0
     Demand Item Player wrench > 0
@@ -150,7 +150,7 @@ Speech 10 # [Насосная установка дребежжит, некот�
   Answer 9 # [Не жалея сил затягиваете болты, руководствуясь...
     Demand Item Player wrench > 0
     Result Property Player QuestNewbieGenRepair = 5
-    Result Script Dialog::r_Kill 111
+    Result Script scBase::r_Kill 111
 
 Speech 11 # [Внезапно, вас присасывает к решетке. Вы с ужас...
 

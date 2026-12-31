@@ -16,15 +16,16 @@
 #define Q_COUNT_MONEY    ( 100 )
 
 #if SERVER
+namespace scCart {
 void SetFirewoodQuestState( Critter player, int Status ) {
     player.QuestNewbieHarvest = Status;
 }
-
-void r_InitFirewoodQuest( Critter player, Critter npc, int val ) {
+[[DialogResult]]
+void r_InitFirewoodQuest( Critter player, Critter npc, any val ) {
     player.QuestNewbieHarvest = 1;
 }
-
-bool r_CheckFirewoodQuestPossibility( Critter player, Critter npc, int val ) {
+[[DialogDemand]]
+bool r_CheckFirewoodQuestPossibility( Critter player, Critter npc, any val ) {
     if( Time::IsTimeoutActive(player.TimeoutNewbieHarvest) )
         return false;
 
@@ -33,8 +34,8 @@ bool r_CheckFirewoodQuestPossibility( Critter player, Critter npc, int val ) {
 
     return true;
 }
-
-void r_FirewoodQuestResult( Critter player, Critter npc, int val ) {
+[[DialogResult]]
+void r_FirewoodQuestResult( Critter player, Critter npc, any val ) {
     player.QuestNewbieHarvest = 0;
 
     //if( !Time::IsTimeoutActive(player.TimeoutNewbieHarvest) )
@@ -52,28 +53,29 @@ void r_FirewoodQuestResult( Critter player, Critter npc, int val ) {
 }
 
 // FIXM2 r_BrahminQuestAddBrahmin
+[[DialogResult]]
 void r_BrahminQuestAddBrahmin(Critter master, Critter slave) {
 
 }
 
 // FIXM2 d_BrahminQuestCheckBrahminInv
+[[DialogDemand]]
 bool d_BrahminQuestCheckBrahminInv(Critter player, Critter npc) {
     return false;
 }
 
 // FIXM2 d_CheckBrahmin
+[[DialogDemand]]
 bool d_BrahminQuestCheckBrahmin(Critter player, Critter npc) {
     return false;
 }
 
 // FIXM2 r_DelBrahmin
+[[DialogResult]]
 void r_BrahminQuestDelBrahmin(Critter player, Critter npc) {
 
 }
+// r_KnockDown moved to scBase
 
-void r_KnockDown( Critter player, Critter npc )
-{
-    NpcPlanes::AddAttackPlane( npc, 0, player);
-    return;
 }
 #endif

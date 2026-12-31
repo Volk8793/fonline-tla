@@ -129,7 +129,7 @@ Speech 9 # [Ставите руки на стол. Один из фермеро�
   Answer 10 # [Сдаться. Вы боролись как могли, но Чико оказал...
     Demand Property Player QuestNewbieChicoStrength > 0
     Result Property Player IsDamagedRightArm = 1
-    Result Script Dialog::r_InfoMessage 1
+    Result Script Dialog::InfoMessage 1
     Result Property Player Experience += 150
   Answer 14 # [Умело проведённым прямым движением вы опускает...
     Demand Property Player Strength > 7
@@ -143,7 +143,7 @@ Speech 10 # Я забираю денежки, а ты пош@sex@|ёл|ла| в�
     Demand Property Player Intellect > 3
     Demand Property Player QuestNewbieChicoRate > 0
     Result Property Player CurrentHp /= 3
-    Result Script Dialog::r_InfoMessage 2
+    Result Script Dialog::InfoMessage 2
     Result Property Player CurrentAp -= 10
     Result Property Player QuestNewbieChicoRate = 5
   Answer Exit # Ладно, твоя взяла...
@@ -156,7 +156,7 @@ Speech 10 # Я забираю денежки, а ты пош@sex@|ёл|ла| в�
     Demand Property Player Intellect < 4
     Demand Property Player QuestNewbieChicoRate > 0
     Result Property Player CurrentHp /= 3
-    Result Script Dialog::r_InfoMessage 2
+    Result Script Dialog::InfoMessage 2
     Result Property Player CurrentAp -= 10
     Result Property Player QuestNewbieChicoRate = 5
   Answer Exit* # Мф-ф-ф!
@@ -178,13 +178,13 @@ Speech 11 # Пош@sex@|ёл|ла| вон, кусок браминьей леп�
 
 Speech 12 # А для меня сотня это ничто! Гони деньги!
   Answer 11 # Нет!
-    Result Script Dialog::r_InfoMessage 2
+    Result Script Dialog::InfoMessage 2
     Result Property Player CurrentHp /= 3
     Result Property Player CurrentAp -= 10
     Result Item Player bottle_caps -= 100
   Answer 11* # [Отдаёте 100 монет]
     Result Item Player bottle_caps -= 100
-    Result Script Dialog::r_InfoMessage 3
+    Result Script Dialog::InfoMessage 3
 
 Speech 13 # Здорово!@@Привет!@@Сил@sex@|ён|на| ты!@@Здоров!
 

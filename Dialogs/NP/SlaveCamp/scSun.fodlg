@@ -18,7 +18,8 @@ Speech 2 # [Пытается сфокусироваться на вас взгл
   Answer 3 # ГРИБЫЫЫ! Сейчас я вам шляпки пообрываю!
 
 Speech 3 # Тебе не победить грибной народ, бледнолицый!@@Т...
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit
+    Result Script Dialog::AttackPlayer
 
 Speech 4 # Все зовут нас Сунь Хуй Вчай , а имя древнейшее ...
   Answer 5 # Какое необычное имя. Должно быть неспроста...
@@ -97,6 +98,7 @@ Speech 14 # Расстраивают грибы слова твои, раз ли
 {Speech 2 Answer Exit}{}{Ох, пожалуй, я еще не готов к такому знакомству.}
 {Speech 2 Answer 3}{}{ГРИБЫЫЫ! Сейчас я вам шляпки пообрываю!}
 {Speech 3}{}{Тебе не победить грибной народ, бледнолицый!@@Ты станешь сладким удобрением для грибов, большеглазый.}
+{Speech 3 Answer Exit}{}{Ой страшно}
 {Speech 4}{}{Все зовут нас Сунь Хуй Вчай , а имя древнейшее не ведомо им.}
 {Speech 4 Answer 5}{}{Какое необычное имя. Должно быть неспроста...}
 {Speech 5}{}{Какое стремление привело тебя обитель сию, чужеземец?}
@@ -139,6 +141,7 @@ Speech 14 # Расстраивают грибы слова твои, раз ли
 {Speech 2 Answer Exit}{}{Oh, I don't think I'm ready for such an acquaintance.}
 {Speech 2 Answer 3}{}{SHROOMS! I'll knock your fucking caps off!}
 {Speech 3}{}{You can not defeat the mushroom people, white man!@@You will make sweet fertilizer for the mushrooms, white man!}
+{Speech 3 Answer Exit}{}{Oh it is so scary}
 {Speech 4}{}{Everyone calls us Suck Fuck, and the given name Sung Fung remains in oblivion.}
 {Speech 4 Answer 5}{}{What an unusual name. Must be for a reason...}
 {Speech 5}{}{What urge leads you to this domain, outlander?}
@@ -181,6 +184,7 @@ Speech 14 # Расстраивают грибы слова твои, раз ли
 {Speech 2 Answer Exit}{}{Ох, пожалуй, я еще не готов к такому знакомству.}
 {Speech 2 Answer 3}{}{ГРИБЫЫЫ! Сейчас я вам шляпки пообрываю!}
 {Speech 3}{}{Тебе не победить грибной народ, бледнолицый!@@Ты станешь сладким удобрением для грибов, большеглазый.}
+{Speech 3 Answer Exit}{}{Ой страшно}
 {Speech 4}{}{Все зовут нас Суй Хуй В Чай , а имя древнейшее не ведомо им.}
 {Speech 4 Answer 5}{}{Какое необычное имя. Должно быть неспроста...}
 {Speech 5}{}{Какое стремление привело тебя обитель сию, чужеземец?}

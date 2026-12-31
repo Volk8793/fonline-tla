@@ -63,7 +63,7 @@ Speech 80 # Эй, деревенщина! Смотри-ка туда!.. [Ука�
     Demand Property Player Perception > 4
     Demand Item Player bottle_caps > 0
     Result Item Player bottle_caps -= 99
-    Result Script Dialog::r_InfoMessage 1
+    Result Script Dialog::InfoMessage 1
   Answer 82 # Моя смотреть! Чо тама?!
     Demand Item Player bottle_caps > 0
     Demand Property Player Perception < 5
@@ -105,14 +105,14 @@ Speech 93 # Я сгибаю прутья, только на это и запро
     Result Script Dialog::SetNameMemNpcPlayer 1
     Result Property Player SkillRepair += 15
     Result Property Player Experience += 225
-    Result Script Dialog::r_InfoMessage 2
+    Result Script Dialog::InfoMessage 2
   Answer 95* # Я @pname@. А не мог бы ты и меня научить сгибат...
     Demand Property Player PerkSmoothTalker > 0
     Result Property Player Experience += 440
     Result Property Player SkillRepair += 15
     Result Script Dialog::SetNameMemNpcPlayer 1
     Result Property Player QuestNameMemPlayerNpc = 1
-    Result Script Dialog::r_InfoMessage 2
+    Result Script Dialog::InfoMessage 2
     Result Script Dialog::AddLoyality 2
 
 Speech 94 # Нет, я не могу этим заниматься с тех пор, как в...

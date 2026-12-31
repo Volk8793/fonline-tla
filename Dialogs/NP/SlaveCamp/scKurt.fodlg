@@ -132,7 +132,7 @@ Speech 2 # Ха, еще @sex@|один ботаник|одна криворук�
 Speech 10 # И кто пустил сюда твою кретинскую рожу?! Вали о...
   Answer Exit # @pname@ любить брамина в зад, @pname@ думать хо...
   Answer 11 # Му-у-у! @pname@ как брамин! Работу давай!
-    Result Script Dialog::r_SetUniqTO 60
+    Result Script Dialog::SetUniqTo 60
 
 Speech 11 # Ну хорошо, дебил @sex@||ка|. Для производства м...
   Answer Exit # @pname@ не хочет темечко тесать! [Убегаете]
@@ -199,9 +199,9 @@ Speech 5 # Боюсь, что кривизна твоих рук приведе�
   Answer 3 # Выберу тогда что-то более подходящее для себя. ...
   Answer Attack # На свои лапы посмотри, козел!
 
-Speech 6 # Эй, а где твои инструменты? Ты что, думаешь, чт...
-  Script Dialog::dlg_AttackPlayer
-  Answer Attack # Нет, нет, пощадите!
+Speech 6 # Эй, а где твои инструменты? Ты что, думаешь, чт...  
+  Answer Exit # Нет, нет, пощадите!
+    Result Script Dialog::AttackPlayer
 
 Speech 7 # Смотри мне в глаза, тупица, и слушай внимательн...
   Answer Exit # У матросов нет вопросов! [Берете инструменты и ...
@@ -257,13 +257,16 @@ Speech 15 # [Тщательно пересчитывает патроны. Хм�
   Answer 17 # Курт, расслабься, подумаешь перепутал немного, ...
 
 Speech 16 # [Глаза наливаются кровью, задыхается от злости]...
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit # Пойду лучше прогуляюсь.
+    Result Script Dialog::AttackPlayer
 
 Speech 17 # [Глаза наливаются кровью, начинает задыхаться о...
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit # Пойду лучше прогуляюсь.
+    Result Script Dialog::AttackPlayer
 
 Speech 18 # [В глазах появляется нездоровый блеск] Эти слов...
-  Script Dialog::dlg_AttackPlayer
+  Answer Exit # Пойду лучше прогуляюсь.
+    Result Script Dialog::AttackPlayer
 
 Speech 20 # Справил@sex@|ся|ась| с работой?
   Answer 21 # Начальник, мне удалось собрать только три ошейн...
@@ -624,9 +627,9 @@ Speech 26 # Чёрт побери! Вечно вам, @sex@|баранам|ку�
     Result Property Player QuestNewbieMultiTool = 0
     Result Item Player multi_tool -= 1
 
-Speech 27 # Ну всё, тупоголов@sex@|ый|ая|, ты меня достал@s...
-  Script Dialog::dlg_AttackPlayer
-  Answer Attack # Ох, я просто пошутил... Пошутил!
+Speech 27 # Ну всё, тупоголов@sex@|ый|ая|, ты меня достал@s...  
+  Answer Exit # Ох, я просто пошутил... Пошутил!
+    Result Script Dialog::AttackPlayer
 
 Speech 30 # Скорее, ты слишком туп, чтобы заниматься более ...
   Answer 31 # Думаю, разъяснения не помешают.
@@ -700,7 +703,7 @@ Speech 34 # Ты уже отработал@sex@||а| своё, можешь по
 {Speech 5 Answer 3}{}{Выберу тогда что-то более подходящее для себя. Напомните, какие еще есть направления?}
 {Speech 5 Answer Attack}{}{На свои лапы посмотри, козел!}
 {Speech 6}{}{Эй, а где твои инструменты? Ты что, думаешь, что можно безнаказанно разбрасываться казенным имуществом? Ну всё, сука, ты огребаешь!}
-{Speech 6 Answer Attack}{}{Нет, нет, пощадите!}
+{Speech 6 Answer Exit}{}{Нет, нет, пощадите!}
 {Speech 7}{}{Смотри мне в глаза, тупица, и слушай внимательно. Я дам тебе всё необходимое, тебе нужно только загружать эти детали в станок и следить, чтобы он не заедал. В трудовую норму входит сборка следующих патронов: 9 мм - 40 штук, 10 мм полуоболочечные - 40 штук. Вопросы есть?}
 {Speech 7 Answer Exit}{}{У матросов нет вопросов! [Берете инструменты и железяки с порохом]}
 {Speech 7 Answer 8}{}{А если станок заест?}
@@ -723,8 +726,11 @@ Speech 34 # Ты уже отработал@sex@||а| своё, можешь по
 {Speech 15 Answer Exit}{}{Ух, займусь лучше уборкой навоза.}
 {Speech 15 Answer 17}{}{Курт, расслабься, подумаешь перепутал немного, сегодня такой чудесный день, кажется, что воздух пронизан добротой и милосердием, а  в мире бывают проблемы и пострашнее. Вот как то раз, в волшебный солнечный день, я пас брамина...}
 {Speech 16}{}{[Глаза наливаются кровью, задыхается от злости] Тут. МАЛО. Патронов. Сейчас я помогу тебе найти потерявшиеся!}
+{Speech 16 Answer Exit}{}{Пойду лучше прогуляюсь.}
 {Speech 17}{}{[Глаза наливаются кровью, начинает задыхаться от злости] НУ ВСЁ, СУКА, ТЫ ОГРЕБАЕШЬ!}
+{Speech 17 Answer Exit}{}{Пойду лучше прогуляюсь.}
 {Speech 18}{}{[В глазах появляется нездоровый блеск] Эти слова будут написаны на твоей могиле.}
+{Speech 18 Answer Exit}{}{Пойду лучше прогуляюсь.}
 {Speech 20}{}{Справил@sex@|ся|ась| с работой?}
 {Speech 20 Answer 21}{}{Начальник, мне удалось собрать только три ошейника и запчасти закончились.}
 {Speech 20 Answer Exit}{}{Нет еще, скоро закончу!}
@@ -821,7 +827,7 @@ Speech 34 # Ты уже отработал@sex@||а| своё, можешь по
 {Speech 5 Answer 3}{}{Well, I'll find fomething more suitable then. Remind me, what other options are there?}
 {Speech 5 Answer Attack}{}{Look at your own hands, jerk!}
 {Speech 6}{}{Hey, where's your tool? You think you can get away with wasting masers' property? It's time to teach you a lesson!}
-{Speech 6 Answer Attack}{}{No! Please, have mercy!}
+{Speech 6 Answer Exit}{}{No! Please, have mercy!}
 {Speech 7}{}{Listen and learn, blockhead. I give you all that's necessary, You only need to load these parts into the machine, and make sure it doesn't jam. The working norm is 40 9mm cartridges, 40 10mm JHP cartridges. Any questions?}
 {Speech 7 Answer Exit}{}{No questions, sir! [You take tools, metal parts and gunpowder]}
 {Speech 7 Answer 8}{}{What if the machine jams?}
@@ -844,8 +850,11 @@ Speech 34 # Ты уже отработал@sex@||а| своё, можешь по
 {Speech 15 Answer Exit}{}{Yikes, I'd rather get down to cleaning brahmin shit.}
 {Speech 15 Answer 17}{}{Chill out, Kurt. All right, I fucked up. But it's such a lovely peaceful day. Honestly, there are worse troubles in the world. Once upon a time on a lovely day like this I was pasturing a brahmin...}
 {Speech 16}{}{[His eyes become bloodshot] There's. NOT. Enough. Cartridges. I'll help you find the lost ones down on the ground!}
+{Speech 16 Answer Exit}{}{I'd rather have a walk.}
 {Speech 17}{}{[His eyes become bloodshot, he gasps from anger] That's it! I'll kick your retarded ass!}
+{Speech 17 Answer Exit}{}{I'd rather have a walk.}
 {Speech 18}{}{[There's a mean twinkle in his eyes] These words will be written on your tombstone.}
+{Speech 18 Answer Exit}{}{I'd rather have a walk.}
 {Speech 20}{}{Did you cope with your work?}
 {Speech 20 Answer 21}{}{Master, I could only assemble three collars before I ran out of parts.}
 {Speech 20 Answer Exit}{}{Not yet, just finishing!}
@@ -942,7 +951,7 @@ Speech 34 # Ты уже отработал@sex@||а| своё, можешь по
 {Speech 5 Answer 3}{}{Выберу тогда что-то более подходящее для себя. Напомните, какие еще есть направления?}
 {Speech 5 Answer Attack}{}{На свои лапы посмотри, козел!}
 {Speech 6}{}{Эй, а где твои инструменты? Ты что, думаешь, что можно безнаказанно разбрасываться казенным имуществом? Ну всё, сука, ты огребаешь!}
-{Speech 6 Answer Attack}{}{Нет, нет, пощадите!}
+{Speech 6 Answer Exit}{}{Нет, нет, пощадите!}
 {Speech 7}{}{Смотри мне в глаза, тупица, и слушай внимательно. Я дам тебе всё необходимое, тебе нужно только загружать эти детали в станок и следить, чтобы он не заедал. В трудовую норму входит сборка следующих патронов: 9 мм - 40 штук, 10 мм полуоболочечные - 40 штук. Вопросы есть?}
 {Speech 7 Answer Exit}{}{У матросов нет вопросов! [Берете инструменты и железяки с порохом]}
 {Speech 7 Answer 8}{}{А если станок заест?}

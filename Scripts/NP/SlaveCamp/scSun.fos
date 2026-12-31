@@ -8,8 +8,10 @@
 /** FIXME Comments
   * 13: Attack was changed on None
 */
-
+#if SERVER
+namespace scSun {
 // FIXME r_PlantStart 
+[[DialogResult]]
 void r_PlantStart( Critter player, Critter npc )
 {
     /*
@@ -21,6 +23,7 @@ void r_PlantStart( Critter player, Critter npc )
 }
 
 // FIXME d_PlantCheck 
+[[DialogDemand]]
 bool d_PlantCheck( Critter player, Critter npc )
 {
     return false;
@@ -33,3 +36,5 @@ bool d_PlantCheck( Critter player, Critter npc )
     return false;
     */
 }
+}
+#endif
